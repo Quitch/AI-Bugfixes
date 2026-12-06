@@ -54,6 +54,13 @@ describe("releaseHeading", () => {
     );
   });
 
+  it("refuses a version part with a leading zero", () => {
+    assert.throws(
+      () => releaseHeading("# CHANGELOG\n\n## v2.15.00 - 2026-12-06\n"),
+      /"## v2.15.00 - 2026-12-06", not ## v<version> - <date>/
+    );
+  });
+
   it("refuses a changelog with no heading", () => {
     assert.throws(() => releaseHeading("# CHANGELOG\n"), /no ## heading/);
   });
@@ -73,6 +80,10 @@ describe("compareVersions", () => {
     assert.throws(
       () => compareVersions("2.15.0", "1.2"),
       /master's version "1.2" is not <major>.<minor>.<patch>/
+    );
+    assert.throws(
+      () => compareVersions("2.15.0", "2.14.00"),
+      /master's version "2.14.00" is not <major>.<minor>.<patch>/
     );
   });
 });

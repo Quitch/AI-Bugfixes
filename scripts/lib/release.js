@@ -3,7 +3,10 @@
 // everything that decides what master ships.
 const { isDeepStrictEqual } = require("node:util");
 
-const VERSION_HEADING = /^## v(\d+\.\d+\.\d+) - (\d{4}-\d{2}-\d{2})\s*$/;
+// A version part has no leading zero, so `2.15.00` cannot pass as `2.15.0`.
+const PART = "(0|[1-9]\\d*)";
+const VERSION = new RegExp("^" + PART + "\\." + PART + "\\." + PART + "$");
+const VERSION_HEADING = /^## v(\S+) - (\d{4}-\d{2}-\d{2})\s*$/;
 
 function releaseHeading(changelog) {
   const heading = changelog
@@ -13,7 +16,7 @@ function releaseHeading(changelog) {
     throw new Error("CHANGELOG.md has no ## heading");
   }
   const match = VERSION_HEADING.exec(heading);
-  if (!match) {
+  if (!match || !VERSION.test(match[1])) {
     throw new Error(
       "CHANGELOG.md's first heading is " +
         JSON.stringify(heading) +
@@ -24,7 +27,7 @@ function releaseHeading(changelog) {
 }
 
 function versionParts(version, label) {
-  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  const match = VERSION.exec(version);
   if (!match) {
     throw new Error(
       label +
