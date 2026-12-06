@@ -22,7 +22,7 @@
     "skirmish"
   ],
   "icon": "https://raw.githubusercontent.com/Quitch/AI-Bugfixes/develop/images/icon.png",
-  "priority": 50,
+  "priority": 95,
   "titansOnly": true,
   "github": "https://github.com/Quitch/AI-Bugfixes"
 }

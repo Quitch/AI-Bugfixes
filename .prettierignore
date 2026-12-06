@@ -1,2 +1,6 @@
 node_modules
 package-lock.json
+
+# AI and unit files copied from their sources (docs/sources.md), kept in the
+# sources' formatting so a re-sync diffs cleanly.
+pa/**

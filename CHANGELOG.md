@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## Unreleased
+
+### TITANS AI
+
+- Builds anti-air bots and vehicles for another planet only when an enemy has aircraft
+- Builds anti-air bots from the Unit Cannon only when an enemy has aircraft
+- Keeps anti-nuke launchers out of land attack platoons
+- Keeps faction units that cannot move, such as Exiles' dead Tins and Bug Faction's Boomer mine unlock, out of Boom raid platoons
+- Sends Booms and Locusts through teleporters when it reinforces another planet
+- Attacks with Hornets and Wyrms
+- Builds anti-nuke missiles beside a full Nuclear Missile Launcher
+- No longer builds Pelters because of enemy structures in orbit
+- Penchant AI's copies of the AI files both mods change take precedence, so its personalities keep working
+
 ## v2.14.0 -2023-09-02
 
 - Build land titans
