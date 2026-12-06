@@ -7,7 +7,7 @@
 - Builds anti-air bots and vehicles for another planet only when an enemy has aircraft
 - Builds anti-air bots from the Unit Cannon only when an enemy has aircraft
 - Keeps anti-nuke launchers out of land attack platoons
-- Keeps units that cannot move out of Boom raid platoons
+- Keeps faction units that cannot move, such as Exiles' dead Tins and Bug Faction's Boomer mine unlock, out of Boom raid platoons
 - Sends Booms and Locusts through teleporters when it reinforces another planet
 - Attacks with Hornets and Wyrms
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher
@@ -22,14 +22,14 @@
 - Counts only mobile units in its orbital fighter and laser caps
 - Builds Zappers and Tempests for another planet only when an enemy has aircraft
 - Uses only Bugs units in its scout platoons
-- A game with a loaded Bugs nuke silo can no longer freeze
+- The Scourge Toxin Impactor deals 1 direct damage, so a game with a loaded Bugs nuke silo can no longer freeze
 
 ### Exiles AI
 
 - Builds anti-nuke missiles beside a full missile facility
 - Builds anti-air for another planet only when an enemy has aircraft
 - Gives each Lamya its own platoon
-- A game with a loaded Exiles missile facility can no longer freeze
+- The NI-1 Taser and NI-2 Chokehold missiles deal 1 direct damage, so a game with a loaded Exiles missile facility can no longer freeze
 
 ## v2.14.0 -2023-09-02
 

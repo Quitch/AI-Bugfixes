@@ -16,11 +16,16 @@ with the lower priority wins. So:
   after 3.6.5) wins. Its gated copies of 9 of the TITANS files and of
   `bugs/factory_land_builds.json`, `exiles/factory_land_builds.json`,
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json`
-  replace these, so those fixes do not apply while Penchant AI is enabled.
+  replace these, so while Penchant AI is enabled those files have only the fixes
+  that its copies carry. Its Bug Faction copy carries Bug Faction #86 and #88. Its
+  Exiles copies do not carry Exiles #37.
   Penchant AI 3.6.5 has priority 100: do not release this mod before a Penchant AI
   release with priority 90, or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
+  That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
+  `- Custom6` on `UnitCannon` that kept the Lamya out, as Exiles' PR #36 does by
+  deleting that copy.
 
 ## TITANS AI
 
@@ -78,12 +83,15 @@ Version at the last check: **0.8.5.4** (Community Mods, build 124730, 2026-11-18
 which is NikolaMX/Exiles-Faction `main` at `638a040`. Each file below is the 0.8.5.4
 file with the PRs that touch it merged in. All the PRs were open and unmerged.
 
-| PR         | Head      | Fix                                                                   | Files                                                                                                                                                                      |
-| ---------- | --------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #27        | `8b66f8c` | Give the nuke and anti-nuke slot conditions separate `string0` values | `pa/ai/factory_builds/exiles/factory_misc_builds.json`                                                                                                                     |
-| #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                       | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
-| #36 (part) | `b3a1910` | The Lamya's own template and platoon only                             | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                            |
-| #37        | `f0f3e72` | Build anti-air only against aircraft when alone or in Galactic War    | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
+| PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #27        | `8b66f8c` | Give the nuke and anti-nuke slot conditions separate `string0` values                                                           | `pa/ai/factory_builds/exiles/factory_misc_builds.json`                                                                                                                     |
+| #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
+| #36 (part) | `b3a1910` | The Lamya's own template and platoon only                                                                                       | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                            |
+| #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
+
+The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
+tag, like GWO items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
 `platoon_templates.json` and takes `UNITTYPE_SelfDestruct` off `tin_ded`. Neither is
