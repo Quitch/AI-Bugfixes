@@ -29,34 +29,34 @@ with the lower priority wins. So:
 
 ## TITANS AI
 
-Source: Quitch/GW-AI-Overhaul `develop` at `ce7069ce4`. The 11 files are byte copies
-of GWO's `pa/ai/` files, with one exception below. GWO's `docs/shadowing.md`,
+Source: Quitch/GW-AI-Overhaul `develop` at `d3bf3381e`. The 11 files are byte copies
+of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
 "What GWO changes in the `pa/ai/` files, and why", explains each item and lists the
-45 differing entries; `npm run diff:titans-ai` in GWO prints them against the
+50 differing entries; `npm run diff:titans-ai` in GWO prints them against the
 install. Delete a file here when the base game ships every item in it.
 
-| File                                                         | GWO items                  |
-| ------------------------------------------------------------ | -------------------------- |
-| `fabber_builds/fabber_defense_builds.json`                   | 1, 11                      |
-| `factory_builds/factory_air_builds.json`                     | 2                          |
-| `factory_builds/factory_air_builds_additional.json`          | 2                          |
-| `factory_builds/factory_land_builds.json`                    | 3                          |
-| `factory_builds/factory_land_builds_additional.json`         | 3, 5                       |
-| `factory_builds/factory_land_builds_x1.json`                 | 3                          |
-| `factory_builds/factory_misc_builds.json`                    | 10                         |
-| `factory_builds/factory_uc_builds_x1.json`                   | 4                          |
-| `platoon_builds/platoon_air_builds.json`                     | 9                          |
-| `platoon_templates/platoon_templates.json`                   | 6, 7, 8, and the exception |
-| `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12                         |
+| File                                                         | GWO items   |
+| ------------------------------------------------------------ | ----------- |
+| `fabber_builds/fabber_defense_builds.json`                   | 1, 11       |
+| `factory_builds/factory_air_builds.json`                     | 2           |
+| `factory_builds/factory_air_builds_additional.json`          | 2           |
+| `factory_builds/factory_land_builds.json`                    | 3           |
+| `factory_builds/factory_land_builds_additional.json`         | 3, 5        |
+| `factory_builds/factory_land_builds_x1.json`                 | 3           |
+| `factory_builds/factory_misc_builds.json`                    | 10          |
+| `factory_builds/factory_uc_builds_x1.json`                   | 4           |
+| `platoon_builds/platoon_air_builds.json`                     | 9           |
+| `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13 |
+| `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12          |
 
 Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag. They are
 kept so the files stay the same as GWO's.
 
-**The exception:** the five `Boom_Raid_*` templates take `Bot & Mobile & SelfDestruct`
-here, where GWO and the base game take `Bot & SelfDestruct`. This mod's templates
-replace Exiles' copy, which kept Exiles' `tin_ded` (immobile, `Bot & SelfDestruct`)
-out of Boom raids with `Mobile`. Bug Faction's `bug_boomer_mine_unlock` also matches
-the base rows. No base-game unit changes.
+Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started
+in this mod and went into GWO with GW-AI-Overhaul #809. It matters here because this
+mod's templates replace Exiles' copy, which kept Exiles' `tin_ded` (immobile,
+`Bot & SelfDestruct`) out of Boom raids with `Mobile`. Bug Faction's
+`bug_boomer_mine_unlock` also matches the base rows. No base-game unit changes.
 
 ## Bug Faction
 
