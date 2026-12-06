@@ -10,28 +10,20 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 ## What It Does
 
-- Prevents hover units getting stuck on islands with land armies.
-- Ensures Bluehawk Mobile Tactical Missiles are handled as a long-range unit.
-- Recognises that the Advanced Naval Factory can be effective even without a naval route.
-- Builds the Phoenix Advanced Fighter.
-- Builds the Horsefly Advanced Strafer.
-- Prevents the inclusion of factories in mobile unit ratio checks.
-- Removes unnecessary economy checks from Titan builds.
-- Uncaps the Drifter Hover Tank build ratio when there is no land route.
-- Prevents the creation of naval fleets consisting of only Barnacle Naval Barges.
-- Prevents orbital scouts from getting stuck on gas giants.
-- Tries to avoid placing land factories in areas without land routes.
-- Builds Metal Extractors using Orbital Fabricators.
-- Builds Torpedo Launchers.
-- Builds the Stryker Attack Vehicle.
-- Builds the Piranha Gunboat.
-- Ensures Spark Tesla Bots are always built by the Unit Cannon.
-- Ensures Locust Nano Swarms are always built by the Unit Cannon.
-- Adds a new difficulty Normal+ between Normal and Hard.
-- Builds the Icarus Solar Drone.
-- Builds the Stinger Anti-Air Bot.
-- Adds a Random option for difficulty selection.
-- Prevents amphibious units getting stuck on islands with land armies.
+### TITANS AI
+
+- Builds anti-air bots and vehicles for another planet only when an enemy has aircraft.
+- Builds anti-air bots from the Unit Cannon only when an enemy has aircraft.
+- Keeps anti-nuke launchers, which cannot move, out of land attack platoons.
+- Keeps units that cannot move out of Boom raid platoons.
+- Sends Booms and Locusts through teleporters when it reinforces another planet.
+- Attacks with Hornets and Wyrms.
+- Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
+- No longer builds Pelters because of enemy structures in orbit, which artillery cannot hit.
+
+## Compatibility
+
+- Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
 
 ## What It Doesn't Do
 
