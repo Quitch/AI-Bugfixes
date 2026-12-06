@@ -1,6 +1,13 @@
 {
   "name": "ai-bugfixes",
   "private": true,
+  "scripts": {
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test": "node --test",
+    "verify": "npm run format:check && npm test",
+    "release:master": "node scripts/release-master.js"
+  },
   "dependencies": {
     "prettier": "^3.9.6"
   }
