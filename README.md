@@ -21,9 +21,20 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
 - No longer builds Pelters because of enemy structures in orbit, which artillery cannot hit.
 
+### Bug Faction AI
+
+- Builds orbital units only after their research has finished.
+- Researches the Stealth Ripper.
+- Builds anti-nuke missiles beside a full nuke silo.
+- Counts only mobile units in its orbital fighter and laser caps.
+- Builds Zappers and Tempests for another planet only when an enemy has aircraft.
+- Uses only Bugs units in its scout platoons.
+- Gives the Scourge Toxin Impactor 1 direct damage, so a game with a loaded Bugs nuke silo cannot freeze.
+
 ## Compatibility
 
 - Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
+- The Bug Faction fixes are copies of that mod's files with the fixes applied. They do nothing without Bug Faction.
 
 ## What It Doesn't Do
 
