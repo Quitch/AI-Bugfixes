@@ -14,6 +14,16 @@
 - No longer builds Pelters because of enemy structures in orbit
 - Penchant AI's copies of the AI files both mods change take precedence, so its personalities keep working
 
+### Bug Faction AI
+
+- Builds orbital units only after their research has finished
+- Researches the Stealth Ripper
+- Builds anti-nuke missiles beside a full nuke silo
+- Counts only mobile units in its orbital fighter and laser caps
+- Builds Zappers and Tempests for another planet only when an enemy has aircraft
+- Uses only Bugs units in its scout platoons
+- A game with a loaded Bugs nuke silo can no longer freeze
+
 ## v2.14.0 -2023-09-02
 
 - Build land titans

@@ -1,8 +1,8 @@
 # Where the carried fixes come from
 
-Every file under `pa/` is a whole copy of a base-game file with fixes applied. A
-copy replaces its source whole, so it also hides every later change to that
-source. When a source ships a fix, delete the copy, or rebuild it from the new
+Every file under `pa/` is a whole copy of a base-game or faction file with fixes
+applied. A copy replaces its source whole, so it also hides every later change to
+that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
 Last checked: 2026-12-06, against PA 124731 (the public branch).
@@ -13,8 +13,9 @@ Last checked: 2026-12-06, against PA 124731 (the public branch).
 with the lower priority wins. So:
 
 - **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 from the release
-  after 3.6.5) wins. Its gated copies of 9 of the TITANS files replace these,
-  so those fixes do not apply while Penchant AI is enabled.
+  after 3.6.5) wins. Its gated copies of 9 of the TITANS files and of
+  `bugs/factory_land_builds.json` replace these, so those fixes do not apply
+  while Penchant AI is enabled.
   Penchant AI 3.6.5 has priority 100: do not release this mod before a Penchant AI
   release with priority 90, or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
@@ -50,3 +51,33 @@ here, where GWO and the base game take `Bot & SelfDestruct`. This mod's template
 replace Exiles' copy, which kept Exiles' `tin_ded` (immobile, `Bot & SelfDestruct`)
 out of Boom raids with `Mobile`. Bug Faction's `bug_boomer_mine_unlock` also matches
 the base rows. No base-game unit changes.
+
+## Bug Faction
+
+Version at the last check: **1.40** (Community Mods, build 124667, 2026-09-11), which
+is Ferret-Master/Bug-Faction `main` at `d468425`. Each file below is the 1.40 file
+with the PRs that touch it merged in. All the PRs were open and unmerged.
+
+| PR  | Head      | Fix                                                                 | Files                                                                                                                                          |
+| --- | --------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| #79 | `f318d2d` | Gate orbital research units on the token, not the station           | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
+| #82 | `9c80790` | Give the nuke and anti-nuke slot tests their own `string0`          | `pa/ai/factory_builds/bugs/factory_misc_builds.json`                                                                                           |
+| #83 | `817d63c` | Count only mobile units in the orbital fighter and laser caps       | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
+| #85 | `1207253` | Give the Scourge Toxin Impactor 1 direct damage                     | `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`                                                                                          |
+| #86 | `f7bc3ee` | Build Zappers and Tempests for another planet only against aircraft | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
+| #87 | `d012b0d` | Let the AI research the Stealth Ripper                              | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`                                                                                         |
+| #88 | `0fa26dd` | Test for the Stealth Ripper token, not any Bot token                | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`, `pa/ai/factory_builds/bugs/factory_land_builds.json`                                   |
+| #89 | `6db03fc` | Use only Bugs units in the Bugs scout platoons                      | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
+
+Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
+
+## Checking a source again
+
+1. Compare the version on Community Mods
+   (`https://mods.planetaryannihilation.net/community-mods/mods`) with the one above.
+   Bug Faction publishes `main`, so a merged PR is released once the version changes.
+2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
+   A merged PR in a release: its fix ships with the faction. A changed head: rebuild
+   from the new head. A closed PR: drop its fix.
+3. Rebuild each file from the new release with the PRs still carried, or delete it
+   when none is left, and update this page.
