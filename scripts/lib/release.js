@@ -23,6 +23,28 @@ function releaseHeading(changelog) {
   return { version: match[1], date: match[2] };
 }
 
+function versionParts(version, label) {
+  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  if (!match) {
+    throw new Error(
+      label +
+        " version " +
+        JSON.stringify(version) +
+        " is not <major>.<minor>.<patch>"
+    );
+  }
+  return match.slice(1).map(Number);
+}
+
+// Negative, zero, or positive as the release version is lower than, equal to, or
+// higher than master's.
+function compareVersions(release, master) {
+  const a = versionParts(release, "the release");
+  const b = versionParts(master, "master's");
+  const at = a.findIndex((part, i) => part !== b[i]);
+  return at === -1 ? 0 : a[at] - b[at];
+}
+
 function changelogSection(changelog, version) {
   const lines = changelog.split(/\r?\n/);
   const start = lines.findIndex((line) =>
@@ -93,6 +115,7 @@ function releaseModinfo(developText, masterText) {
 
 module.exports = {
   changelogSection: changelogSection,
+  compareVersions: compareVersions,
   isMinifiedOnMaster: isMinifiedOnMaster,
   minifyJson: minifyJson,
   releaseHeading: releaseHeading,

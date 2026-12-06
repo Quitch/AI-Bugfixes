@@ -118,7 +118,7 @@ To release:
 3. Run `npm run release:master`. It reads `develop` and `master` from git, not the
    working tree. It stops unless local `develop` is `origin/develop`, local `master`
    (if any) is `origin/master`, the CHANGELOG heading matches `modinfo.json`'s version
-   and date, and the tag is unused. It also stops if `master` has commits since its
+   and date, the version is higher than `master`'s, and the tag is unused. It also stops if `master` has commits since its
    last tag whose patch `develop` lacks: cherry-pick each to `develop`, or once its
    change is there another way, name it with
    `npm run release:master -- --drop-master-commits=<sha>[,<sha>]`. It then commits the

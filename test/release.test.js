@@ -6,6 +6,7 @@ const path = require("node:path");
 const { REPO } = require("../scripts/lib/commands.js");
 const {
   changelogSection,
+  compareVersions,
   isMinifiedOnMaster,
   minifyJson,
   releaseHeading,
@@ -14,13 +15,16 @@ const {
 
 const read = (file) => fs.readFileSync(path.join(REPO, file), "utf8");
 
-function listJson(dir) {
+// The files release-master.js minifies, chosen by the same rule.
+function listMinified(dir) {
   const out = [];
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, item.name);
     if (item.isDirectory()) {
-      out.push(...listJson(full));
-    } else if (item.name.endsWith(".json")) {
+      out.push(...listMinified(full));
+    } else if (
+      isMinifiedOnMaster(path.relative(REPO, full).split(path.sep).join("/"))
+    ) {
       out.push(full);
     }
   }
@@ -52,6 +56,24 @@ describe("releaseHeading", () => {
 
   it("refuses a changelog with no heading", () => {
     assert.throws(() => releaseHeading("# CHANGELOG\n"), /no ## heading/);
+  });
+});
+
+describe("compareVersions", () => {
+  it("orders by major, then minor, then patch, as numbers", () => {
+    assert.equal(compareVersions("2.14.0", "2.14.0"), 0);
+    assert.ok(compareVersions("2.15.0", "2.14.0") > 0);
+    assert.ok(compareVersions("2.14.1", "2.14.0") > 0);
+    assert.ok(compareVersions("2.13.1", "2.14.0") < 0);
+    assert.ok(compareVersions("2.10.0", "2.9.0") > 0);
+    assert.ok(compareVersions("3.0.0", "2.99.99") > 0);
+  });
+
+  it("refuses a master version that is not <major>.<minor>.<patch>", () => {
+    assert.throws(
+      () => compareVersions("2.15.0", "1.2"),
+      /master's version "1.2" is not <major>.<minor>.<patch>/
+    );
   });
 });
 
@@ -99,7 +121,7 @@ describe("minifyJson", () => {
   });
 
   it("is lossless and idempotent over every file under pa/", () => {
-    const files = listJson(path.join(REPO, "pa"));
+    const files = listMinified(path.join(REPO, "pa"));
     assert.ok(files.length > 0);
     for (const file of files) {
       const label = path.relative(REPO, file);
