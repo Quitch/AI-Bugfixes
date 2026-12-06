@@ -14,8 +14,9 @@ with the lower priority wins. So:
 
 - **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 from the release
   after 3.6.5) wins. Its gated copies of 9 of the TITANS files and of
-  `bugs/factory_land_builds.json` replace these, so those fixes do not apply
-  while Penchant AI is enabled.
+  `bugs/factory_land_builds.json`, `exiles/factory_land_builds.json`,
+  `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json`
+  replace these, so those fixes do not apply while Penchant AI is enabled.
   Penchant AI 3.6.5 has priority 100: do not release this mod before a Penchant AI
   release with priority 90, or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
@@ -71,11 +72,45 @@ with the PRs that touch it merged in. All the PRs were open and unmerged.
 
 Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
 
+## Exiles
+
+Version at the last check: **0.8.5.4** (Community Mods, build 124730, 2026-11-18),
+which is NikolaMX/Exiles-Faction `main` at `638a040`. Each file below is the 0.8.5.4
+file with the PRs that touch it merged in. All the PRs were open and unmerged.
+
+| PR         | Head      | Fix                                                                   | Files                                                                                                                                                                      |
+| ---------- | --------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #27        | `8b66f8c` | Give the nuke and anti-nuke slot conditions separate `string0` values | `pa/ai/factory_builds/exiles/factory_misc_builds.json`                                                                                                                     |
+| #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                       | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
+| #36 (part) | `b3a1910` | The Lamya's own template and platoon only                             | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                            |
+| #37        | `f0f3e72` | Build anti-air only against aircraft when alone or in Galactic War    | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
+
+PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
+`platoon_templates.json` and takes `UNITTYPE_SelfDestruct` off `tin_ded`. Neither is
+carried: a unit-type change is out of scope, and a mod cannot delete another mod's
+file. The Lamya platoon is carried because this mod's `platoon_templates.json`
+replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` template.
+
+Exiles' own `pa/ai/platoon_builds/platoon_land_builds.json` still loads until #36
+deletes it. Its Boom raid conditions count only `Mobile` bots, which matches this
+mod's Boom raid templates. Its land raid, land attack, and bot scout conditions count only
+`Offense` bots that are not scouts, radar, or jammers, while this mod's templates
+take any mobile bot outside their own list, so those platoons can also take a bot
+that the conditions do not count.
+
+Not carried:
+
+- #28 and #38: #28 gives the Shah the `OrbitalDefense` unit type, and #38 depends on
+  it.
+- #25, #29, #30, #31, #34: not AI fixes.
+- #26 (closed, superseded by #36): its anti-nuke `Mobile` row is GWO item 6, already
+  in this mod's `platoon_templates.json`.
+
 ## Checking a source again
 
 1. Compare the version on Community Mods
    (`https://mods.planetaryannihilation.net/community-mods/mods`) with the one above.
-   Bug Faction publishes `main`, so a merged PR is released once the version changes.
+   Both factions publish `main`, so a merged PR is released once the version changes.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix.

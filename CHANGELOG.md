@@ -24,6 +24,13 @@
 - Uses only Bugs units in its scout platoons
 - A game with a loaded Bugs nuke silo can no longer freeze
 
+### Exiles AI
+
+- Builds anti-nuke missiles beside a full missile facility
+- Builds anti-air for another planet only when an enemy has aircraft
+- Gives each Lamya its own platoon
+- A game with a loaded Exiles missile facility can no longer freeze
+
 ## v2.14.0 -2023-09-02
 
 - Build land titans
