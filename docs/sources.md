@@ -13,12 +13,16 @@ Last checked: 2026-12-06, against PA 124731 (the public branch).
 with the lower priority wins. So:
 
 - **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 from the release
-  after 3.6.5) wins. Its gated copies of 9 of the TITANS files replace these,
-  so those fixes do not apply while Penchant AI is enabled.
+  after 3.6.5) wins. Its gated copies of 9 of the TITANS files replace
+  these, so while Penchant AI is enabled those files have only the fixes that its
+  copies carry.
   Penchant AI 3.6.5 has priority 100: do not release this mod before a Penchant AI
   release with priority 90, or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
+  That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
+  `- Custom6` on `UnitCannon` that kept the Lamya out, as Exiles' PR #36 does by
+  deleting that copy.
 
 ## TITANS AI
 

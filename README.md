@@ -15,7 +15,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds anti-air bots and vehicles for another planet only when an enemy has aircraft.
 - Builds anti-air bots from the Unit Cannon only when an enemy has aircraft.
 - Keeps anti-nuke launchers, which cannot move, out of land attack platoons.
-- Keeps units that cannot move out of Boom raid platoons.
+- Keeps faction units that cannot move, such as Exiles' dead Tins and Bug Faction's Boomer mine unlock, out of Boom raid platoons.
 - Sends Booms and Locusts through teleporters when it reinforces another planet.
 - Attacks with Hornets and Wyrms.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
