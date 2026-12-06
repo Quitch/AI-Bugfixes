@@ -1,0 +1,7 @@
+{
+  "name": "ai-bugfixes",
+  "private": true,
+  "dependencies": {
+    "prettier": "^3.9.6"
+  }
+}
