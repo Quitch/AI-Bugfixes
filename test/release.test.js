@@ -57,7 +57,7 @@ describe("releaseHeading", () => {
   it("refuses a version part with a leading zero", () => {
     assert.throws(
       () => releaseHeading("# CHANGELOG\n\n## v2.15.00 - 2026-12-06\n"),
-      /"## v2.15.00 - 2026-12-06", not ## v<version> - <date>/
+      /version "2.15.00", not <major>.<minor>.<patch> with no leading zeros/
     );
   });
 

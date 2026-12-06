@@ -16,11 +16,18 @@ function releaseHeading(changelog) {
     throw new Error("CHANGELOG.md has no ## heading");
   }
   const match = VERSION_HEADING.exec(heading);
-  if (!match || !VERSION.test(match[1])) {
+  if (!match) {
     throw new Error(
       "CHANGELOG.md's first heading is " +
         JSON.stringify(heading) +
         ", not ## v<version> - <date>; retitle it before releasing"
+    );
+  }
+  if (!VERSION.test(match[1])) {
+    throw new Error(
+      "CHANGELOG.md's first heading has version " +
+        JSON.stringify(match[1]) +
+        ", not <major>.<minor>.<patch> with no leading zeros"
     );
   }
   return { version: match[1], date: match[2] };
