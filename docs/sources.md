@@ -18,7 +18,8 @@ with the lower priority wins. So:
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json`
   replace these, so while Penchant AI is enabled those files have only the fixes
   that its copies carry. Its Bug Faction copy carries Bug Faction #86 and #88. Its
-  Exiles copies do not carry Exiles #37.
+  Exiles copies carry neither Exiles #37 nor the build-condition half of Exiles
+  #39: the Lice and the Meerkat still wait for a land route to the enemy.
   Penchant AI 3.6.5 has priority 100: do not release this mod before a Penchant AI
   release with priority 90, or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
