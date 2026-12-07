@@ -89,15 +89,17 @@ file with the PRs that touch it merged in. All the PRs were open and unmerged.
 | #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
 | #36 (part) | `b3a1910` | The Lamya's own template and platoon only                                                                                       | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                            |
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
+| #39        | `11b2945` | Make the Lice and the Meerkat amphibious, and build them where land units cannot reach the enemy                                | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
 `platoon_templates.json` and takes `UNITTYPE_SelfDestruct` off `tin_ded`. Neither is
-carried: a unit-type change is out of scope, and a mod cannot delete another mod's
-file. The Lamya platoon is carried because this mod's `platoon_templates.json`
-replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` template.
+carried: a unit-type change is carried only where the user has ruled it in (see
+`CLAUDE.md`), and a mod cannot delete another mod's file. The Lamya platoon is
+carried because this mod's `platoon_templates.json` replaces Exiles' copy, which kept
+the Lamya out of the base `UnitCannon` template.
 
 Exiles' own `pa/ai/platoon_builds/platoon_land_builds.json` still loads until #36
 deletes it. Its Boom raid conditions count only `Mobile` bots, which matches this
