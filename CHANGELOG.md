@@ -10,7 +10,7 @@
 - Keeps faction units that cannot move, such as Exiles' dead Tins and Bug Faction's Boomer mine unlock, out of Boom raid platoons
 - Sends Booms and Locusts through teleporters when it reinforces another planet
 - Attacks with Hornets and Wyrms
-- Attacks with a Helios or Legion's Tyr when the enemy has no orbital units
+- Attacks with orbital titans, such as the Helios and Legion's Tyr, when the enemy has no orbital units
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher
 - No longer builds Pelters because of enemy structures in orbit
 - Penchant AI's copies of the AI files both mods change take precedence, so its personalities keep working

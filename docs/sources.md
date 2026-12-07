@@ -87,7 +87,13 @@ every stock, Legion, and Exiles orbital fighter, laser platform, titan, and rada
 satellite is `Mobile`. So without Bug Faction the only change in behaviour from the
 base game is #92, which the base game needs too: its own `Orbital Titan Attack` entry
 has the same fault. #92 is listed under TITANS AI in the README and changelog,
-because the units it affects are the MLA Helios and the Legion Tyr.
+because the units it affects are orbital titans of every faction, such as the MLA
+Helios and the Legion Tyr.
+
+So this file follows its own rule in "Checking a source again": keep #92's fix in it
+until the base game also ships the fix, even after Bug Faction ships or closes #92.
+While Bug Faction ships the file, rebuild it from Bug Faction's release. Delete it only
+when the base game and Bug Faction both have the fix.
 
 Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
 
@@ -137,4 +143,6 @@ Not carried:
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix.
 3. Rebuild each file from the new release with the PRs still carried, or delete it
-   when none is left, and update this page.
+   when none is left, and update this page. Except
+   `pa/ai/platoon_builds/platoon_orbital_builds.json`: it also carries a base-game
+   fix, so follow the rule under [Bug Faction](#bug-faction).
