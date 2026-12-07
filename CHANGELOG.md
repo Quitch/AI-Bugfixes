@@ -30,6 +30,8 @@
 - Builds anti-air for another planet only when an enemy has aircraft
 - Gives each Lamya its own platoon
 - The NI-1 Taser and NI-2 Chokehold missiles deal 1 direct damage, so a game with a loaded Exiles missile facility can no longer freeze
+- Builds Lice and Meerkats where its land units cannot reach the enemy
+- The Lice and the Meerkat are amphibious units, so every AI puts them in its amphibious platoons
 
 ## v2.14.0 -2023-09-02
 

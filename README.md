@@ -37,6 +37,8 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds anti-air for another planet only when an enemy has aircraft.
 - Gives each Lamya its own platoon, instead of putting it in Unit Cannon platoons.
 - Gives the NI-1 Taser and NI-2 Chokehold missiles 1 direct damage, so a game with a loaded Exiles missile facility cannot freeze.
+- Builds Lice and Meerkats where its land units cannot reach the enemy, because they can cross water.
+- Makes the Lice and the Meerkat amphibious units, so every AI puts them in its amphibious platoons.
 
 ## Compatibility
 
