@@ -144,5 +144,7 @@ Not carried:
    from the new head. A closed PR: drop its fix.
 3. Rebuild each file from the new release with the PRs still carried, or delete it
    when none is left, and update this page. Except
-   `pa/ai/platoon_builds/platoon_orbital_builds.json`: it also carries a base-game
-   fix, so follow the rule under [Bug Faction](#bug-faction).
+   `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
+   fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
+   that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
+   `bugs.json` while the orbital file is carried.
