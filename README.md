@@ -42,11 +42,14 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy, because those units can cross water.
 - Makes the Lice and the Meerkat amphibious units, so every AI puts them in its amphibious platoons.
 - Builds Cubs and Rhinos only where they can reach the enemy by land.
+- Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts.
+- Builds Shahs against orbital units even when it can afford its other advanced tanks.
+- Stops counting its dead Tins as Boom bots.
 
 ## Compatibility
 
 - Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
-- The Bug Faction and Exiles fixes are copies of those mods' files with the fixes applied. They do nothing without their faction.
+- The Bug Faction and Exiles fixes are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
 
 ## What It Doesn't Do
 

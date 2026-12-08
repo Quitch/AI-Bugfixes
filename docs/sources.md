@@ -1,7 +1,8 @@
 # Where the carried fixes come from
 
 Every file under `pa/` is a whole copy of a base-game or faction file with fixes
-applied. A copy replaces its source whole, so it also hides every later change to
+applied, except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` (see
+[Exiles](#exiles)). A copy replaces its source whole, so it also hides every later change to
 that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
@@ -18,13 +19,15 @@ with the lower priority wins. So:
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
   these, so while Penchant AI is enabled those files have only the fixes that its copies
   carry. Its Bug Faction copy carries Bug Faction #86 and #88, not #93. Its Exiles
-  copies carry neither Exiles #37 nor the build-condition half of Exiles #39. So the
-  Lice, Meerkat, Cyclops, Gremlin, and Belcher still wait for a land route to the enemy,
-  and the Cub and Rhino are still built without one. Its `platoon_templates.json` has
-  the base game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and
-  no `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5
-  has priority 100: do not release this mod before a Penchant AI release with priority
-  90, or these copies strip Penchant AI's gates.
+  copies carry neither Exiles #37 nor the build-condition half of Exiles #39, and keep
+  the Shah at priority 97. So the Lice, Meerkat, Cyclops, Gremlin, and Belcher still
+  wait for a land route to the enemy, and the Cub and Rhino are still built without one.
+  Exiles #38's priority-199 Shah entry is in a file of its own, which Penchant AI does
+  not ship, so it still applies. Penchant AI's `platoon_templates.json` has the base
+  game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and no
+  `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 has
+  priority 100: do not release this mod before a Penchant AI release with priority 90,
+  or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
@@ -61,11 +64,12 @@ base game ships every item in it.
 Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag. They are
 kept so the files stay the same as GWO's.
 
-Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started
-in this mod and went into GWO with GW-AI-Overhaul #809. It matters here because this
-mod's templates replace Exiles' copy, which kept Exiles' `tin_ded` (immobile,
-`Bot & SelfDestruct`) out of Boom raids with `Mobile`. Bug Faction's
-`bug_boomer_mine_unlock` also matches the base rows. No base-game unit changes.
+Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started in
+this mod and went into GWO with GW-AI-Overhaul #809. This mod's templates replace
+Exiles' copy, which kept Exiles' immobile `tin_ded` out of Boom raids with `Mobile`.
+This mod's `tin_ded` has no `SelfDestruct` (Exiles #36), so item 13 now matters for
+Bug Faction's `bug_boomer_mine_unlock`, which also matches the base rows, and for
+Exiles' own `tin_ded` if this mod's copy is deleted. No base-game unit changes.
 
 Item 15 adds `Mobile` to the five `Orbital_*` templates. No entry in this mod names
 them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`. They are
@@ -121,25 +125,35 @@ Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
 
 Version at the last check: **0.8.5.4** (Community Mods, build 124730, 2026-11-18),
 which is NikolaMX/Exiles-Faction `main` at `638a040`. Each file below is the 0.8.5.4
-file with the PRs that touch it merged in. All the PRs were open and unmerged.
+file with the PRs that touch it merged in, except `factory_land_builds_aibf.json`,
+which holds only #38's entry (see below). All the PRs were open and unmerged.
 
 | PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | #27        | `8b66f8c` | Give the nuke and anti-nuke slot conditions separate `string0` values                                                           | `pa/ai/factory_builds/exiles/factory_misc_builds.json`                                                                                                                     |
+| #28        | `dd08025` | Give the Shah the `OrbitalDefense` unit type                                                                                    | `pa/units/land/shah/shah.json`                                                                                                                                             |
 | #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
-| #36 (part) | `b3a1910` | The Lamya's own template and platoon only                                                                                       | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                            |
+| #36 (part) | `b3a1910` | The Lamya's own template and platoon, and `tin_ded` without `SelfDestruct`                                                      | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`, `pa/units/land/tin/dead/tin_ded.json`                     |
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
+| #38        | `36acc69` | Build the Shah at the Advanced AA Vehicle's priority                                                                            | `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`                                                                                                                |
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
+
+#38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
+keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
+file no other mod ships, adds the same entry at priority 199 as "Exiles - Advanced
+Orbital Defence Vehicle - AI Bugfixes". A factory takes the higher entry when its
+conditions pass, so the Shah is built at 199 with or without Penchant AI, whose copy of
+`factory_land_builds.json` replaces this mod's. The entry's cap counts
+`(Tank | Bot) & OrbitalDefense`, which this mod's `shah.json` (#28) supplies.
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
-`platoon_templates.json` and takes `UNITTYPE_SelfDestruct` off `tin_ded`. Neither is
-carried: a unit-type change is carried only where the user has ruled it in (see
-`CLAUDE.md`), and a mod cannot delete another mod's file. The Lamya platoon is
-carried because this mod's `platoon_templates.json` replaces Exiles' copy, which kept
-the Lamya out of the base `UnitCannon` template.
+`platoon_templates.json`. That is not carried: a mod cannot delete another mod's file.
+Its unit-type change, `UNITTYPE_SelfDestruct` off `tin_ded`, is carried (see
+`CLAUDE.md`). The Lamya platoon is carried because this mod's `platoon_templates.json`
+replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` template.
 
 Exiles' own `pa/ai/platoon_builds/platoon_land_builds.json` still loads until #36
 deletes it. Its Boom raid conditions count only `Mobile` bots, which matches this
@@ -150,8 +164,6 @@ that the conditions do not count.
 
 Not carried:
 
-- #28 and #38: #28 gives the Shah the `OrbitalDefense` unit type, and #38 depends on
-  it.
 - #25, #29, #30, #31, #34: not AI fixes.
 - #26 (closed, superseded by #36): its anti-nuke `Mobile` row is GWO item 6, already
   in this mod's `platoon_templates.json`.
@@ -169,4 +181,14 @@ Not carried:
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
    fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
-   `bugs.json` while the orbital file is carried.
+   `bugs.json` while the orbital file is carried. And except
+   `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4.
+4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
+   under its own name. Rebuild the entry from #38's new head if that changes. Delete the
+   file if #38 is closed, or if #28 is closed: the entry's cap counts the Shah only by
+   #28's `OrbitalDefense`. Once #38 is released, keep the file until a Penchant AI
+   release's copy of `exiles/factory_land_builds.json` also has the Shah at 199, or
+   Penchant AI no longer ships that file: until then it is the only priority-199 Shah
+   entry while Penchant AI is enabled. Meanwhile the Shah has two priority-199 entries
+   when Penchant AI is not enabled, and the Exiles bullet in `CLAUDE.md` must say that
+   this mod's copy of `factory_land_builds.json` has the Shah at 199.
