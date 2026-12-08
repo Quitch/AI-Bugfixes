@@ -149,8 +149,9 @@ conditions pass, so the Shah is built at 199 with or without Penchant AI, whose 
 `factory_land_builds.json` replaces this mod's. The entry's cap counts
 `(Tank | Bot) & OrbitalDefense`, which this mod's `shah.json` (#28) supplies.
 
-#41's unit map loads in every game with this mod, also without Exiles, because the AI
-loads each file in `pa/ai/unit_maps/`. Without Exiles its specs do not exist. When the
+#41's unit map loads for every AI that uses `/pa/ai/`, such as the base game's
+personalities and Penchant AI, also without Exiles, because such an AI loads each file in
+`pa/ai/unit_maps/`. Queller's tiers load their own unit maps. Without Exiles its specs do not exist. When the
 first AI army loads the map, the server logs one `Error opening struct UnitSpec` line for
 each missing spec (84), and the AI plays on. Tested 2026-12-08: two Absurd armies with
 the base Commander played to sim 374.
