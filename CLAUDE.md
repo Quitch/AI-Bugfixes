@@ -99,9 +99,9 @@ because a malformed AI file crashes the PA server without naming the file.
 
 Behaviour is verified by loading PA with the mod enabled and playing a skirmish against
 the AI. Galactic War loads this mod only through GW Server Mods, and only as a zip.
-There GW-AI-Overhaul's own copies win the TITANS paths, and the faction copies reach its
-Bug Faction and Exiles armies, so rows tagged `GalacticWar` can apply (`docs/sources.md`,
-"Galactic War").
+There its copies win over GW-AI-Overhaul's own copies of the same paths, and the faction
+copies reach GW-AI-Overhaul's Bug Faction and Exiles armies, so rows tagged `GalacticWar`
+can apply (`docs/sources.md`, "Galactic War").
 
 ## Changelog and README
 
