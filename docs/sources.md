@@ -125,7 +125,8 @@ Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
 
 Version at the last check: **0.8.5.4** (Community Mods, build 124730, 2026-11-18),
 which is NikolaMX/Exiles-Faction `main` at `638a040`. Each file below is the 0.8.5.4
-file with the PRs that touch it merged in. All the PRs were open and unmerged.
+file with the PRs that touch it merged in, except `factory_land_builds_aibf.json`,
+which holds only #38's entry (see below). All the PRs were open and unmerged.
 
 | PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -180,7 +181,11 @@ Not carried:
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
    fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
-   `bugs.json` while the orbital file is carried.
-4. Delete `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` once #38 is
-   released, or the Shah has two priority-199 entries; rebuild its entry from #38's new
-   head if that changes.
+   `bugs.json` while the orbital file is carried. And except
+   `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4.
+4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
+   under its own name. Rebuild the entry from #38's new head if that changes, and delete
+   the file if #38 is closed. Once #38 is released, keep the file until a Penchant AI
+   release's copy of `exiles/factory_land_builds.json` also has the Shah at 199: until
+   then it is the only priority-199 Shah entry while Penchant AI is enabled. Meanwhile
+   the Shah has two priority-199 entries when Penchant AI is not enabled.
