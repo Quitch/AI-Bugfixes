@@ -24,15 +24,19 @@ source, the source version or commit, the fixes it carries, and the upstream PR 
 Read it before touching `pa/`, and change it with any change there. The files fall into
 three groups:
 
-- **TITANS AI**: the 11 files under `pa/ai/` that are not in a faction folder. They are
-  byte copies of GW-AI-Overhaul's `pa/ai/` files at the commit named in
-  `docs/sources.md`; GWO's `docs/shadowing.md` explains each numbered fix. Keep them
+- **TITANS AI**: 11 files under `pa/ai/` outside the faction folders, listed in
+  `docs/sources.md`. They are byte copies of GW-AI-Overhaul's `pa/ai/` files at the
+  commit named there; GWO's `docs/shadowing.md` explains each numbered fix. Keep them
   byte copies. The Boom raid fix, which started here, went into GWO (#809) rather than
   making this copy differ. With GWO checked out beside this repo, check one with:
   `git -C ../../client_mods/GW-AI-Overhaul show <commit>:pa/ai/<file> | cmp - pa/ai/<file>`
-- **Bug Faction**: `bugs/` folders, `pa/ai/platoon_templates/bugs.json`, and
+- **Bug Faction**: `bugs/` folders, `pa/ai/platoon_templates/bugs.json`,
+  `pa/ai/platoon_builds/platoon_orbital_builds.json`, and
   `pa/units/structure/bug_nuke/`. Each is the released faction file with its open
-  upstream PRs merged in.
+  upstream PRs merged in. Bug Faction ships `platoon_orbital_builds.json` at the stock
+  path, so this copy runs every faction's orbital platoons in every game, with or
+  without Bug Faction, and it needs the `Bugs_Orbital_*` templates in this mod's
+  `bugs.json`.
 - **Exiles**: `exiles/` folders, `pa/units/land/missile_facility/`, and the Lice and
   Meerkat specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`), built the same way.
 
