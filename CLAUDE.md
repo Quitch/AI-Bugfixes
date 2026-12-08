@@ -37,17 +37,22 @@ three groups:
   path, so this copy runs every faction's orbital platoons in every game, with or
   without Bug Faction, and it needs the `Bugs_Orbital_*` templates in this mod's
   `bugs.json`.
-- **Exiles**: `exiles/` folders, `pa/units/land/missile_facility/`, and the Lice and
-  Meerkat specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`), built the same way.
+- **Exiles**: `exiles/` folders, `pa/units/land/missile_facility/`, and the Lice,
+  Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
+  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), built the same way.
 
 A copy replaces its source whole, so it also hides every later change to that source.
 When a source ships the fixes, the copy is deleted or rebuilt from the new release:
 follow "Checking a source again" in `docs/sources.md`.
 
 Scope: a carried fix cannot depend on deleting another mod's file, and it changes no
-`unit_types` unless the user has ruled that change in. The one so ruled is `Amphibious`
-on the Exiles Lice and Meerkat: without it they join no amphibious platoon, and the
-alternative is a row for those two units in every amphibious template. The ammo files
+`unit_types` unless the user has ruled that change in. Three Exiles changes are so
+ruled. `Amphibious` on the Lice and Meerkat: without it they join no amphibious
+platoon, and the alternative is a row for those two units in every amphibious
+template. `OrbitalDefense` on the Shah: without it no selector can tell the Shah from
+the Exiles advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with it,
+every selector that lacks `Mobile`, such as the base game's Boom raid pool tests,
+counts the immobile unit as a Boom bot. The ammo files
 are not AI files: they give zero-damage missiles 1 direct damage, because a loaded
 zero-damage missile can freeze the game.
 
