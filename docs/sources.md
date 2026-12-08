@@ -38,6 +38,44 @@ with the lower priority wins. So:
   `pa/ai/platoon_builds/platoon_orbital_builds.json` is replaced by this mod's, which
   differs from it only by Bug Faction #92.
 
+## Galactic War
+
+Galactic War loads server mods only through GW Server Mods (GWSM), which GW-AI-Overhaul
+(GWO) needs for its faction races. GWSM mounts each enabled server mod zip at the root,
+and in a battle every server mod beats every client mod, GWO included (GWSM
+`docs/design.md`, "Which mod wins a path"). Of two server mods that ship one path, the
+one with the lower priority wins, as in a skirmish. So Galactic War uses this mod's
+copies as a skirmish does: over Exiles' (99) and Bug Faction's (100), and also over GWO's
+own copies of the same paths. The 11 TITANS files change nothing there only while they
+stay byte copies of GWO's. `platoon_orbital_builds.json` is not one: its
+`Bugs_Orbital_*` template names replace GWO's copy for every army. GWSM cannot mount a
+folder at the root, so only a zip install, as Community Mods installs it, reaches
+Galactic War. A `-dev` folder checkout does not.
+
+Tested 2026-12-08 on PA 124749 (labs), on an isolated client with GWO `develop`
+`387a81d32`, GWSM `develop` `45d1a52`, the Exiles 0.8.5.4 and Bug Faction 1.40 zips, and
+this mod as a zip of `develop` `1c1280f`. The referee payload in the battle's server log
+(`--ai-log`) holds each army's AI files:
+
+- An Exiles army: its unit map gave the hover fabricators (Exiles #41), its tree had the
+  Shah entry from `factory_land_builds_aibf.json`, and its specs had the Shah's
+  `OrbitalDefense`, the Lice's `Amphibious`, no `SelfDestruct` on `tin_ded`, and 1 damage
+  on the NI-2. With this mod disabled, the same star's army had none of these.
+- A Bug Faction army: the 17 entries that this mod changes in
+  `bugs/factory_land_builds.json`, `bugs/factory_misc_builds.json` and
+  `bugs/factory_orbital_builds.json` had this mod's conditions, and the nuke ammo had 1
+  damage.
+- In both battles with this mod enabled, every tree's `platoon_orbital_builds.json` was
+  this mod's copy. With it disabled, `platoon_templates.json` was Exiles' copy, not GWO's.
+
+Both armies ran GWO's Titans brain. A Penchant brain army takes the race build lists
+that GWO ships under `/pa/ai_penchant/` from GWO, as a skirmish takes them from Penchant
+AI. Of this mod's files, those are Exiles' `factory_air_builds.json`,
+`factory_land_builds.json` and `fabber_defense_builds_air.json`, and Bug Faction's
+`factory_land_builds.json`. It takes the rest of the race's AI, its unit map, and its
+specs from the root mounts above (GWO `docs/races.md`, "Penchant"). That case was not
+tested.
+
 ## TITANS AI
 
 Source: Quitch/GW-AI-Overhaul `develop` at `5f584dff2`. The 11 files are byte copies

@@ -51,7 +51,4 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 - Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
 - The Bug Faction and Exiles fixes are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
-
-## What It Doesn't Do
-
-- Fix these issues in Galactic War, as this mode cannot load server mods.
+- Galactic War loads this mod only with GW Server Mods. With it, Galactic War uses this mod's files as a skirmish does, for GW-AI-Overhaul's Bug Faction and Exiles armies too. GW-AI-Overhaul's Penchant AI armies use its own copies of some faction build files, as a skirmish uses Penchant AI's copies.

@@ -97,9 +97,11 @@ Prettier does not parse `pa/**`, but `npm test` does: the `minifyJson` suite par
 every file under `pa/`, so it fails on malformed JSON. Run it after every edit there,
 because a malformed AI file crashes the PA server without naming the file.
 
-Behaviour is verified only by loading PA with the mod enabled and playing a skirmish
-against the AI. Galactic War does not load server mods, so these fixes do not apply
-there (rows tagged `GalacticWar` are kept only so the copies match their sources).
+Behaviour is verified by loading PA with the mod enabled and playing a skirmish against
+the AI. Galactic War loads this mod only through GW Server Mods, and only as a zip.
+There its copies win over GW-AI-Overhaul's own copies of the same paths, and the faction
+copies reach GW-AI-Overhaul's Bug Faction and Exiles armies, so rows tagged `GalacticWar`
+can apply (`docs/sources.md`, "Galactic War").
 
 ## Changelog and README
 
