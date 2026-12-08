@@ -41,9 +41,11 @@ three groups:
   `Orbital_*` template names: Penchant AI's `platoon_templates.json` beats this mod's,
   and its `Orbital_*` templates lack `Mobile`.
 - **Exiles**: `exiles/` folders, `pa/ai/unit_maps/exiles.json`,
-  `pa/units/land/missile_facility/`, and the Lice,
+  `pa/units/land/missile_facility/`, the Lice,
   Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
-  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), built the same way.
+  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), and the Ambush
+  Turret's recover tool (`pa/units/land/ambush_twr/ambush_twr_tool_recover.json`),
+  built the same way.
   Except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`, which is not a
   copy: no other mod ships that path, so it adds its entries beside the faction's. It
   holds Exiles #38's Shah entry at priority 199, under its own name, while this mod's
@@ -66,7 +68,10 @@ the Exiles advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with i
 every `Bot & SelfDestruct` selector that lacks `Mobile`, such as the base game's Boom
 raid pool tests, counts the immobile unit as a Boom bot. The ammo files are not AI
 files: they give zero-damage missiles 1 direct damage, because a loaded zero-damage
-missile can freeze the game.
+missile can freeze the game. The Ambush Turret's recover tool is not an AI file
+either, and it changes the turret for players too. It is carried by user ruling
+(2026-12-08): at its range of 5000 the AI gives a deployed turret a threat reach of
+5000, so one sighting holds every AI that faces Exiles at home.
 
 ## Load order
 

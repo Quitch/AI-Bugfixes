@@ -46,6 +46,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds Shahs against orbital units even when it can afford its other advanced tanks.
 - Stops counting its dead Tins as Boom bots.
 - Builds the Hover Fabricator and the Advanced Hover Fabricator, which its vehicle factories offer, in place of the old vehicle fabricators that players cannot build.
+- Stops a deployed Ambush Turret from keeping any AI's army at home for the rest of the game. This helps every AI that faces Exiles. It changes the turret for players too: after a fight, the turret hides again only when an enemy comes within 130.
 
 ## Compatibility
 
