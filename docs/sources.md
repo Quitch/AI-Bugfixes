@@ -56,11 +56,12 @@ install. Delete a file here when the base game ships every item in it.
 Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag. They are
 kept so the files stay the same as GWO's.
 
-Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started
-in this mod and went into GWO with GW-AI-Overhaul #809. It matters here because this
-mod's templates replace Exiles' copy, which kept Exiles' `tin_ded` (immobile,
-`Bot & SelfDestruct`) out of Boom raids with `Mobile`. Bug Faction's
-`bug_boomer_mine_unlock` also matches the base rows. No base-game unit changes.
+Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started in
+this mod and went into GWO with GW-AI-Overhaul #809. This mod's templates replace
+Exiles' copy, which kept Exiles' immobile `tin_ded` out of Boom raids with `Mobile`.
+This mod's `tin_ded` has no `SelfDestruct` (Exiles #36), so item 13 now matters for
+Bug Faction's `bug_boomer_mine_unlock`, which also matches the base rows, and for
+Exiles' own `tin_ded` if this mod's copy is deleted. No base-game unit changes.
 
 ## Bug Faction
 
@@ -121,9 +122,8 @@ tag, like GWO items 1 and 2.
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
 `platoon_templates.json`. That is not carried: a mod cannot delete another mod's file.
 Its unit-type change, `UNITTYPE_SelfDestruct` off `tin_ded`, is carried (see
-`CLAUDE.md`). The Lamya platoon is
-carried because this mod's `platoon_templates.json` replaces Exiles' copy, which kept
-the Lamya out of the base `UnitCannon` template.
+`CLAUDE.md`). The Lamya platoon is carried because this mod's `platoon_templates.json`
+replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` template.
 
 Exiles' own `pa/ai/platoon_builds/platoon_land_builds.json` still loads until #36
 deletes it. Its Boom raid conditions count only `Mobile` bots, which matches this
@@ -134,7 +134,8 @@ that the conditions do not count.
 
 Not carried:
 
-- #38: raises the Shah's priority to the Advanced AA Vehicle's. It depends on #28.
+- #38: raises the Shah's priority to the Advanced AA Vehicle's. Not carried until the
+  user rules on it.
 - #25, #29, #30, #31, #34: not AI fixes.
 - #26 (closed, superseded by #36): its anti-nuke `Mobile` row is GWO item 6, already
   in this mod's `platoon_templates.json`.

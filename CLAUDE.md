@@ -51,10 +51,10 @@ ruled. `Amphibious` on the Lice and Meerkat: without it they join no amphibious
 platoon, and the alternative is a row for those two units in every amphibious
 template. `OrbitalDefense` on the Shah: without it no selector can tell the Shah from
 the Exiles advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with it,
-every selector that lacks `Mobile`, such as the base game's Boom raid pool tests,
-counts the immobile unit as a Boom bot. The ammo files
-are not AI files: they give zero-damage missiles 1 direct damage, because a loaded
-zero-damage missile can freeze the game.
+every `Bot & SelfDestruct` selector that lacks `Mobile`, such as the base game's Boom
+raid pool tests, counts the immobile unit as a Boom bot. The ammo files are not AI
+files: they give zero-damage missiles 1 direct damage, because a loaded zero-damage
+missile can freeze the game.
 
 ## Load order
 
