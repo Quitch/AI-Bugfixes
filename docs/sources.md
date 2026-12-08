@@ -37,7 +37,7 @@ Source: Quitch/GW-AI-Overhaul `develop` at `5f584dff2`. The 11 files are byte co
 of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
 "What GWO changes in the `pa/ai/` files, and why", explains each item;
 `npm run diff:titans-ai` in GWO prints the differing entries against the install (55
-in these 11 files with PA 124749). GWO's twelfth file,
+in these 11 files with PA 124749, the labs build, on 2026-12-08). GWO's twelfth file,
 `platoon_builds/platoon_orbital_builds.json` (items 14 and 15), is not copied: this
 mod carries its own, under [Bug Faction](#bug-faction). Delete a file here when the
 base game ships every item in it.
