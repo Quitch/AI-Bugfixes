@@ -206,7 +206,9 @@ fight with no enemy left in range the turret stays deployed. If a PA build stops
 counting self-destruct tools in threat reach, this copy is no longer needed. Tested
 2026-12-08 on PA 124749 (labs): the threat table gave the turret reach 130, and on Alloy
 a Q-Uber army facing Absurd, both Exiles, kept attacking and won at 23.8 minutes. With
-reach 5000 the same match had Q-Uber's army at home from 14 minutes to the 40-minute limit.
+reach 5000 in the same match, Q-Uber's base threat reading was set 96-100% of the time
+from 14 minutes (except at 22-24 minutes), up to 223 of its units sat at home, and the
+game had no winner at the 40-minute limit.
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
