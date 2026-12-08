@@ -18,13 +18,14 @@ with the lower priority wins. So:
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
   these, so while Penchant AI is enabled those files have only the fixes that its copies
   carry. Its Bug Faction copy carries Bug Faction #86 and #88, not #93. Its Exiles
-  copies carry neither Exiles #37 nor the build-condition half of Exiles #39. So the
-  Lice, Meerkat, Cyclops, Gremlin, and Belcher still wait for a land route to the enemy,
-  and the Cub and Rhino are still built without one. Its `platoon_templates.json` has
-  the base game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and
-  no `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5
-  has priority 100: do not release this mod before a Penchant AI release with priority
-  90, or these copies strip Penchant AI's gates.
+  copies carry none of Exiles #37, Exiles #38, and the build-condition half of Exiles
+  #39. So the Lice, Meerkat, Cyclops, Gremlin, and Belcher still wait for a land route
+  to the enemy, the Cub and Rhino are still built without one, and the Shah is still
+  built at priority 97. Its `platoon_templates.json` has the base game's `Orbital_*`
+  templates, without `Mobile`; it ships no `bugs.json` and no
+  `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 has
+  priority 100: do not release this mod before a Penchant AI release with priority 90,
+  or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
