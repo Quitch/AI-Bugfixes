@@ -42,6 +42,8 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy, because those units can cross water.
 - Makes the Lice and the Meerkat amphibious units, so every AI puts them in its amphibious platoons.
 - Builds Cubs and Rhinos only where they can reach the enemy by land.
+- Makes the Shah an anti-orbital unit, so the Exiles AI's Shah caps count Shahs and AI land attack platoons take it in their anti-orbital slot.
+- Dead Tins are no longer self-destruct units, so no AI counts them as Boom bots.
 
 ## Compatibility
 

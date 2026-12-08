@@ -109,8 +109,9 @@ file with the PRs that touch it merged in. All the PRs were open and unmerged.
 | PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | #27        | `8b66f8c` | Give the nuke and anti-nuke slot conditions separate `string0` values                                                           | `pa/ai/factory_builds/exiles/factory_misc_builds.json`                                                                                                                     |
+| #28        | `dd08025` | Give the Shah the `OrbitalDefense` unit type                                                                                    | `pa/units/land/shah/shah.json`                                                                                                                                             |
 | #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
-| #36 (part) | `b3a1910` | The Lamya's own template and platoon only                                                                                       | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                            |
+| #36 (part) | `b3a1910` | The Lamya's own template and platoon, and `tin_ded` without `SelfDestruct`                                                      | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`, `pa/units/land/tin/dead/tin_ded.json`                     |
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
 | #39        | `35d8539` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 
@@ -118,9 +119,9 @@ The Galactic War rows from #37 apply only to an AI with the `GalacticWar` person
 tag, like GWO items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
-`platoon_templates.json` and takes `UNITTYPE_SelfDestruct` off `tin_ded`. Neither is
-carried: a unit-type change is carried only where the user has ruled it in (see
-`CLAUDE.md`), and a mod cannot delete another mod's file. The Lamya platoon is
+`platoon_templates.json`. That is not carried: a mod cannot delete another mod's file.
+Its unit-type change, `UNITTYPE_SelfDestruct` off `tin_ded`, is carried (see
+`CLAUDE.md`). The Lamya platoon is
 carried because this mod's `platoon_templates.json` replaces Exiles' copy, which kept
 the Lamya out of the base `UnitCannon` template.
 
@@ -133,8 +134,7 @@ that the conditions do not count.
 
 Not carried:
 
-- #28 and #38: #28 gives the Shah the `OrbitalDefense` unit type, and #38 depends on
-  it.
+- #38: raises the Shah's priority to the Advanced AA Vehicle's. It depends on #28.
 - #25, #29, #30, #31, #34: not AI fixes.
 - #26 (closed, superseded by #36): its anti-nuke `Mobile` row is GWO item 6, already
   in this mod's `platoon_templates.json`.

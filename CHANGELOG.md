@@ -35,6 +35,8 @@
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy
 - The Lice and the Meerkat are amphibious units, so every AI puts them in its amphibious platoons
 - Builds Cubs and Rhinos only where they can reach the enemy by land
+- The Shah is an anti-orbital unit, so the Exiles AI's Shah caps count Shahs and AI land attack platoons take it in their anti-orbital slot
+- Dead Tins are no longer self-destruct units, so no AI counts them as Boom bots
 
 ## v2.14.0 -2023-09-02
 
