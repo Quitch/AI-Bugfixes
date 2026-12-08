@@ -1,7 +1,8 @@
 # Where the carried fixes come from
 
 Every file under `pa/` is a whole copy of a base-game or faction file with fixes
-applied. A copy replaces its source whole, so it also hides every later change to
+applied, except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` (see
+[Exiles](#exiles)). A copy replaces its source whole, so it also hides every later change to
 that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
@@ -18,11 +19,12 @@ with the lower priority wins. So:
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
   these, so while Penchant AI is enabled those files have only the fixes that its copies
   carry. Its Bug Faction copy carries Bug Faction #86 and #88, not #93. Its Exiles
-  copies carry none of Exiles #37, Exiles #38, and the build-condition half of Exiles
-  #39. So the Lice, Meerkat, Cyclops, Gremlin, and Belcher still wait for a land route
-  to the enemy, the Cub and Rhino are still built without one, and the Shah is still
-  built at priority 97. Its `platoon_templates.json` has the base game's `Orbital_*`
-  templates, without `Mobile`; it ships no `bugs.json` and no
+  copies carry neither Exiles #37 nor the build-condition half of Exiles #39, and keep
+  the Shah at priority 97. So the Lice, Meerkat, Cyclops, Gremlin, and Belcher still
+  wait for a land route to the enemy, and the Cub and Rhino are still built without one.
+  Exiles #38's priority-199 Shah entry is in a file of its own, which Penchant AI does
+  not ship, so it still applies. Penchant AI's `platoon_templates.json` has the base
+  game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and no
   `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 has
   priority 100: do not release this mod before a Penchant AI release with priority 90,
   or these copies strip Penchant AI's gates.
@@ -132,8 +134,16 @@ file with the PRs that touch it merged in. All the PRs were open and unmerged.
 | #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
 | #36 (part) | `b3a1910` | The Lamya's own template and platoon, and `tin_ded` without `SelfDestruct`                                                      | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`, `pa/units/land/tin/dead/tin_ded.json`                     |
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
-| #38        | `36acc69` | Build the Shah at the Advanced AA Vehicle's priority                                                                            | `pa/ai/factory_builds/exiles/factory_land_builds.json`                                                                                                                     |
+| #38        | `36acc69` | Build the Shah at the Advanced AA Vehicle's priority                                                                            | `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`                                                                                                                |
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
+
+#38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
+keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
+file no other mod ships, adds the same entry at priority 199 as "Exiles - Advanced
+Orbital Defence Vehicle - AI Bugfixes". A factory takes the higher entry when its
+conditions pass, so the Shah is built at 199 with or without Penchant AI, whose copy of
+`factory_land_builds.json` replaces this mod's. The entry's cap counts
+`(Tank | Bot) & OrbitalDefense`, which this mod's `shah.json` (#28) supplies.
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
@@ -171,3 +181,6 @@ Not carried:
    fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
    `bugs.json` while the orbital file is carried.
+4. Delete `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` once #38 is
+   released, or the Shah has two priority-199 entries; rebuild its entry from #38's new
+   head if that changes.

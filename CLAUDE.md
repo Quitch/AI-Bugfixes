@@ -6,8 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 AI Bugfixes and Enhancements is a server mod for Planetary Annihilation: TITANS that
 fixes the TITANS, Bug Faction, and Exiles AI. The mod itself is data only: every file
-under `pa/` is a whole copy of a base-game or faction file with fixes applied, and
-shadows that file at the same path. The only code is the Node release tooling in
+under `pa/` but one is a whole copy of a base-game or faction file with fixes applied,
+and shadows that file at the same path. The one exception adds entries instead (see
+[Where each file comes from](#where-each-file-comes-from)). The only code is the Node release tooling in
 `scripts/` and its tests in `test/`. There is no build step and no CI workflow
 (`.github/` holds only Dependabot).
 
@@ -42,6 +43,14 @@ three groups:
 - **Exiles**: `exiles/` folders, `pa/units/land/missile_facility/`, and the Lice,
   Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
   `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), built the same way.
+  Except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`, which is not a
+  copy: no other mod ships that path, so it adds its entries beside the faction's. It
+  holds Exiles #38's Shah entry at priority 199, under its own name, while this mod's
+  copy of `factory_land_builds.json` keeps the release's priority-97 entry. Penchant AI's
+  copy of that file replaces this mod's, so a fix made there does not apply while
+  Penchant AI is enabled; the separate file does (user ruling, 2026-12-08). This works
+  only for a fix that adds an entry or raises a priority: a condition added to an
+  entry in the shared file still has no effect under Penchant AI.
 
 A copy replaces its source whole, so it also hides every later change to that source.
 When a source ships the fixes, the copy is deleted or rebuilt from the new release:
