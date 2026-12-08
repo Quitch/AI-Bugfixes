@@ -36,6 +36,7 @@
 - The Lice and the Meerkat are amphibious units, so every AI puts them in its amphibious platoons
 - Builds Cubs and Rhinos only where they can reach the enemy by land
 - Stops building Shahs once they make up a tenth of its combat tanks and bots, and sends Shahs with land attacks only as anti-orbital escorts
+- Builds Shahs against orbital units even when it can afford its other advanced tanks
 - Stops counting its dead Tins as Boom bots
 
 ## v2.14.0 -2023-09-02
