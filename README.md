@@ -42,7 +42,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy, because those units can cross water.
 - Makes the Lice and the Meerkat amphibious units, so every AI puts them in its amphibious platoons.
 - Builds Cubs and Rhinos only where they can reach the enemy by land.
-- Stops building Shahs once they make up a tenth of its combat tanks and bots, and sends Shahs with land attacks only as anti-orbital escorts.
+- Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts.
 - Builds Shahs against orbital units even when it can afford its other advanced tanks.
 - Stops counting its dead Tins as Boom bots.
 
