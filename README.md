@@ -18,6 +18,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Keeps faction units that cannot move, such as Exiles' dead Tins and Bug Faction's Boomer mine unlock, out of Boom raid platoons.
 - Sends Booms and Locusts through teleporters when it reinforces another planet.
 - Attacks with Hornets and Wyrms.
+- Attacks with orbital titans, such as the Helios and Legion's Tyr, when the enemy has no orbital units.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
 - No longer builds Pelters because of enemy structures in orbit, which artillery cannot hit.
 

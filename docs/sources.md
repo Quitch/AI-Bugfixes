@@ -25,7 +25,9 @@ with the lower priority wins. So:
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
   `- Custom6` on `UnitCannon` that kept the Lamya out, as Exiles' PR #36 does by
-  deleting that copy.
+  deleting that copy. Bug Faction's own copy of
+  `pa/ai/platoon_builds/platoon_orbital_builds.json` is replaced by this mod's, which
+  differs from it only by Bug Faction #92.
 
 ## TITANS AI
 
@@ -64,16 +66,34 @@ Version at the last check: **1.40** (Community Mods, build 124667, 2026-09-11), 
 is Ferret-Master/Bug-Faction `main` at `d468425`. Each file below is the 1.40 file
 with the PRs that touch it merged in. All the PRs were open and unmerged.
 
-| PR  | Head      | Fix                                                                 | Files                                                                                                                                          |
-| --- | --------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| #79 | `f318d2d` | Gate orbital research units on the token, not the station           | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
-| #82 | `9c80790` | Give the nuke and anti-nuke slot tests their own `string0`          | `pa/ai/factory_builds/bugs/factory_misc_builds.json`                                                                                           |
-| #83 | `817d63c` | Count only mobile units in the orbital fighter and laser caps       | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
-| #85 | `1207253` | Give the Scourge Toxin Impactor 1 direct damage                     | `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`                                                                                          |
-| #86 | `f7bc3ee` | Build Zappers and Tempests for another planet only against aircraft | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
-| #87 | `d012b0d` | Let the AI research the Stealth Ripper                              | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`                                                                                         |
-| #88 | `0fa26dd` | Test for the Stealth Ripper token, not any Bot token                | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`, `pa/ai/factory_builds/bugs/factory_land_builds.json`                                   |
-| #89 | `6db03fc` | Use only Bugs units in the Bugs scout platoons                      | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
+| PR  | Head      | Fix                                                                         | Files                                                                                                                                          |
+| --- | --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| #79 | `f318d2d` | Gate orbital research units on the token, not the station                   | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
+| #82 | `9c80790` | Give the nuke and anti-nuke slot tests their own `string0`                  | `pa/ai/factory_builds/bugs/factory_misc_builds.json`                                                                                           |
+| #83 | `817d63c` | Count only mobile units in the orbital fighter and laser caps               | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
+| #85 | `1207253` | Give the Scourge Toxin Impactor 1 direct damage                             | `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`                                                                                          |
+| #86 | `f7bc3ee` | Build Zappers and Tempests for another planet only against aircraft         | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
+| #87 | `d012b0d` | Let the AI research the Stealth Ripper                                      | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`                                                                                         |
+| #88 | `0fa26dd` | Test for the Stealth Ripper token, not any Bot token                        | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`, `pa/ai/factory_builds/bugs/factory_land_builds.json`                                   |
+| #89 | `6db03fc` | Use only Bugs units in the Bugs scout platoons                              | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
+| #92 | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
+
+Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
+replaces the base game's file in every game, with or without Bug Faction, and runs
+every faction's orbital platoons. Its six entries fill the `Bugs_Orbital_*` templates
+in this mod's `bugs.json`, so keep `bugs.json` while this file is carried. Those
+templates and the entries' pool tests are the stock ones with `& Mobile` added, and
+every stock, Legion, and Exiles orbital fighter, laser platform, titan, and radar
+satellite is `Mobile`. So without Bug Faction the only change in behaviour from the
+base game is #92, which the base game needs too: its own `Orbital Titan Attack` entry
+has the same fault. #92 is listed under TITANS AI in the README and changelog,
+because the units it affects are orbital titans of every faction, such as the MLA
+Helios and the Legion Tyr.
+
+So this file follows its own rule in "Checking a source again": keep #92's fix in it
+until the base game also ships the fix, even after Bug Faction ships or closes #92.
+While Bug Faction ships the file, rebuild it from Bug Faction's release. Delete it only
+when the base game and Bug Faction both have the fix.
 
 Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
 
@@ -123,4 +143,8 @@ Not carried:
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix.
 3. Rebuild each file from the new release with the PRs still carried, or delete it
-   when none is left, and update this page.
+   when none is left, and update this page. Except
+   `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
+   fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
+   that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
+   `bugs.json` while the orbital file is carried.
