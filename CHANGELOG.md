@@ -38,7 +38,7 @@
 - Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts
 - Builds Shahs against orbital units even when it can afford its other advanced tanks
 - Stops counting its dead Tins as Boom bots
-- A deployed Ambush Turret no longer keeps any AI's army at home for the rest of the game. After a fight, the turret now hides again only when an enemy comes within 130
+- No longer keeps its army at home for the rest of the game after it sees a deployed Ambush Turret, and neither does any other AI that faces Exiles. After a fight, the turret now stays deployed until an enemy has been within 130 of it for 45 seconds
 - Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the old vehicle fabricators that players cannot build
 
 ## v2.14.0 -2023-09-02
