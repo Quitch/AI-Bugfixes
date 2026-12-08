@@ -184,8 +184,11 @@ Not carried:
    `bugs.json` while the orbital file is carried. And except
    `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
-   under its own name. Rebuild the entry from #38's new head if that changes, and delete
-   the file if #38 is closed. Once #38 is released, keep the file until a Penchant AI
-   release's copy of `exiles/factory_land_builds.json` also has the Shah at 199: until
-   then it is the only priority-199 Shah entry while Penchant AI is enabled. Meanwhile
-   the Shah has two priority-199 entries when Penchant AI is not enabled.
+   under its own name. Rebuild the entry from #38's new head if that changes. Delete the
+   file if #38 is closed, or if #28 is closed: the entry's cap counts the Shah only by
+   #28's `OrbitalDefense`. Once #38 is released, keep the file until a Penchant AI
+   release's copy of `exiles/factory_land_builds.json` also has the Shah at 199, or
+   Penchant AI no longer ships that file: until then it is the only priority-199 Shah
+   entry while Penchant AI is enabled. Meanwhile the Shah has two priority-199 entries
+   when Penchant AI is not enabled, and the Exiles bullet in `CLAUDE.md` must say that
+   this mod's copy of `factory_land_builds.json` has the Shah at 199.

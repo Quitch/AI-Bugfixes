@@ -49,7 +49,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 ## Compatibility
 
 - Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
-- The Bug Faction and Exiles fixes are copies of those mods' files with the fixes applied, except the Shah's priority, which is a separate entry and so also applies while Penchant AI is enabled. They do nothing without their faction.
+- The Bug Faction and Exiles fixes are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
 
 ## What It Doesn't Do
 
