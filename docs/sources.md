@@ -23,8 +23,10 @@ with the lower priority wins. So:
   the Shah at priority 97. So the Lice, Meerkat, Cyclops, Gremlin, and Belcher still
   wait for a land route to the enemy, and the Cub and Rhino are still built without one.
   Exiles #38's priority-199 Shah entry is in a file of its own, which Penchant AI does
-  not ship, so it still applies. Penchant AI's `platoon_templates.json` has the base
-  game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and no
+  not ship, so it still applies. Penchant AI ships no unit map, so this mod's
+  `unit_maps/exiles.json` (Exiles #41) also applies. Penchant AI's
+  `platoon_templates.json` has the base game's `Orbital_*` templates, without
+  `Mobile`; it ships no `bugs.json` and no
   `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 has
   priority 100: do not release this mod before a Penchant AI release with priority 90,
   or these copies strip Penchant AI's gates.
@@ -137,6 +139,7 @@ which holds only #38's entry (see below). All the PRs were open and unmerged.
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
 | #38        | `36acc69` | Build the Shah at the Advanced AA Vehicle's priority                                                                            | `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`                                                                                                                |
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
+| #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a

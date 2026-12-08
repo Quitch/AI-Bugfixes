@@ -45,6 +45,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts.
 - Builds Shahs against orbital units even when it can afford its other advanced tanks.
 - Stops counting its dead Tins as Boom bots.
+- Builds the Hover Fabricator and the Advanced Hover Fabricator, which its vehicle factories offer, in place of the old vehicle fabricators that players cannot build.
 
 ## Compatibility
 
