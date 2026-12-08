@@ -36,7 +36,9 @@ three groups:
   upstream PRs merged in. Bug Faction ships `platoon_orbital_builds.json` at the stock
   path, so this copy runs every faction's orbital platoons in every game, with or
   without Bug Faction, and it needs the `Bugs_Orbital_*` templates in this mod's
-  `bugs.json`.
+  `bugs.json`. Do not swap it for GWO's copy, which has the same entries with the base
+  `Orbital_*` template names: Penchant AI's `platoon_templates.json` beats this mod's,
+  and its `Orbital_*` templates lack `Mobile`.
 - **Exiles**: `exiles/` folders and `pa/units/land/missile_facility/`, built the same
   way.
 
