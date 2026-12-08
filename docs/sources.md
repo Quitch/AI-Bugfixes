@@ -38,6 +38,38 @@ with the lower priority wins. So:
   `pa/ai/platoon_builds/platoon_orbital_builds.json` is replaced by this mod's, which
   differs from it only by Bug Faction #92.
 
+## Galactic War
+
+Galactic War loads server mods only through GW Server Mods (GWSM), which GW-AI-Overhaul
+(GWO) needs for its faction races. GWSM mounts each enabled server mod zip at the root,
+on the client and on the battle server, and of two mods that ship one path, the one with
+the lower priority wins, as in a skirmish. So this mod's faction copies beat Exiles' (99)
+and Bug Faction's (100). GWO builds each army's AI files on the client from what it reads
+there. Where GWO ships a path itself, its client copy wins over every server mod: in
+Galactic War the 11 TITANS files, `platoon_orbital_builds.json`, and both platoon
+template files here are GWO's. GWSM cannot mount a folder at the root, so only a zip
+install, as Community Mods installs it, reaches Galactic War. A `-dev` folder checkout
+does not.
+
+Tested 2026-12-08 on PA 124749 (labs), on an isolated client with GWO `develop`
+`387a81d32`, GWSM `develop` `45d1a52`, the Exiles 0.8.5.4 and Bug Faction 1.40 zips, and
+this mod as a zip of `develop` `1c1280f`. The referee payload in the battle's server log
+(`--ai-log`) holds each army's AI files:
+
+- An Exiles army: its unit map gave the hover fabricators (Exiles #41), its tree had the
+  Shah entry from `factory_land_builds_aibf.json`, and its specs had the Shah's
+  `OrbitalDefense`, the Lice's `Amphibious`, no `SelfDestruct` on `tin_ded`, and 1 damage
+  on the NI-2. With this mod disabled, the same star's army had none of these.
+- A Bug Faction army: the 17 entries that this mod changes in
+  `bugs/factory_land_builds.json`, `bugs/factory_misc_builds.json` and
+  `bugs/factory_orbital_builds.json` had this mod's conditions, and the nuke ammo had 1
+  damage.
+
+Both armies ran GWO's Titans brain. A Penchant brain army takes its race's own build
+lists from GWO's copies of Penchant AI's files instead (GWO `docs/races.md`,
+"Penchant"). Its unit map and specs come from the root mounts above. That case was not
+tested.
+
 ## TITANS AI
 
 Source: Quitch/GW-AI-Overhaul `develop` at `5f584dff2`. The 11 files are byte copies
