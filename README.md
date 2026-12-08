@@ -31,7 +31,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds Zappers and Tempests for another planet only when an enemy has aircraft.
 - Uses only Bugs units in its scout platoons.
 - Gives the Scourge Toxin Impactor 1 direct damage, so a game with a loaded Bugs nuke silo cannot freeze.
-- Builds Belchers where its land units cannot reach the enemy, because they can cross water.
+- Builds Belchers where its land units cannot reach the enemy, because the Belcher can cross water.
 
 ### Exiles AI
 
@@ -39,9 +39,8 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds anti-air for another planet only when an enemy has aircraft.
 - Gives each Lamya its own platoon, instead of putting it in Unit Cannon platoons.
 - Gives the NI-1 Taser and NI-2 Chokehold missiles 1 direct damage, so a game with a loaded Exiles missile facility cannot freeze.
-- Builds Lice and Meerkats where its land units cannot reach the enemy, because they can cross water.
+- Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy, because those units can cross water.
 - Makes the Lice and the Meerkat amphibious units, so every AI puts them in its amphibious platoons.
-- Builds Cyclops and Gremlins where its land units cannot reach the enemy, because they can cross water.
 - Builds Cubs and Rhinos only where they can reach the enemy by land.
 
 ## Compatibility
