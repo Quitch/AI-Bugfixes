@@ -40,7 +40,8 @@ three groups:
   `bugs.json`. Do not swap it for GWO's copy, which has the same entries with the base
   `Orbital_*` template names: Penchant AI's `platoon_templates.json` beats this mod's,
   and its `Orbital_*` templates lack `Mobile`.
-- **Exiles**: `exiles/` folders, `pa/units/land/missile_facility/`, and the Lice,
+- **Exiles**: `exiles/` folders, `pa/ai/unit_maps/exiles.json`,
+  `pa/units/land/missile_facility/`, and the Lice,
   Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
   `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), built the same way.
   Except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`, which is not a
