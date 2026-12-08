@@ -18,7 +18,9 @@ with the lower priority wins. So:
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json`
   replace these, so while Penchant AI is enabled those files have only the fixes
   that its copies carry. Its Bug Faction copy carries Bug Faction #86 and #88. Its
-  Exiles copies do not carry Exiles #37.
+  Exiles copies do not carry Exiles #37. Its `platoon_templates.json` has the base
+  game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and no
+  `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)).
   Penchant AI 3.6.5 has priority 100: do not release this mod before a Penchant AI
   release with priority 90, or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
@@ -31,25 +33,28 @@ with the lower priority wins. So:
 
 ## TITANS AI
 
-Source: Quitch/GW-AI-Overhaul `develop` at `d3bf3381e`. The 11 files are byte copies
+Source: Quitch/GW-AI-Overhaul `develop` at `5f584dff2`. The 11 files are byte copies
 of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
-"What GWO changes in the `pa/ai/` files, and why", explains each item and lists the
-50 differing entries; `npm run diff:titans-ai` in GWO prints them against the
-install. Delete a file here when the base game ships every item in it.
+"What GWO changes in the `pa/ai/` files, and why", explains each item;
+`npm run diff:titans-ai` in GWO prints the differing entries against the install (55
+in these 11 files with PA 124749). GWO's twelfth file,
+`platoon_builds/platoon_orbital_builds.json` (items 14 and 15), is not copied: this
+mod carries its own, under [Bug Faction](#bug-faction). Delete a file here when the
+base game ships every item in it.
 
-| File                                                         | GWO items   |
-| ------------------------------------------------------------ | ----------- |
-| `fabber_builds/fabber_defense_builds.json`                   | 1, 11       |
-| `factory_builds/factory_air_builds.json`                     | 2           |
-| `factory_builds/factory_air_builds_additional.json`          | 2           |
-| `factory_builds/factory_land_builds.json`                    | 3           |
-| `factory_builds/factory_land_builds_additional.json`         | 3, 5        |
-| `factory_builds/factory_land_builds_x1.json`                 | 3           |
-| `factory_builds/factory_misc_builds.json`                    | 10          |
-| `factory_builds/factory_uc_builds_x1.json`                   | 4           |
-| `platoon_builds/platoon_air_builds.json`                     | 9           |
-| `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13 |
-| `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12          |
+| File                                                         | GWO items       |
+| ------------------------------------------------------------ | --------------- |
+| `fabber_builds/fabber_defense_builds.json`                   | 1, 11           |
+| `factory_builds/factory_air_builds.json`                     | 2               |
+| `factory_builds/factory_air_builds_additional.json`          | 2               |
+| `factory_builds/factory_land_builds.json`                    | 3               |
+| `factory_builds/factory_land_builds_additional.json`         | 3, 5            |
+| `factory_builds/factory_land_builds_x1.json`                 | 3               |
+| `factory_builds/factory_misc_builds.json`                    | 10              |
+| `factory_builds/factory_uc_builds_x1.json`                   | 4               |
+| `platoon_builds/platoon_air_builds.json`                     | 9               |
+| `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13, 15 |
+| `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12              |
 
 Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag. They are
 kept so the files stay the same as GWO's.
@@ -59,6 +64,10 @@ in this mod and went into GWO with GW-AI-Overhaul #809. It matters here because 
 mod's templates replace Exiles' copy, which kept Exiles' `tin_ded` (immobile,
 `Bot & SelfDestruct`) out of Boom raids with `Mobile`. Bug Faction's
 `bug_boomer_mine_unlock` also matches the base rows. No base-game unit changes.
+
+Item 15 adds `Mobile` to the five `Orbital_*` templates. No entry in this mod names
+them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`. They are
+kept so the file stays the same as GWO's.
 
 ## Bug Faction
 
@@ -94,6 +103,14 @@ So this file follows its own rule in "Checking a source again": keep #92's fix i
 until the base game also ships the fix, even after Bug Faction ships or closes #92.
 While Bug Faction ships the file, rebuild it from Bug Faction's release. Delete it only
 when the base game and Bug Faction both have the fix.
+
+GWO's own copy of this file (`5f584dff2`, items 14 and 15) has the same entries with
+the base game's `Orbital_*` template names. This copy keeps the `Bugs_Orbital_*`
+names because of Penchant AI: its `platoon_templates.json` replaces this mod's, and
+its `Orbital_*` templates do not require `Mobile`, while nothing replaces `bugs.json`.
+With the base names, a game with Penchant AI and Bug Faction would let Bugs units
+that cannot move, such as the orbital research tokens and the Cataclysm, join orbital
+platoons.
 
 Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
 
