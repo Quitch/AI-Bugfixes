@@ -12,17 +12,19 @@ Last checked: 2026-12-06, against PA 124731 (the public branch).
 `modinfo.json` has `priority` 95. Of two server mods that ship one path, the one
 with the lower priority wins. So:
 
-- **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 from the release
-  after 3.6.5) wins. Its gated copies of 9 of the TITANS files and of
+- **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 from the release after
+  3.6.5) wins. Its gated copies of 9 of the TITANS files and of
   `bugs/factory_land_builds.json`, `exiles/factory_land_builds.json`,
-  `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json`
-  replace these, so while Penchant AI is enabled those files have only the fixes
-  that its copies carry. Its Bug Faction copy carries Bug Faction #86 and #88. Its
-  Exiles copies do not carry Exiles #37. Its `platoon_templates.json` has the base
-  game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and no
-  `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)).
-  Penchant AI 3.6.5 has priority 100: do not release this mod before a Penchant AI
-  release with priority 90, or these copies strip Penchant AI's gates.
+  `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
+  these, so while Penchant AI is enabled those files have only the fixes that its copies
+  carry. Its Bug Faction copy carries Bug Faction #86 and #88, not #93. Its Exiles
+  copies carry neither Exiles #37 nor the build-condition half of Exiles #39. So the
+  Lice, Meerkat, Cyclops, Gremlin, and Belcher still wait for a land route to the enemy,
+  and the Cub and Rhino are still built without one. Its `platoon_templates.json` has
+  the base game's `Orbital_*` templates, without `Mobile`; it ships no `bugs.json` and
+  no `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5
+  has priority 100: do not release this mod before a Penchant AI release with priority
+  90, or these copies strip Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
@@ -86,6 +88,7 @@ with the PRs that touch it merged in. All the PRs were open and unmerged.
 | #88 | `0fa26dd` | Test for the Stealth Ripper token, not any Bot token                        | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`, `pa/ai/factory_builds/bugs/factory_land_builds.json`                                   |
 | #89 | `6db03fc` | Use only Bugs units in the Bugs scout platoons                              | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
 | #92 | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
+| #93 | `2aa720e` | Build Belchers where land units cannot reach the enemy                      | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
 replaces the base game's file in every game, with or without Bug Faction, and runs
@@ -126,15 +129,17 @@ file with the PRs that touch it merged in. All the PRs were open and unmerged.
 | #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
 | #36 (part) | `b3a1910` | The Lamya's own template and platoon only                                                                                       | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                            |
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
+| #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
 `platoon_templates.json` and takes `UNITTYPE_SelfDestruct` off `tin_ded`. Neither is
-carried: a unit-type change is out of scope, and a mod cannot delete another mod's
-file. The Lamya platoon is carried because this mod's `platoon_templates.json`
-replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` template.
+carried: a unit-type change is carried only where the user has ruled it in (see
+`CLAUDE.md`), and a mod cannot delete another mod's file. The Lamya platoon is
+carried because this mod's `platoon_templates.json` replaces Exiles' copy, which kept
+the Lamya out of the base `UnitCannon` template.
 
 Exiles' own `pa/ai/platoon_builds/platoon_land_builds.json` still loads until #36
 deletes it. Its Boom raid conditions count only `Mobile` bots, which matches this

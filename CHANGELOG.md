@@ -24,6 +24,7 @@
 - Builds Zappers and Tempests for another planet only when an enemy has aircraft
 - Uses only Bugs units in its scout platoons
 - The Scourge Toxin Impactor deals 1 direct damage, so a game with a loaded Bugs nuke silo can no longer freeze
+- Builds Belchers where its land units cannot reach the enemy
 
 ### Exiles AI
 
@@ -31,6 +32,9 @@
 - Builds anti-air for another planet only when an enemy has aircraft
 - Gives each Lamya its own platoon
 - The NI-1 Taser and NI-2 Chokehold missiles deal 1 direct damage, so a game with a loaded Exiles missile facility can no longer freeze
+- Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy
+- The Lice and the Meerkat are amphibious units, so every AI puts them in its amphibious platoons
+- Builds Cubs and Rhinos only where they can reach the enemy by land
 
 ## v2.14.0 -2023-09-02
 

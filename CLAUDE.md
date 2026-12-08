@@ -39,16 +39,19 @@ three groups:
   `bugs.json`. Do not swap it for GWO's copy, which has the same entries with the base
   `Orbital_*` template names: Penchant AI's `platoon_templates.json` beats this mod's,
   and its `Orbital_*` templates lack `Mobile`.
-- **Exiles**: `exiles/` folders and `pa/units/land/missile_facility/`, built the same
-  way.
+- **Exiles**: `exiles/` folders, `pa/units/land/missile_facility/`, and the Lice and
+  Meerkat specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`), built the same way.
 
 A copy replaces its source whole, so it also hides every later change to that source.
 When a source ships the fixes, the copy is deleted or rebuilt from the new release:
 follow "Checking a source again" in `docs/sources.md`.
 
-Scope: a carried fix needs no `unit_types` change, and cannot depend on deleting
-another mod's file. The ammo files are not AI files: they give zero-damage missiles 1
-direct damage, because a loaded zero-damage missile can freeze the game.
+Scope: a carried fix cannot depend on deleting another mod's file, and it changes no
+`unit_types` unless the user has ruled that change in. The one so ruled is `Amphibious`
+on the Exiles Lice and Meerkat: without it they join no amphibious platoon, and the
+alternative is a row for those two units in every amphibious template. The ammo files
+are not AI files: they give zero-damage missiles 1 direct damage, because a loaded
+zero-damage missile can freeze the game.
 
 ## Load order
 
