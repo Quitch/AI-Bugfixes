@@ -203,7 +203,9 @@ on the planet. The AI remembers a structure until it sees the spot again, so its
 stayed not Active, threat response held its army at home, and its fabricators stopped
 building. At 130 the recover shot needs an enemy within 130 when it fires, so after a
 fight with no enemy left in range the turret stays deployed. If a PA build stops
-counting self-destruct tools in threat reach, this copy is no longer needed. Tested
+counting self-destruct tools in threat reach, this copy is no longer needed. If Exiles
+closes #42 without merging it, keep this copy, unless Exiles shipped a different fix or
+workaround instead (user ruling, 2026-12-09). Tested
 2026-12-08 on PA 124749 (labs): the threat table gave the turret reach 130, and on Alloy
 a Q-Uber army facing Absurd, both Exiles, kept attacking and won at 23.8 minutes. With
 reach 5000 in the same match, Q-Uber's base threat reading was set 96-100% of the time
@@ -246,7 +248,10 @@ Not carried:
    fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
    `bugs.json` while the orbital file is carried. And except
-   `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4.
+   `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4. And
+   except `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`: if #42 is closed,
+   keep the file, unless Exiles closed #42 because it shipped a different fix or
+   workaround (user ruling, 2026-12-09).
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed, or if #28 is closed: the entry's cap counts the Shah only by

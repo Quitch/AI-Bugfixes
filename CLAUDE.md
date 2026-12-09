@@ -71,7 +71,9 @@ files: they give zero-damage missiles 1 direct damage, because a loaded zero-dam
 missile can freeze the game. The Ambush Turret's recover tool is not an AI file
 either, and it changes the turret for players too. It is carried by user ruling
 (2026-12-08): at its range of 5000 the AI gives a deployed turret a threat reach of
-5000, so one sighting holds every AI that faces Exiles at home.
+5000, so one sighting holds every AI that faces Exiles at home. If Exiles closes #42
+without merging it, keep the copy, unless Exiles shipped a different fix or workaround
+instead (user ruling, 2026-12-09).
 
 ## Load order
 
