@@ -119,7 +119,8 @@ kept so the file stays the same as GWO's.
 
 Version at the last check: **1.40** (Community Mods, build 124667, 2026-09-11), which
 is Ferret-Master/Bug-Faction `main` at `d468425`. Each file below is the 1.40 file
-with the PRs that touch it merged in. All the PRs were open and unmerged.
+with the PRs that touch it merged in. All the PRs were open and unmerged. Licence:
+MIT.
 
 | PR  | Head      | Fix                                                                         | Files                                                                                                                                          |
 | --- | --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -166,7 +167,9 @@ Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
 Version at the last check: **0.8.5.4** (Community Mods, build 124730, 2026-11-18),
 which is NikolaMX/Exiles-Faction `main` at `638a040`. Each file below is the 0.8.5.4
 file with the PRs that touch it merged in, except `factory_land_builds_aibf.json`,
-which holds only #38's entry (see below). All the PRs were open and unmerged.
+which holds only #38's entry (see below). All the PRs were open and unmerged. Licence:
+the Exiles Custom Mod Licence, which replaced MIT at `638a040` (2026-11-30) and does not
+allow commercial use without the copyright holder's prior written permission.
 
 | PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -239,11 +242,12 @@ Not carried:
 1. Compare the version on Community Mods
    (`https://mods.planetaryannihilation.net/community-mods/mods`) with the one above.
    Both factions publish `main`, so a merged PR is released once the version changes.
+   Also compare each source's `LICENSE` with the text in `THIRD-PARTY-NOTICES.md`.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix.
 3. Rebuild each file from the new release with the PRs still carried, or delete it
-   when none is left, and update this page. Except
+   when none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
    fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
