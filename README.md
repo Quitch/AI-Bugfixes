@@ -12,7 +12,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 ### Every AI
 
-- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. The fix is to the turret, not to any AI's files, so every AI gets it, Queller included. It changes the turret for players too: after a fight, the turret stays deployed until an enemy has been within 130 of it for 45 seconds.
+- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. Every AI that faces Exiles gets this fix, Queller included. It changes the turret for players too: after a fight, the turret stays deployed until an enemy has been within 130 of it for 45 seconds.
 
 ### TITANS AI
 
