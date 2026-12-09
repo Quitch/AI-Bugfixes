@@ -10,6 +10,10 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 ## What It Does
 
+### Every AI
+
+- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. Every AI that faces Exiles gets this fix, Queller included. It changes the turret for players too: after a fight, the turret stays deployed until an enemy has been within 130 of it for 45 seconds.
+
 ### TITANS AI
 
 - Builds anti-air bots and vehicles for another planet only when an enemy has aircraft.
@@ -46,10 +50,9 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds Shahs against orbital units even when it can afford its other advanced tanks.
 - Stops counting its dead Tins as Boom bots.
 - Builds the Hover Fabricator and the Advanced Hover Fabricator, which its vehicle factories offer, in place of the old vehicle fabricators that players cannot build.
-- No longer keeps its army at home for the rest of the game after it sees a deployed Ambush Turret. Every AI that faces Exiles gets this fix. It changes the turret for players too: after a fight, the turret stays deployed until an enemy has been within 130 of it for 45 seconds.
 
 ## Compatibility
 
 - Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
-- The Bug Faction and Exiles fixes are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
+- The Bug Faction and Exiles fixes, and the Ambush Turret fix, are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
 - Galactic War loads this mod only with GW Server Mods. With it, Galactic War uses this mod's files as a skirmish does, for GW-AI-Overhaul's Bug Faction and Exiles armies too. GW-AI-Overhaul's Penchant AI armies use its own copies of some faction build files, as a skirmish uses Penchant AI's copies.

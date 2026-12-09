@@ -114,7 +114,10 @@ can apply (`docs/sources.md`, "Galactic War").
 
 Adding or dropping a fix changes three places together: `docs/sources.md`, the README's
 "What It Does" list, and `CHANGELOG.md` under `## Unreleased`. Both lists group fixes by
-TITANS, Bug Faction, and Exiles, and say what the AI now does, not which file changed.
+Every AI, TITANS, Bug Faction, and Exiles, and say what the AI now does, not which file
+changed. Every AI holds a fix that reaches each AI whatever faction it plays, such as
+the Ambush Turret's recover range. A change to a faction's units that helps only an AI
+playing that faction stays under the faction.
 
 ## Release flow
 
