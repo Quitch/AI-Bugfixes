@@ -22,8 +22,11 @@ its own `CLAUDE.md` identifies it. Treat it as read-only reference. The stock co
 
 [`docs/sources.md`](docs/sources.md) is the record of every file under `pa/`: its
 source, the source version or commit, the fixes it carries, and the upstream PR heads.
-Read it before touching `pa/`, and change it with any change there. The files fall into
-three groups:
+Read it before touching `pa/`, and change it with any change there. Bug Faction's MIT
+License and Exiles' licence require a notice in each copy: `THIRD-PARTY-NOTICES.md`,
+which ships, lists every Bug Faction and Exiles file with its changes, its source's
+copyright line, and its licence text. Change it with any change to those files, or to a
+source's version or licence. The files fall into three groups:
 
 - **TITANS AI**: 11 files under `pa/ai/` outside the faction folders, listed in
   `docs/sources.md`. They are byte copies of GW-AI-Overhaul's `pa/ai/` files at the
@@ -133,7 +136,8 @@ these differences, and no others:
 The `icon` URL points at `develop` on both branches, so `images/icon.png` must stay
 there. `.gitattributes` export-ignores `docs/`, `images/`, `scripts/`, `test/`, and the
 tooling, so the release archive holds only `modinfo.json`, `pa/`, `README.md`,
-`CHANGELOG.md`, and `LICENSE`. Add any new dev-only file to that list.
+`CHANGELOG.md`, `LICENSE`, and `THIRD-PARTY-NOTICES.md`. Add any new dev-only file to
+that list.
 
 `npm run release:master` (`scripts/release-master.js`) builds every `master` commit
 from `develop`. Never merge between the two branches by hand: merging `develop` into
