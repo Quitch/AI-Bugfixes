@@ -1,6 +1,6 @@
 # Third-party notices
 
-This mod is licensed under the Creative Commons Attribution 4.0 International licence in [`LICENSE`](LICENSE), except for the files listed below. They are copies of Bug Faction and Exiles files, changed by this mod, and each stays under its source's licence. Both licences are reproduced in full below.
+This mod's own work is licensed under the Creative Commons Attribution 4.0 International licence in [`LICENSE`](LICENSE). The files listed below hold Bug Faction and Exiles content, changed by this mod, and each stays under its source's licence. Both licences are reproduced in full below.
 
 ## Bug Faction
 
@@ -13,7 +13,7 @@ Each file is Bug Faction 1.40's file, with these changes:
 | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`  | The Stealth Ripper research no longer needs the AI to have no basic bot factory, and it tests for the Stealth Ripper's research token, not any bot token                                                        |
 | `pa/ai/factory_builds/bugs/factory_land_builds.json`    | The Ripper and Stealth Ripper entries test for the Stealth Ripper research token, not any bot token. Zappers and Tempests for another planet need enemy aircraft in the system. The Belcher needs no land route |
 | `pa/ai/factory_builds/bugs/factory_misc_builds.json`    | The nuke and anti-nuke open-slot tests name their unit                                                                                                                                                          |
-| `pa/ai/factory_builds/bugs/factory_orbital_builds.json` | The orbital research units test for their research token, not the research station. The orbital fighter and laser platform caps count only mobile units                                                         |
+| `pa/ai/factory_builds/bugs/factory_orbital_builds.json` | The orbital research units test for their research token, not the research station. The orbital fighter and laser platform caps, and the Advanced Orbital Radar's orbital fighter test, count only mobile units |
 | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`     | Scout platoons take only Bugs units                                                                                                                                                                             |
 | `pa/ai/platoon_builds/bugs/platoon_land_builds.json`    | Scout platoons take only Bugs units                                                                                                                                                                             |
 | `pa/ai/platoon_templates/bugs.json`                     | Scout templates take only Bugs units                                                                                                                                                                            |
@@ -24,25 +24,26 @@ Each file is Bug Faction 1.40's file, with these changes:
 
 [Exiles](https://github.com/NikolaMX/Exiles-Faction) by Nikola "NikolaMX" Michaylov. Copyright (c) 2026 Nikola "NikolaMX" Michaylov. Licensed under the Exiles Custom Mod Licence, which does not allow commercial use without the copyright holder's prior written permission.
 
-Each file is Exiles 0.8.5.4's file, with these changes:
+Each file is Exiles 0.8.5.4's file, with these changes, except where its row says otherwise:
 
-| File                                                        | Changes                                                                                                                                               |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` | The anti-air tower entries have separate rows for Galactic War AIs, which need enemy aircraft on the planet                                           |
-| `pa/ai/factory_builds/exiles/factory_air_builds.json`       | The fighter entries have separate rows for Galactic War AIs, which need enemy aircraft on the planet                                                  |
-| `pa/ai/factory_builds/exiles/factory_land_builds.json`      | Mobile anti-air for another planet needs enemy aircraft in the system. The land route test moves from units that can cross water to units that cannot |
-| `pa/ai/factory_builds/exiles/factory_misc_builds.json`      | The nuke and anti-nuke open-slot tests name their unit                                                                                                |
-| `pa/ai/platoon_templates/exiles/platoon_templates.json`     | Adds the `Exiles_Lamya` template                                                                                                                      |
-| `pa/ai/unit_maps/exiles.json`                               | The basic and advanced vehicle fabricators map to the Hover Fabricator and the Advanced Hover Fabricator                                              |
-| `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`     | `max_range` 5000 to 130                                                                                                                               |
-| `pa/units/land/lice/lice.json`                              | Adds `UNITTYPE_Amphibious`                                                                                                                            |
-| `pa/units/land/meerkat/meerkat.json`                        | Adds `UNITTYPE_Amphibious`                                                                                                                            |
-| `pa/units/land/missile_facility/large_DOT_ammo.json`        | `damage` 0 to 1                                                                                                                                       |
-| `pa/units/land/missile_facility/large_stun_ammo.json`       | `damage` 0 to 1                                                                                                                                       |
-| `pa/units/land/shah/shah.json`                              | Adds `UNITTYPE_OrbitalDefense`                                                                                                                        |
-| `pa/units/land/tin/dead/tin_ded.json`                       | Removes `UNITTYPE_SelfDestruct`                                                                                                                       |
+| File                                                        | Changes                                                                                                                                                           |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` | The anti-air tower entries have separate rows for Galactic War AIs, which need enemy aircraft on the planet                                                       |
+| `pa/ai/factory_builds/exiles/factory_air_builds.json`       | The fighter entries have separate rows for Galactic War AIs, which need enemy aircraft on the planet, or in the system when the AI is alone on its planet         |
+| `pa/ai/factory_builds/exiles/factory_land_builds.json`      | Mobile anti-air for another planet needs enemy aircraft in the system. The land route test moves from units that can cross water to units that cannot             |
+| `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` | Not an Exiles file. Holds a copy of the Advanced Orbital Defence Vehicle entry from Exiles' `factory_land_builds.json`, renamed, with priority 199 in place of 97 |
+| `pa/ai/factory_builds/exiles/factory_misc_builds.json`      | The nuke and anti-nuke open-slot tests name their unit                                                                                                            |
+| `pa/ai/platoon_templates/exiles/platoon_templates.json`     | Adds the `Exiles_Lamya` template                                                                                                                                  |
+| `pa/ai/unit_maps/exiles.json`                               | The basic and advanced vehicle fabricators map to the Hover Fabricator and the Advanced Hover Fabricator                                                          |
+| `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`     | `max_range` 5000 to 130                                                                                                                                           |
+| `pa/units/land/lice/lice.json`                              | Adds `UNITTYPE_Amphibious`                                                                                                                                        |
+| `pa/units/land/meerkat/meerkat.json`                        | Adds `UNITTYPE_Amphibious`                                                                                                                                        |
+| `pa/units/land/missile_facility/large_DOT_ammo.json`        | `damage` 0 to 1                                                                                                                                                   |
+| `pa/units/land/missile_facility/large_stun_ammo.json`       | `damage` 0 to 1                                                                                                                                                   |
+| `pa/units/land/shah/shah.json`                              | Adds `UNITTYPE_OrbitalDefense`                                                                                                                                    |
+| `pa/units/land/tin/dead/tin_ded.json`                       | Removes `UNITTYPE_SelfDestruct`                                                                                                                                   |
 
-`pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` is not an Exiles file. It holds a copy of the Advanced Orbital Defence Vehicle entry from Exiles' `pa/ai/factory_builds/exiles/factory_land_builds.json`, renamed, with priority 199 in place of 97.
+`pa/ai/platoon_builds/exiles/platoon_misc_builds.json` is this mod's own work, not a copy of an Exiles file.
 
 ## Licence texts
 

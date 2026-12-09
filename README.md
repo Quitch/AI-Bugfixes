@@ -56,4 +56,4 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 ## Licence
 
-This mod is licensed under [CC BY 4.0](LICENSE), except for the Bug Faction and Exiles files it carries, which keep their own licences. The Exiles licence does not allow commercial use without the copyright holder's prior written permission. [Third-party notices](THIRD-PARTY-NOTICES.md) lists those files, with their changes, copyright notices, and licence texts.
+This mod's own work is licensed under [CC BY 4.0](LICENSE). The Bug Faction and Exiles files it carries keep their own licences. The Exiles licence does not allow commercial use without the copyright holder's prior written permission. [Third-party notices](THIRD-PARTY-NOTICES.md) lists those files, with their changes, copyright notices, and licence texts.
