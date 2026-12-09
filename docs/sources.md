@@ -178,6 +178,7 @@ which holds only #38's entry (see below). All the PRs were open and unmerged.
 | #38        | `36acc69` | Build the Shah at the Advanced AA Vehicle's priority                                                                            | `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`                                                                                                                |
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 | #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
+| #42        | `a924fd3` | Shorten the Ambush Turret's recover range from 5000 to 130                                                                      | `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`                                                                                                                    |
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -193,6 +194,23 @@ personalities and Penchant AI, also without Exiles, because such an AI loads eac
 first AI army loads the map, the server logs one `Error opening struct UnitSpec` line for
 each missing spec (84), and the AI plays on. Tested 2026-12-08: two Absurd armies with
 the base Commander played to sim 374.
+
+#42 changes a unit, not an AI file, so it applies to every player and helps every AI
+that faces Exiles. The AI takes a unit's threat reach from its longest weapon, and the
+recover tool, a zero-damage self-destruct that hides the deployed turret again, is the
+turret's longest. At 5000, one deployed turret put AntiSurface threat over every base
+on the planet. The AI remembers a structure until it sees the spot again, so its bases
+stayed not Active, threat response held its army at home, and its fabricators stopped
+building. At 130 the recover shot needs an enemy within 130 when it fires, so after a
+fight with no enemy left in range the turret stays deployed. If a PA build stops
+counting self-destruct tools in threat reach, this copy is no longer needed. If Exiles
+closes #42 without merging it, keep this copy, unless Exiles shipped a different fix or
+workaround instead (user ruling, 2026-12-09). Tested
+2026-12-08 on PA 124749 (labs): the threat table gave the turret reach 130, and on Alloy
+a Q-Uber army facing Absurd, both Exiles, kept attacking and won at 23.8 minutes. With
+reach 5000 in the same match, Q-Uber's base threat reading was set 96-100% of the time
+from 14 minutes (except at 22-24 minutes), up to 223 of its units sat at home, and the
+game had no winner at the 40-minute limit.
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
@@ -230,7 +248,10 @@ Not carried:
    fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
    `bugs.json` while the orbital file is carried. And except
-   `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4.
+   `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4. And
+   except `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`: if #42 is closed,
+   keep the file, unless Exiles closed #42 because it shipped a different fix or
+   workaround (user ruling, 2026-12-09).
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed, or if #28 is closed: the entry's cap counts the Shah only by
