@@ -75,9 +75,11 @@ Both armies ran GWO's Titans brain. A Penchant brain army takes the race build l
 that GWO ships under `/pa/ai_penchant/` from GWO, as a skirmish takes them from Penchant
 AI. Of this mod's files, those are Exiles' `factory_air_builds.json`,
 `factory_land_builds.json` and `fabber_defense_builds_air.json`, and Bug Faction's
-`factory_land_builds.json` and `fabber_defense_builds.json`. It takes the rest of the
-race's AI, its unit map, and its specs from the root mounts above (GWO `docs/races.md`,
-"Penchant"). That case was not tested.
+`factory_land_builds.json` and `fabber_defense_builds.json`. GWO's copy of
+`fabber_defense_builds.json` does not carry Bug Faction #96 until GWO syncs it from
+Penchant AI (Quitch/GW-AI-Overhaul#843). The army takes the rest of the race's AI, its
+unit map, and its specs from the root mounts above (GWO `docs/races.md`, "Penchant").
+That case was not tested.
 
 ## TITANS AI
 
