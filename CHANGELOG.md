@@ -8,26 +8,24 @@
 
 ### TITANS AI
 
-- Builds anti-air bots and vehicles for another planet only when an enemy has aircraft
-- Builds anti-air bots from the Unit Cannon only when an enemy has aircraft
-- Keeps anti-nuke launchers out of land attack platoons
-- Keeps faction units that cannot move, such as Exiles' dead Tins and Bug Faction's Boomer mine unlock, out of Boom raid platoons
+- Builds anti-air bots and vehicles for another planet, and anti-air bots from the Unit Cannon, only when an enemy has aircraft
+- Correctly forms its land attack and Boom raid platoons
 - Sends Booms and Locusts through teleporters when it reinforces another planet
 - Attacks with Hornets and Wyrms
-- Attacks with orbital titans, such as the Helios and Legion's Tyr, when the enemy has no orbital units
+- Attacks with orbital titans when the enemy has no orbital units
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher
-- No longer builds Pelters because of enemy structures in orbit
-- Penchant AI's copies of the AI files both mods change take precedence, so its personalities keep working
+- Correctly counts targets for its Pelters
+- Penchant AI's personalities keep working with this mod enabled
 
 ### Bug Faction AI
 
 - Builds orbital units only after their research has finished
 - Researches the Stealth Ripper
 - Builds anti-nuke missiles beside a full nuke silo
-- Counts only mobile units in its orbital fighter and laser caps
+- Correctly counts its orbital fighters and lasers
 - Builds Zappers and Tempests for another planet only when an enemy has aircraft
-- Uses only Bugs units in its scout platoons
-- The Scourge Toxin Impactor deals 1 direct damage, so a game with a loaded Bugs nuke silo can no longer freeze
+- Correctly forms its scout platoons
+- A loaded Bugs nuke silo no longer freezes the game
 - Builds Belchers where its land units cannot reach the enemy
 
 ### Exiles AI
@@ -35,14 +33,14 @@
 - Builds anti-nuke missiles beside a full missile facility
 - Builds anti-air for another planet only when an enemy has aircraft
 - Gives each Lamya its own platoon
-- The NI-1 Taser and NI-2 Chokehold missiles deal 1 direct damage, so a game with a loaded Exiles missile facility can no longer freeze
+- A loaded Exiles missile facility no longer freezes the game
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy
-- The Lice and the Meerkat are amphibious units, so every AI puts them in its amphibious platoons
+- Every AI puts the Lice and the Meerkat in its amphibious platoons
 - Builds Cubs and Rhinos only where they can reach the enemy by land
 - Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts
 - Builds Shahs against orbital units even when it can afford its other advanced tanks
-- Stops counting its dead Tins as Boom bots
-- Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the old vehicle fabricators that players cannot build
+- Correctly counts its Boom bots
+- Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build
 
 ## v2.14.0 -2023-09-02
 
