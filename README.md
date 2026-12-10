@@ -34,6 +34,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Correctly forms its scout platoons.
 - A loaded Bugs nuke silo no longer freezes the game.
 - Builds Belchers where its land units cannot reach the enemy.
+- Correctly counts its artillery when it builds Lilu Nests.
 
 ### Exiles AI
 
