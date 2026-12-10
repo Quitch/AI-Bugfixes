@@ -50,7 +50,9 @@ and in a battle every server mod beats every client mod, GWO included (GWSM
 one with the lower priority wins, as in a skirmish. So Galactic War uses this mod's
 copies as a skirmish does: over Exiles' (99) and Bug Faction's (100), and also over GWO's
 own copies of the same paths. The 13 TITANS files change nothing there only while they
-stay byte copies of GWO's. `platoon_orbital_builds.json` is not one: its
+stay byte copies of the files in the GWO release that runs the war. A GWO release
+without item 16 has no copy of the two orbital fabber files, so there this mod's two
+replace the base game's. `platoon_orbital_builds.json` is not one of the 13: its
 `Bugs_Orbital_*` template names replace GWO's copy for every army. GWSM cannot mount a
 folder at the root, so only a zip install, as Community Mods installs it, reaches
 Galactic War. A `-dev` folder checkout does not.
@@ -83,10 +85,9 @@ That case was not tested.
 
 ## TITANS AI
 
-Source: Quitch/GW-AI-Overhaul at `78b85def9`, the head of its PR #846, which adds the two orbital
-fabber files to `develop`. Point this at the merge commit once that PR merges. The 13
-files are byte copies
-of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
+Source: Quitch/GW-AI-Overhaul at `78b85def9`, the head of its PR #846, which adds the
+two orbital fabber files to `develop`. Point this at the merge commit once that PR
+merges. The 13 files are byte copies of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
 "What GWO changes in the `pa/ai/` files, and why", explains each item;
 `npm run diff:titans-ai` in GWO prints the differing entries against the install (57
 in these 13 files with PA 124751, the labs build, on 2026-12-10). GWO's other file,
@@ -120,6 +121,10 @@ This mod's `tin_ded` has no `SelfDestruct` (Exiles #36), so item 13 now matters 
 Bug Faction's `bug_boomer_mine_unlock`, which also matches the base rows, and for
 Exiles' own `tin_ded` if this mod's copy is deleted. No base-game unit changes.
 
+Item 15 adds `Mobile` to the five `Orbital_*` templates. No entry in this mod names
+them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`. They are
+kept so the file stays the same as GWO's.
+
 Item 16 counts `Fabber - Orbital` in the three groups of `Orbital Launcher - Rush` and
 `Orbital Launcher - Rush - Commander`, so an orbital fabber, which cannot build the
 Orbital Launcher, no longer counts toward the fabbers the rush waits for. The base
@@ -129,10 +134,6 @@ AI included, so both apply with Penchant AI enabled. Bug Faction, Exiles, and Le
 run their own rush entries, in their own files, and each has an open PR for the same
 count (Ferret-Master/Bug-Faction #97, NikolaMX/Exiles-Faction #46,
 Legion-Expansion/Legion-Expansion #829). Those are not carried.
-
-Item 15 adds `Mobile` to the five `Orbital_*` templates. No entry in this mod names
-them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`. They are
-kept so the file stays the same as GWO's.
 
 ## Bug Faction
 
@@ -172,7 +173,7 @@ until the base game also ships the fix, even after Bug Faction ships or closes #
 While Bug Faction ships the file, rebuild it from Bug Faction's release. Delete it only
 when the base game and Bug Faction both have the fix.
 
-GWO's own copy of this file (`5f584dff2`, items 14 and 15) has the same entries with
+GWO's own copy of this file (`78b85def9`, items 14 and 15) has the same entries with
 the base game's `Orbital_*` template names. This copy keeps the `Bugs_Orbital_*`
 names because of Penchant AI: its `platoon_templates.json` replaces this mod's, and
 its `Orbital_*` templates do not require `Mobile`, while nothing replaces `bugs.json`.
