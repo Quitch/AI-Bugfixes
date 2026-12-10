@@ -12,44 +12,42 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 ### Every AI
 
-- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. Every AI that faces Exiles gets this fix, Queller included. It changes the turret for players too: after a fight, the turret stays deployed until an enemy has been within 130 of it for 45 seconds.
+- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. After a fight, the turret now stays deployed until an enemy has been within 130 of it for 45 seconds.
 
 ### TITANS AI
 
-- Builds anti-air bots and vehicles for another planet only when an enemy has aircraft.
-- Builds anti-air bots from the Unit Cannon only when an enemy has aircraft.
-- Keeps anti-nuke launchers, which cannot move, out of land attack platoons.
-- Keeps faction units that cannot move, such as Exiles' dead Tins and Bug Faction's Boomer mine unlock, out of Boom raid platoons.
+- Builds anti-air bots and vehicles for another planet, and anti-air bots from the Unit Cannon, only when an enemy has aircraft.
+- Correctly forms its land attack and Boom raid platoons.
 - Sends Booms and Locusts through teleporters when it reinforces another planet.
 - Attacks with Hornets and Wyrms.
-- Attacks with orbital titans, such as the Helios and Legion's Tyr, when the enemy has no orbital units.
+- Attacks with orbital titans when the enemy has no orbital units.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
-- No longer builds Pelters because of enemy structures in orbit, which artillery cannot hit.
+- Correctly counts targets for its Pelters.
 
 ### Bug Faction AI
 
 - Builds orbital units only after their research has finished.
 - Researches the Stealth Ripper.
 - Builds anti-nuke missiles beside a full nuke silo.
-- Counts only mobile units in its orbital fighter and laser caps.
+- Correctly counts its orbital fighters and lasers.
 - Builds Zappers and Tempests for another planet only when an enemy has aircraft.
-- Uses only Bugs units in its scout platoons.
-- Gives the Scourge Toxin Impactor 1 direct damage, so a game with a loaded Bugs nuke silo cannot freeze.
-- Builds Belchers where its land units cannot reach the enemy, because the Belcher can cross water.
+- Correctly forms its scout platoons.
+- A loaded Bugs nuke silo no longer freezes the game.
+- Builds Belchers where its land units cannot reach the enemy.
 
 ### Exiles AI
 
 - Builds anti-nuke missiles beside a full missile facility.
 - Builds anti-air for another planet only when an enemy has aircraft.
-- Gives each Lamya its own platoon, instead of putting it in Unit Cannon platoons.
-- Gives the NI-1 Taser and NI-2 Chokehold missiles 1 direct damage, so a game with a loaded Exiles missile facility cannot freeze.
-- Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy, because those units can cross water.
-- Makes the Lice and the Meerkat amphibious units, so every AI puts them in its amphibious platoons.
+- Gives each Lamya its own platoon.
+- A loaded Exiles missile facility no longer freezes the game.
+- Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy.
+- Every AI puts the Lice and the Meerkat in its amphibious platoons.
 - Builds Cubs and Rhinos only where they can reach the enemy by land.
 - Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts.
 - Builds Shahs against orbital units even when it can afford its other advanced tanks.
-- Stops counting its dead Tins as Boom bots.
-- Builds the Hover Fabricator and the Advanced Hover Fabricator, which its vehicle factories offer, in place of the old vehicle fabricators that players cannot build.
+- Correctly counts its Boom bots.
+- Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build.
 
 ## Compatibility
 
