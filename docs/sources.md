@@ -18,13 +18,14 @@ with the lower priority wins. So:
   `bugs/factory_land_builds.json`, `bugs/fabber_defense_builds.json`,
   `exiles/factory_land_builds.json`, `exiles/factory_air_builds.json` and
   `exiles/fabber_defense_builds_air.json` replace these, so while Penchant AI is enabled
-  those files have only the fixes that its copies carry. Its copy of
-  `bugs/factory_land_builds.json` carries Bug Faction #86 and #88, not #93. Its copy of
-  `bugs/fabber_defense_builds.json` carries Bug Faction #96 from
-  Quitch/AI-Personalities#88 on. Its Exiles copies carry neither Exiles #37 nor the
-  build-condition half of Exiles #39, and keep the Shah at priority 97. So the Lice,
-  Meerkat, Cyclops, Gremlin, and Belcher still wait for a land route to the enemy, and
-  the Cub and Rhino are still built without one.
+  those files have only the fixes that its copies carry. No Penchant AI release has
+  priority 90 yet, so these are its copies on `develop` at `07314d1` (2026-12-10).
+  Check them again when that release ships. Its copy of
+  `bugs/factory_land_builds.json` carries Bug Faction #86, #88, and #93, and its copy of
+  `bugs/fabber_defense_builds.json` carries Bug Faction #96. Its Exiles copies carry the
+  build-condition half of Exiles #39 but not #37, and keep the Shah at priority 97. So
+  Exiles' anti-air bots and vehicles are still built for another planet when no enemy
+  has aircraft.
   Exiles #38's priority-199 Shah entry is in a file of its own, which Penchant AI does
   not ship, so it still applies. Penchant AI ships no unit map, so this mod's
   `unit_maps/exiles.json` (Exiles #41) also applies. Penchant AI's
@@ -78,9 +79,10 @@ that GWO ships under `/pa/ai_penchant/` from GWO, as a skirmish takes them from 
 AI. Of this mod's files, those are Exiles' `factory_air_builds.json`,
 `factory_land_builds.json` and `fabber_defense_builds_air.json`, and Bug Faction's
 `factory_land_builds.json` and `fabber_defense_builds.json`. GWO's copy of
-`fabber_defense_builds.json` does not carry Bug Faction #96 until GWO syncs it from
-Penchant AI (Quitch/GW-AI-Overhaul#843). The army takes the rest of the race's AI, its
-unit map, and its specs from the root mounts above (GWO `docs/races.md`, "Penchant").
+`fabber_defense_builds.json` carries Bug Faction #96 from GWO `develop` at `b6802eb79`
+(Quitch/GW-AI-Overhaul#847), which no GWO release has yet. The army takes the rest of
+the race's AI, its unit map, and its specs from the root mounts above (GWO
+`docs/races.md`, "Penchant").
 That case was not tested.
 
 ## TITANS AI
