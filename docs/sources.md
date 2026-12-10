@@ -85,9 +85,8 @@ That case was not tested.
 
 ## TITANS AI
 
-Source: Quitch/GW-AI-Overhaul at `78b85def9`, the head of its PR #846, which adds the
-two orbital fabber files to `develop`. Point this at the merge commit once that PR
-merges. The 13 files are byte copies of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
+Source: Quitch/GW-AI-Overhaul `develop` at `12bd518e9`. The 13 files are byte copies
+of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
 "What GWO changes in the `pa/ai/` files, and why", explains each item;
 `npm run diff:titans-ai` in GWO prints the differing entries against the install (57
 in these 13 files with PA 124751, the labs build, on 2026-12-10). GWO's other file,
@@ -173,7 +172,7 @@ until the base game also ships the fix, even after Bug Faction ships or closes #
 While Bug Faction ships the file, rebuild it from Bug Faction's release. Delete it only
 when the base game and Bug Faction both have the fix.
 
-GWO's own copy of this file (`78b85def9`, items 14 and 15) has the same entries with
+GWO's own copy of this file (`12bd518e9`, items 14 and 15) has the same entries with
 the base game's `Orbital_*` template names. This copy keeps the `Bugs_Orbital_*`
 names because of Penchant AI: its `platoon_templates.json` replaces this mod's, and
 its `Orbital_*` templates do not require `Mobile`, while nothing replaces `bugs.json`.
