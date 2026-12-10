@@ -28,7 +28,7 @@ which ships, lists every file that holds Bug Faction or Exiles content, with its
 changes, its source's copyright line, and its licence text. Change it with any change to
 those files, or to a source's version or licence. The files fall into three groups:
 
-- **TITANS AI**: 11 files under `pa/ai/` outside the faction folders, listed in
+- **TITANS AI**: 13 files under `pa/ai/` outside the faction folders, listed in
   `docs/sources.md`. They are byte copies of GW-AI-Overhaul's `pa/ai/` files at the
   commit named there; GWO's `docs/shadowing.md` explains each numbered fix. Keep them
   byte copies. The Boom raid fix, which started here, went into GWO (#809) rather than

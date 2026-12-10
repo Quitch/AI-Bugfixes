@@ -46,7 +46,7 @@ and in a battle every server mod beats every client mod, GWO included (GWSM
 `docs/design.md`, "Which mod wins a path"). Of two server mods that ship one path, the
 one with the lower priority wins, as in a skirmish. So Galactic War uses this mod's
 copies as a skirmish does: over Exiles' (99) and Bug Faction's (100), and also over GWO's
-own copies of the same paths. The 11 TITANS files change nothing there only while they
+own copies of the same paths. The 13 TITANS files change nothing there only while they
 stay byte copies of GWO's. `platoon_orbital_builds.json` is not one: its
 `Bugs_Orbital_*` template names replace GWO's copy for every army. GWSM cannot mount a
 folder at the root, so only a zip install, as Community Mods installs it, reaches
@@ -78,11 +78,13 @@ tested.
 
 ## TITANS AI
 
-Source: Quitch/GW-AI-Overhaul `develop` at `5f584dff2`. The 11 files are byte copies
+Source: Quitch/GW-AI-Overhaul at `78b85def9`, the head of its PR #846, which adds the two orbital
+fabber files to `develop`. Point this at the merge commit once that PR merges. The 13
+files are byte copies
 of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
 "What GWO changes in the `pa/ai/` files, and why", explains each item;
-`npm run diff:titans-ai` in GWO prints the differing entries against the install (55
-in these 11 files with PA 124749, the labs build, on 2026-12-08). GWO's twelfth file,
+`npm run diff:titans-ai` in GWO prints the differing entries against the install (57
+in these 13 files with PA 124751, the labs build, on 2026-12-10). GWO's other file,
 `platoon_builds/platoon_orbital_builds.json` (items 14 and 15), is not copied: this
 mod carries its own, under [Bug Faction](#bug-faction). Delete a file here when the
 base game ships every item in it.
@@ -90,6 +92,8 @@ base game ships every item in it.
 | File                                                         | GWO items       |
 | ------------------------------------------------------------ | --------------- |
 | `fabber_builds/fabber_defense_builds.json`                   | 1, 11           |
+| `fabber_builds/fabber_orbital_additional.json`               | 16              |
+| `fabber_builds/fabber_orbital_builds.json`                   | 16              |
 | `factory_builds/factory_air_builds.json`                     | 2               |
 | `factory_builds/factory_air_builds_additional.json`          | 2               |
 | `factory_builds/factory_land_builds.json`                    | 3               |
@@ -110,6 +114,16 @@ Exiles' copy, which kept Exiles' immobile `tin_ded` out of Boom raids with `Mobi
 This mod's `tin_ded` has no `SelfDestruct` (Exiles #36), so item 13 now matters for
 Bug Faction's `bug_boomer_mine_unlock`, which also matches the base rows, and for
 Exiles' own `tin_ded` if this mod's copy is deleted. No base-game unit changes.
+
+Item 16 counts `Fabber - Orbital` in the three groups of `Orbital Launcher - Rush` and
+`Orbital Launcher - Rush - Commander`, so an orbital fabber, which cannot build the
+Orbital Launcher, no longer counts toward the fabbers the rush waits for. The base
+game counts `Fabber - (Naval & Orbital)` in the first group, where the bracket takes
+nothing away, and `Fabber` in the other two. No other mod ships either file, Penchant
+AI included, so both apply with Penchant AI enabled. Bug Faction, Exiles, and Legion
+run their own rush entries, in their own files, and each has an open PR for the same
+count (Ferret-Master/Bug-Faction #97, NikolaMX/Exiles-Faction #46,
+Legion-Expansion/Legion-Expansion #829). Those are not carried.
 
 Item 15 adds `Mobile` to the five `Orbital_*` templates. No entry in this mod names
 them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`. They are

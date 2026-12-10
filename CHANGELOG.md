@@ -15,6 +15,7 @@
 - Attacks with orbital titans when the enemy has no orbital units
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher
 - Correctly counts targets for its Pelters
+- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher
 - Penchant AI's personalities keep working with this mod enabled
 
 ### Bug Faction AI

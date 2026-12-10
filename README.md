@@ -23,6 +23,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Attacks with orbital titans when the enemy has no orbital units.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
 - Correctly counts targets for its Pelters.
+- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher.
 
 ### Bug Faction AI
 
