@@ -15,13 +15,16 @@ with the lower priority wins. So:
 
 - **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 from the release after
   3.6.5) wins. Its gated copies of 9 of the TITANS files and of
-  `bugs/factory_land_builds.json`, `exiles/factory_land_builds.json`,
-  `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
-  these, so while Penchant AI is enabled those files have only the fixes that its copies
-  carry. Its Bug Faction copy carries Bug Faction #86 and #88, not #93. Its Exiles
-  copies carry neither Exiles #37 nor the build-condition half of Exiles #39, and keep
-  the Shah at priority 97. So the Lice, Meerkat, Cyclops, Gremlin, and Belcher still
-  wait for a land route to the enemy, and the Cub and Rhino are still built without one.
+  `bugs/factory_land_builds.json`, `bugs/fabber_defense_builds.json`,
+  `exiles/factory_land_builds.json`, `exiles/factory_air_builds.json` and
+  `exiles/fabber_defense_builds_air.json` replace these, so while Penchant AI is enabled
+  those files have only the fixes that its copies carry. Its copy of
+  `bugs/factory_land_builds.json` carries Bug Faction #86 and #88, not #93. Its copy of
+  `bugs/fabber_defense_builds.json` carries Bug Faction #96 from
+  Quitch/AI-Personalities#88 on. Its Exiles copies carry neither Exiles #37 nor the
+  build-condition half of Exiles #39, and keep the Shah at priority 97. So the Lice,
+  Meerkat, Cyclops, Gremlin, and Belcher still wait for a land route to the enemy, and
+  the Cub and Rhino are still built without one.
   Exiles #38's priority-199 Shah entry is in a file of its own, which Penchant AI does
   not ship, so it still applies. Penchant AI ships no unit map, so this mod's
   `unit_maps/exiles.json` (Exiles #41) also applies. Penchant AI's
@@ -72,9 +75,11 @@ Both armies ran GWO's Titans brain. A Penchant brain army takes the race build l
 that GWO ships under `/pa/ai_penchant/` from GWO, as a skirmish takes them from Penchant
 AI. Of this mod's files, those are Exiles' `factory_air_builds.json`,
 `factory_land_builds.json` and `fabber_defense_builds_air.json`, and Bug Faction's
-`factory_land_builds.json`. It takes the rest of the race's AI, its unit map, and its
-specs from the root mounts above (GWO `docs/races.md`, "Penchant"). That case was not
-tested.
+`factory_land_builds.json` and `fabber_defense_builds.json`. GWO's copy of
+`fabber_defense_builds.json` does not carry Bug Faction #96 until GWO syncs it from
+Penchant AI (Quitch/GW-AI-Overhaul#843). The army takes the rest of the race's AI, its
+unit map, and its specs from the root mounts above (GWO `docs/races.md`, "Penchant").
+That case was not tested.
 
 ## TITANS AI
 
@@ -134,6 +139,7 @@ MIT.
 | #89 | `6db03fc` | Use only Bugs units in the Bugs scout platoons                              | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
 | #92 | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
 | #93 | `2aa720e` | Build Belchers where land units cannot reach the enemy                      | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
+| #96 | `d2019e7` | Count only Lilu Nests and Holkins in the Lilu Nest artillery cap            | `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`                                                                                          |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
 replaces the base game's file in every game, with or without Bug Faction, and runs
