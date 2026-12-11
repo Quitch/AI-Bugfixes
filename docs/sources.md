@@ -6,7 +6,7 @@ applied, except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` (see
 that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
-Last checked: 2026-12-06, against PA 124731 (the public branch).
+Last checked: 2026-12-11, against PA 124751 (the labs build).
 
 ## Load order
 
@@ -133,8 +133,10 @@ game counts `Fabber - (Naval & Orbital)` in the first group, where the bracket t
 nothing away, and `Fabber` in the other two. No other mod ships either file, Penchant
 AI included, so both apply with Penchant AI enabled. Bug Faction, Exiles, and Legion
 run their own rush entries, in their own files, and each has an open PR for the same
-count (Ferret-Master/Bug-Faction #97, NikolaMX/Exiles-Faction #46,
-Legion-Expansion/Legion-Expansion #829). Those are not carried.
+count. This mod carries Bug Faction's (#97) and Exiles' (#46), under
+[Bug Faction](#bug-faction) and [Exiles](#exiles). Legion's
+(Legion-Expansion/Legion-Expansion #829) is not carried: this mod carries no Legion
+file.
 
 ## Bug Faction
 
@@ -156,6 +158,7 @@ MIT.
 | #92 | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
 | #93 | `2aa720e` | Build Belchers where land units cannot reach the enemy                      | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
 | #96 | `d2019e7` | Count only Lilu Nests and Holkins in the Lilu Nest artillery cap            | `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`                                                                                          |
+| #97 | `243d00d` | Leave orbital fabbers out of the Spire rush count                           | `pa/ai/fabber_builds/bugs/fabber_orbital_additional.json`, `pa/ai/fabber_builds/bugs/fabber_orbital_builds.json`                               |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
 replaces the base game's file in every game, with or without Bug Faction, and runs
@@ -182,7 +185,10 @@ With the base names, a game with Penchant AI and Bug Faction would let Bugs unit
 that cannot move, such as the orbital research tokens and the Cataclysm, join orbital
 platoons.
 
-Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
+Not carried: #84 (unit list order), #73 and #74 (assets). #73 and #74 are not AI fixes.
+#84 changes no AI file, but it is for Ferret-Master/Bug-Faction #81: by that issue, Bug
+Faction's unit list order lowers the metal income at which every AI starts advanced
+technology from 99 to 65. Whether this mod can carry #84 has not been checked.
 
 ## Exiles
 
@@ -204,6 +210,11 @@ allow commercial use without the copyright holder's prior written permission.
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 | #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
 | #42        | `a924fd3` | Shorten the Ambush Turret's recover range from 5000 to 130                                                                      | `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`                                                                                                                    |
+| #46        | `3e24214` | Leave orbital fabbers out of the Orbital Launcher rush count                                                                    | `pa/ai/fabber_builds/exiles/fabber_orbital_builds.json`                                                                                                                    |
+
+Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
+#27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
+from `87aacee`, which had not changed #46's file since 0.8.5.4.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -267,7 +278,8 @@ Not carried:
    Also compare each source's `LICENSE` with the text in `THIRD-PARTY-NOTICES.md`.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
-   from the new head. A closed PR: drop its fix.
+   from the new head. A closed PR: drop its fix. A PR, open or closed, whose change the
+   source made another way, as Exiles `main` has for #27 and #28: treat it as merged.
 3. Rebuild each file from the new release with the PRs still carried, or delete it
    when none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
@@ -280,10 +292,12 @@ Not carried:
    workaround (user ruling, 2026-12-09).
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
-   file if #38 is closed, or if #28 is closed: the entry's cap counts the Shah only by
-   #28's `OrbitalDefense`. Once #38 is released, keep the file until a Penchant AI
-   release's copy of `exiles/factory_land_builds.json` also has the Shah at 199, or
-   Penchant AI no longer ships that file: until then it is the only priority-199 Shah
-   entry while Penchant AI is enabled. Meanwhile the Shah has two priority-199 entries
-   when Penchant AI is not enabled, and the Exiles bullet in `CLAUDE.md` must say that
-   this mod's copy of `factory_land_builds.json` has the Shah at 199.
+   file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is
+   closed and Exiles' Shah has no `OrbitalDefense`: the entry's cap counts the Shah only
+   by that type. Once a release has the Shah at 199, by #38 or another way, keep the
+   file until a Penchant AI release's copy of `exiles/factory_land_builds.json` also has
+   the Shah at 199, or Penchant AI no longer ships that file: until then it is the only
+   priority-199 Shah entry while Penchant AI is enabled. Meanwhile the Shah has two
+   priority-199 entries when Penchant AI is not enabled, and the Exiles bullet in
+   `CLAUDE.md` must say that this mod's copy of `factory_land_builds.json` has the Shah
+   at 199.

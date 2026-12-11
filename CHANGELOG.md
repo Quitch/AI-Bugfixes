@@ -29,6 +29,7 @@
 - A loaded Bugs nuke silo no longer freezes the game
 - Builds Belchers where its land units cannot reach the enemy
 - Correctly counts its artillery when it builds Lilu Nests
+- Leaves orbital fabbers out of the fabbers it counts before it rushes a Spire
 
 ### Exiles AI
 
@@ -43,6 +44,7 @@
 - Builds Shahs against orbital units even when it can afford its other advanced tanks
 - Correctly counts its Boom bots
 - Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build
+- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher
 
 ## v2.14.0 -2023-09-02
 
