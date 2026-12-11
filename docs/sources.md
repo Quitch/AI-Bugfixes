@@ -6,7 +6,7 @@ applied, except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` (see
 that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
-Last checked: 2026-12-06, against PA 124731 (the public branch).
+Last checked: 2026-12-11, against PA 124751 (the labs build).
 
 ## Load order
 
@@ -185,7 +185,10 @@ With the base names, a game with Penchant AI and Bug Faction would let Bugs unit
 that cannot move, such as the orbital research tokens and the Cataclysm, join orbital
 platoons.
 
-Not carried: #84 (unit list order), #73 and #74 (assets). None is an AI fix.
+Not carried: #84 (unit list order), #73 and #74 (assets). #73 and #74 are not AI fixes.
+#84 changes no AI file, but it is for Ferret-Master/Bug-Faction #81: by that issue, Bug
+Faction's unit list order lowers the metal income at which every AI starts advanced
+technology from 99 to 65. Whether this mod can carry #84 has not been checked.
 
 ## Exiles
 
@@ -275,7 +278,8 @@ Not carried:
    Also compare each source's `LICENSE` with the text in `THIRD-PARTY-NOTICES.md`.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
-   from the new head. A closed PR: drop its fix.
+   from the new head. A closed PR: drop its fix, unless the source made the same change
+   another way, as Exiles `main` has for #27 and #28: then treat the PR as merged.
 3. Rebuild each file from the new release with the PRs still carried, or delete it
    when none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
@@ -288,9 +292,9 @@ Not carried:
    workaround (user ruling, 2026-12-09).
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
-   file if #38 is closed, or if #28 is closed: the entry's cap counts the Shah only by
-   #28's `OrbitalDefense`. Once #38 is released, keep the file until a Penchant AI
-   release's copy of `exiles/factory_land_builds.json` also has the Shah at 199, or
+   file if #38 is closed, or if #28 is closed and Exiles' Shah has no `OrbitalDefense`:
+   the entry's cap counts the Shah only by that type. Once #38 is released, keep the
+   file until a Penchant AI release's copy of `exiles/factory_land_builds.json` also has the Shah at 199, or
    Penchant AI no longer ships that file: until then it is the only priority-199 Shah
    entry while Penchant AI is enabled. Meanwhile the Shah has two priority-199 entries
    when Penchant AI is not enabled, and the Exiles bullet in `CLAUDE.md` must say that
