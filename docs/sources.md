@@ -133,8 +133,10 @@ game counts `Fabber - (Naval & Orbital)` in the first group, where the bracket t
 nothing away, and `Fabber` in the other two. No other mod ships either file, Penchant
 AI included, so both apply with Penchant AI enabled. Bug Faction, Exiles, and Legion
 run their own rush entries, in their own files, and each has an open PR for the same
-count (Ferret-Master/Bug-Faction #97, NikolaMX/Exiles-Faction #46,
-Legion-Expansion/Legion-Expansion #829). Those are not carried.
+count. This mod carries Bug Faction's (#97) and Exiles' (#46), under
+[Bug Faction](#bug-faction) and [Exiles](#exiles). Legion's
+(Legion-Expansion/Legion-Expansion #829) is not carried: this mod carries no Legion
+file.
 
 ## Bug Faction
 
@@ -156,6 +158,7 @@ MIT.
 | #92 | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
 | #93 | `2aa720e` | Build Belchers where land units cannot reach the enemy                      | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
 | #96 | `d2019e7` | Count only Lilu Nests and Holkins in the Lilu Nest artillery cap            | `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`                                                                                          |
+| #97 | `243d00d` | Leave orbital fabbers out of the Spire rush count                           | `pa/ai/fabber_builds/bugs/fabber_orbital_additional.json`, `pa/ai/fabber_builds/bugs/fabber_orbital_builds.json`                               |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
 replaces the base game's file in every game, with or without Bug Faction, and runs
@@ -204,6 +207,11 @@ allow commercial use without the copyright holder's prior written permission.
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 | #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
 | #42        | `a924fd3` | Shorten the Ambush Turret's recover range from 5000 to 130                                                                      | `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`                                                                                                                    |
+| #46        | `3e24214` | Leave orbital fabbers out of the Orbital Launcher rush count                                                                    | `pa/ai/fabber_builds/exiles/fabber_orbital_builds.json`                                                                                                                    |
+
+Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
+#27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
+from `87aacee`, which had not changed #46's file since 0.8.5.4.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
