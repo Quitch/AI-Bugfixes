@@ -1,5 +1,51 @@
 # CHANGELOG
 
+## v3.0.0 - 2026-12-11
+
+### Every AI
+
+- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. A deployed turret now produces 1 energy a second
+
+### TITANS AI
+
+- Builds anti-air bots and vehicles for another planet, and anti-air bots from the Unit Cannon, only when an enemy has aircraft
+- Correctly forms its land attack and Boom raid platoons
+- Sends Booms and Locusts through teleporters when it reinforces another planet
+- Attacks with Hornets and Wyrms
+- Attacks with orbital titans when the enemy has no orbital units
+- Builds anti-nuke missiles beside a full Nuclear Missile Launcher
+- Correctly counts targets for its Pelters
+- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher
+- Penchant AI's personalities keep working with this mod enabled
+
+### Bug Faction AI
+
+- Builds orbital units only after their research has finished
+- Researches the Stealth Ripper
+- Builds anti-nuke missiles beside a full nuke silo
+- Correctly counts its orbital fighters and lasers
+- Builds Zappers and Tempests for another planet only when an enemy has aircraft
+- Correctly forms its scout platoons
+- A loaded Bugs nuke silo no longer freezes the game
+- Builds Belchers where its land units cannot reach the enemy
+- Correctly counts its artillery when it builds Lilu Nests
+- Leaves orbital fabbers out of the fabbers it counts before it rushes a Spire
+
+### Exiles AI
+
+- Builds anti-nuke missiles beside a full missile facility
+- Builds anti-air for another planet only when an enemy has aircraft
+- Gives each Lamya its own platoon
+- A loaded Exiles missile facility no longer freezes the game
+- Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy
+- Every AI puts the Lice and the Meerkat in its amphibious platoons
+- Builds Cubs and Rhinos only where they can reach the enemy by land
+- Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts
+- Builds Shahs against orbital units even when it can afford its other advanced tanks
+- Correctly counts its Boom bots
+- Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build
+- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher
+
 ## v2.14.0 -2023-09-02
 
 - Build land titans

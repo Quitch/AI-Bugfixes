@@ -10,29 +10,55 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 ## What It Does
 
-- Prevents hover units getting stuck on islands with land armies.
-- Ensures Bluehawk Mobile Tactical Missiles are handled as a long-range unit.
-- Recognises that the Advanced Naval Factory can be effective even without a naval route.
-- Builds the Phoenix Advanced Fighter.
-- Builds the Horsefly Advanced Strafer.
-- Prevents the inclusion of factories in mobile unit ratio checks.
-- Removes unnecessary economy checks from Titan builds.
-- Uncaps the Drifter Hover Tank build ratio when there is no land route.
-- Prevents the creation of naval fleets consisting of only Barnacle Naval Barges.
-- Prevents orbital scouts from getting stuck on gas giants.
-- Tries to avoid placing land factories in areas without land routes.
-- Builds Metal Extractors using Orbital Fabricators.
-- Builds Torpedo Launchers.
-- Builds the Stryker Attack Vehicle.
-- Builds the Piranha Gunboat.
-- Ensures Spark Tesla Bots are always built by the Unit Cannon.
-- Ensures Locust Nano Swarms are always built by the Unit Cannon.
-- Adds a new difficulty Normal+ between Normal and Hard.
-- Builds the Icarus Solar Drone.
-- Builds the Stinger Anti-Air Bot.
-- Adds a Random option for difficulty selection.
-- Prevents amphibious units getting stuck on islands with land armies.
+### Every AI
 
-## What It Doesn't Do
+- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. A deployed turret now produces 1 energy a second.
 
-- Fix these issues in Galactic War, as this mode cannot load server mods.
+### TITANS AI
+
+- Builds anti-air bots and vehicles for another planet, and anti-air bots from the Unit Cannon, only when an enemy has aircraft.
+- Correctly forms its land attack and Boom raid platoons.
+- Sends Booms and Locusts through teleporters when it reinforces another planet.
+- Attacks with Hornets and Wyrms.
+- Attacks with orbital titans when the enemy has no orbital units.
+- Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
+- Correctly counts targets for its Pelters.
+- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher.
+
+### Bug Faction AI
+
+- Builds orbital units only after their research has finished.
+- Researches the Stealth Ripper.
+- Builds anti-nuke missiles beside a full nuke silo.
+- Correctly counts its orbital fighters and lasers.
+- Builds Zappers and Tempests for another planet only when an enemy has aircraft.
+- Correctly forms its scout platoons.
+- A loaded Bugs nuke silo no longer freezes the game.
+- Builds Belchers where its land units cannot reach the enemy.
+- Correctly counts its artillery when it builds Lilu Nests.
+- Leaves orbital fabbers out of the fabbers it counts before it rushes a Spire.
+
+### Exiles AI
+
+- Builds anti-nuke missiles beside a full missile facility.
+- Builds anti-air for another planet only when an enemy has aircraft.
+- Gives each Lamya its own platoon.
+- A loaded Exiles missile facility no longer freezes the game.
+- Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy.
+- Every AI puts the Lice and the Meerkat in its amphibious platoons.
+- Builds Cubs and Rhinos only where they can reach the enemy by land.
+- Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts.
+- Builds Shahs against orbital units even when it can afford its other advanced tanks.
+- Correctly counts its Boom bots.
+- Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build.
+- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher.
+
+## Compatibility
+
+- Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
+- The Bug Faction and Exiles fixes, and the Ambush Turret fix, are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
+- Galactic War loads this mod only with GW Server Mods. With it, Galactic War uses this mod's files as a skirmish does, for GW-AI-Overhaul's Bug Faction and Exiles armies too. GW-AI-Overhaul's Penchant AI armies use its own copies of some faction build files, as a skirmish uses Penchant AI's copies.
+
+## Licence
+
+This mod's own work is licensed under [CC BY 4.0](LICENSE). The Bug Faction and Exiles files it carries keep their own licences. The Exiles licence does not allow commercial use without the copyright holder's prior written permission. [Third-party notices](THIRD-PARTY-NOTICES.md) lists those files, with their changes, copyright notices, and licence texts.
