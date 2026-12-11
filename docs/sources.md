@@ -278,8 +278,8 @@ Not carried:
    Also compare each source's `LICENSE` with the text in `THIRD-PARTY-NOTICES.md`.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
-   from the new head. A closed PR: drop its fix, unless the source made the same change
-   another way, as Exiles `main` has for #27 and #28: then treat the PR as merged.
+   from the new head. A closed PR: drop its fix. A PR, open or closed, whose change the
+   source made another way, as Exiles `main` has for #27 and #28: treat it as merged.
 3. Rebuild each file from the new release with the PRs still carried, or delete it
    when none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
@@ -292,10 +292,12 @@ Not carried:
    workaround (user ruling, 2026-12-09).
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
-   file if #38 is closed, or if #28 is closed and Exiles' Shah has no `OrbitalDefense`:
-   the entry's cap counts the Shah only by that type. Once #38 is released, keep the
-   file until a Penchant AI release's copy of `exiles/factory_land_builds.json` also has the Shah at 199, or
-   Penchant AI no longer ships that file: until then it is the only priority-199 Shah
-   entry while Penchant AI is enabled. Meanwhile the Shah has two priority-199 entries
-   when Penchant AI is not enabled, and the Exiles bullet in `CLAUDE.md` must say that
-   this mod's copy of `factory_land_builds.json` has the Shah at 199.
+   file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is
+   closed and Exiles' Shah has no `OrbitalDefense`: the entry's cap counts the Shah only
+   by that type. Once a release has the Shah at 199, by #38 or another way, keep the
+   file until a Penchant AI release's copy of `exiles/factory_land_builds.json` also has
+   the Shah at 199, or Penchant AI no longer ships that file: until then it is the only
+   priority-199 Shah entry while Penchant AI is enabled. Meanwhile the Shah has two
+   priority-199 entries when Penchant AI is not enabled, and the Exiles bullet in
+   `CLAUDE.md` must say that this mod's copy of `factory_land_builds.json` has the Shah
+   at 199.
