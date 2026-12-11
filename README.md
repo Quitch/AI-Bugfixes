@@ -12,7 +12,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 ### Every AI
 
-- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. After a fight, the turret now stays deployed until an enemy has been within 130 of it for 45 seconds.
+- No longer keeps its army at home for the rest of the game after it sees a deployed Exiles Ambush Turret. A deployed turret now produces 1 energy a second.
 
 ### TITANS AI
 

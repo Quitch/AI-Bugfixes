@@ -210,12 +210,15 @@ allow commercial use without the copyright holder's prior written permission.
 | #38        | `36acc69` | Build the Shah at the Advanced AA Vehicle's priority                                                                            | `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`                                                                                                                |
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 | #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
-| #42        | `a924fd3` | Shorten the Ambush Turret's recover range from 5000 to 130                                                                      | `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`                                                                                                                    |
 | #46        | `3e24214` | Leave orbital fabbers out of the Orbital Launcher rush count                                                                    | `pa/ai/fabber_builds/exiles/fabber_orbital_builds.json`                                                                                                                    |
+| #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
 
 Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
 #27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
-from `87aacee`, which had not changed #46's file since 0.8.5.4.
+from `87aacee`, which had not changed #46's file since 0.8.5.4. #47's branch starts
+there too, and `87aacee` has #29's `aim_bone` change in `ambush_twr.json`. This mod's
+copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that
+change.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -232,22 +235,38 @@ first AI army loads the map, the server logs one `Error opening struct UnitSpec`
 each missing spec (84), and the AI plays on. Tested 2026-12-08: two Absurd armies with
 the base Commander played to sim 374.
 
-#42 changes a unit, not an AI file, so it applies to every player and helps every AI
+#47 changes a unit, not an AI file, so it applies to every player and helps every AI
 that faces Exiles. The AI takes a unit's threat reach from its longest weapon, and the
 recover tool, a zero-damage self-destruct that hides the deployed turret again, is the
 turret's longest. At 5000, one deployed turret put AntiSurface threat over every base
 on the planet. The AI remembers a structure until it sees the spot again, so its bases
 stayed not Active, threat response held its army at home, and its fabricators stopped
-building. At 130 the recover shot needs an enemy within 130 when it fires, so after a
-fight with no enemy left in range the turret stays deployed. If a PA build stops
-counting self-destruct tools in threat reach, this copy is no longer needed. If Exiles
-closes #42 without merging it, keep this copy, unless Exiles shipped a different fix or
-workaround instead (user ruling, 2026-12-09). Tested
-2026-12-08 on PA 124749 (labs): the threat table gave the turret reach 130, and on Alloy
-a Q-Uber army facing Absurd, both Exiles, kept attacking and won at 23.8 minutes. With
-reach 5000 in the same match, Q-Uber's base threat reading was set 96-100% of the time
-from 14 minutes (except at 22-24 minutes), up to 223 of its units sat at home, and the
-game had no winner at the 40-minute limit.
+building. The AI does not read the weapon ranges of a unit that produces a resource:
+it gives the unit a reach of 5 and keeps its other values. So #47 gives the deployed
+turret `production` of 1 energy, and the recover tool keeps its range of 5000. The
+turret hides again as it does in the release. Each deployed turret gives its owner 1
+energy a second. The AI sees the turret's 225 AntiSurface within 5 of it, where its
+weapon reaches 95, and it sees an Economy value of 2.26 on the turret.
+
+#47 replaces #42, closed 2026-12-11, which shortened the recover range to 130. The
+recover shot needs an enemy in its range when it fires, and the hidden turret deploys
+when an enemy comes within 80. So at 130 the turret hid again only while an enemy was 80
+to 130 from it, and after a fight it stayed deployed. The user ruled that out on
+2026-12-11. If a PA build stops counting self-destruct tools in threat reach, this copy
+is no longer needed. If Exiles closes #47 without merging it, keep carrying its
+`production` lines, on the file of the Exiles release of the day, unless Exiles shipped a
+different fix or workaround instead (user ruling, 2026-12-09, given for #42).
+
+Tested 2026-12-11 on PA 124751 (labs) with Exiles 0.8.5.4: the threat table gave the
+turret reach 5, with Land 1500 and AntiSurface 225 as before. In a sandbox on Alloy a
+deployed turret with no enemy within 250 hid at 49.0 seconds, as the release's does, and
+each deployed turret added 1 to its owner's energy income. On Alloy a Q-Uber army facing
+Absurd, both Exiles, kept building and won in two games: at 16.3 minutes with this
+copy's content, and at 31.1 minutes with #47's file. Its base threat reading was set in
+at most 13% and 29% of the checks of any 2 minutes. With the recover range at 5000 and
+no `production`, tested 2026-12-08 on PA 124749 (labs) in the same match: Q-Uber's base
+threat reading was set 96-100% of the time from 14 minutes (except at 22-24 minutes), up
+to 223 of its units sat at home, and the game had no winner at the 40-minute limit.
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
@@ -288,9 +307,9 @@ Not carried:
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
    `bugs.json` while the orbital file is carried. And except
    `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4. And
-   except `pa/units/land/ambush_twr/ambush_twr_tool_recover.json`: if #42 is closed,
-   keep the file, unless Exiles closed #42 because it shipped a different fix or
-   workaround (user ruling, 2026-12-09).
+   except `pa/units/land/ambush_twr/ambush_twr.json`: if #47 is closed, still carry its
+   `production` lines, on the new release's file, unless Exiles closed #47 because it
+   shipped a different fix or workaround (user ruling, 2026-12-09, given for #42).
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is

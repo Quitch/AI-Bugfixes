@@ -46,9 +46,8 @@ those files, or to a source's version or licence. The files fall into three grou
 - **Exiles**: `exiles/` folders, `pa/ai/unit_maps/exiles.json`,
   `pa/units/land/missile_facility/`, the Lice,
   Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
-  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), and the Ambush
-  Turret's recover tool (`pa/units/land/ambush_twr/ambush_twr_tool_recover.json`),
-  built the same way.
+  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), and the deployed
+  Ambush Turret (`pa/units/land/ambush_twr/ambush_twr.json`), built the same way.
   Except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`, which is not a
   copy: no other mod ships that path, so it adds its entries beside the faction's. It
   holds Exiles #38's Shah entry at priority 199, under its own name, while this mod's
@@ -71,12 +70,17 @@ the Exiles advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with i
 every `Bot & SelfDestruct` selector that lacks `Mobile`, such as the base game's Boom
 raid pool tests, counts the immobile unit as a Boom bot. The ammo files are not AI
 files: they give zero-damage missiles 1 direct damage, because a loaded zero-damage
-missile can freeze the game. The Ambush Turret's recover tool is not an AI file
-either, and it changes the turret for players too. It is carried by user ruling
-(2026-12-08): at its range of 5000 the AI gives a deployed turret a threat reach of
-5000, so one sighting holds every AI that faces Exiles at home. If Exiles closes #42
-without merging it, keep the copy, unless Exiles shipped a different fix or workaround
-instead (user ruling, 2026-12-09).
+missile can freeze the game. The deployed Ambush Turret's unit file is not an AI file
+either, and it changes the turret for players too: the copy adds `production` of 1
+energy. It is carried by user ruling (2026-12-08): the turret's recover tool has a range
+of 5000, the AI gives a deployed turret that threat reach, and one sighting holds every
+AI that faces Exiles at home. The AI does not read the weapon ranges of a unit that
+produces a resource, so the turret's reach becomes 5 and its recover tool stays as
+Exiles ships it. Do not carry a shorter recover range in its place: at 130 the turret
+hid again only while an enemy was 80 to 130 from it (user ruling, 2026-12-11). If
+Exiles closes #47 without merging it, keep carrying its `production` lines, on the
+file of the Exiles release of the day, unless Exiles shipped a different fix or
+workaround instead (user ruling, 2026-12-09, given for #42, which #47 replaces).
 
 ## Load order
 
@@ -119,7 +123,7 @@ Adding or dropping a fix changes three places together: `docs/sources.md`, the R
 "What It Does" list, and `CHANGELOG.md` under `## Unreleased`. Both lists group fixes by
 Every AI, TITANS, Bug Faction, and Exiles, and say what the AI now does, not which file
 changed. Every AI holds a fix that reaches each AI whatever faction it plays, such as
-the Ambush Turret's recover range. A change to a faction's units that helps only an AI
+the Ambush Turret's threat reach. A change to a faction's units that helps only an AI
 playing that faction stays under the faction.
 
 ## Release flow
