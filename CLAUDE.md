@@ -76,7 +76,8 @@ energy. It is carried by user ruling (2026-12-08): the turret's recover tool has
 of 5000, the AI gives a deployed turret that threat reach, and one sighting holds every
 AI that faces Exiles at home. The AI does not read the weapon ranges of a unit that
 produces a resource, a Commander excepted, so the turret's reach becomes 5 and its
-recover tool stays as Exiles ships it. Do not carry a shorter recover range in its place: at 130 the turret
+recover tool stays as Exiles ships it. Do not carry a shorter recover range in its
+place: at 130 the turret
 hid again only while an enemy was 80 to 130 from it (user ruling, 2026-12-11). If
 Exiles closes #47 without merging it, keep carrying its `production` lines, on the
 file of the Exiles release of the day, unless Exiles shipped a different fix or
