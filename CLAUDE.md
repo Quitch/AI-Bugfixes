@@ -78,9 +78,9 @@ AI that faces Exiles at home. The AI does not read the weapon ranges of a unit t
 produces a resource, so the turret's reach becomes 5 and its recover tool stays as
 Exiles ships it. Do not carry a shorter recover range in its place: at 130 the turret
 hid again only while an enemy was 80 to 130 from it (user ruling, 2026-12-11). If
-Exiles closes #47 without merging it, keep the copy, unless Exiles shipped a different
-fix or workaround instead (user ruling, 2026-12-09, given for #42, which #47
-replaces).
+Exiles closes #47 without merging it, keep carrying its `production` lines, on the
+file of the Exiles release of the day, unless Exiles shipped a different fix or
+workaround instead (user ruling, 2026-12-09, given for #42, which #47 replaces).
 
 ## Load order
 

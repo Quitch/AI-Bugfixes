@@ -210,8 +210,8 @@ allow commercial use without the copyright holder's prior written permission.
 | #38        | `36acc69` | Build the Shah at the Advanced AA Vehicle's priority                                                                            | `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`                                                                                                                |
 | #39        | `ed612cf` | Make the Lice and the Meerkat amphibious, and gate land units on a land route by how they move                                  | `pa/units/land/lice/lice.json`, `pa/units/land/meerkat/meerkat.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`                                               |
 | #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
-| #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
 | #46        | `3e24214` | Leave orbital fabbers out of the Orbital Launcher rush count                                                                    | `pa/ai/fabber_builds/exiles/fabber_orbital_builds.json`                                                                                                                    |
+| #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
 
 Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
 #27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
@@ -253,9 +253,9 @@ recover shot needs an enemy in its range when it fires, and the hidden turret de
 when an enemy comes within 80. So at 130 the turret hid again only while an enemy was 80
 to 130 from it, and after a fight it stayed deployed. The user ruled that out on
 2026-12-11. If a PA build stops counting self-destruct tools in threat reach, this copy
-is no longer needed. If Exiles closes #47 without merging it, keep this copy, unless
-Exiles shipped a different fix or workaround instead (user ruling, 2026-12-09, given
-for #42).
+is no longer needed. If Exiles closes #47 without merging it, keep carrying its
+`production` lines, on the file of the Exiles release of the day, unless Exiles shipped a
+different fix or workaround instead (user ruling, 2026-12-09, given for #42).
 
 Tested 2026-12-11 on PA 124751 (labs) with Exiles 0.8.5.4: the threat table gave the
 turret reach 5, with Land 1500 and AntiSurface 225 as before. In a sandbox on Alloy a
@@ -307,9 +307,9 @@ Not carried:
    that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
    `bugs.json` while the orbital file is carried. And except
    `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4. And
-   except `pa/units/land/ambush_twr/ambush_twr.json`: if #47 is closed, keep the file,
-   unless Exiles closed #47 because it shipped a different fix or workaround (user
-   ruling, 2026-12-09, given for #42).
+   except `pa/units/land/ambush_twr/ambush_twr.json`: if #47 is closed, still carry its
+   `production` lines, on the new release's file, unless Exiles closed #47 because it
+   shipped a different fix or workaround (user ruling, 2026-12-09, given for #42).
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is
