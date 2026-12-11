@@ -241,8 +241,8 @@ recover tool, a zero-damage self-destruct that hides the deployed turret again, 
 turret's longest. At 5000, one deployed turret put AntiSurface threat over every base
 on the planet. The AI remembers a structure until it sees the spot again, so its bases
 stayed not Active, threat response held its army at home, and its fabricators stopped
-building. The AI does not read the weapon ranges of a unit that produces a resource:
-it gives the unit a reach of 5 and keeps its other values. So #47 gives the deployed
+building. The AI does not read the weapon ranges of a unit that produces a resource, a
+Commander excepted: it gives the unit a reach of 5 and keeps its other values. So #47 gives the deployed
 turret `production` of 1 energy, and the recover tool keeps its range of 5000. The
 turret hides again as it does in the release. Each deployed turret gives its owner 1
 energy a second. The AI sees the turret's 225 AntiSurface within 5 of it, where its
