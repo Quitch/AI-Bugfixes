@@ -46,8 +46,10 @@ those files, or to a source's version or licence. The files fall into three grou
 - **Exiles**: `exiles/` folders, `pa/ai/unit_maps/exiles.json`,
   `pa/units/land/missile_facility/`, the Lice,
   Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
-  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), and the deployed
-  Ambush Turret (`pa/units/land/ambush_twr/ambush_twr.json`), built the same way.
+  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), the deployed
+  Ambush Turret (`pa/units/land/ambush_twr/ambush_twr.json`), and the basic and
+  Tweaked Metal Extractors (`pa/units/land/t_metal_extractor_0/`,
+  `pa/units/land/t_metal_extractor_01/`), built the same way.
   Except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`, which is not a
   copy: no other mod ships that path, so it adds its entries beside the faction's. It
   holds Exiles #38's Shah entry at priority 199, under its own name, while this mod's
@@ -82,6 +84,12 @@ hid again only while an enemy was 80 to 130 from it (user ruling, 2026-12-11). I
 Exiles closes #47 without merging it, keep carrying its `production` lines, on the
 file of the Exiles release of the day, unless Exiles shipped a different fix or
 workaround instead (user ruling, 2026-12-09, given for #42, which #47 replaces).
+The unit, weapon, and ammo files of the basic and Tweaked Metal Extractors are not AI
+files either, and they change the units for players too: the copies let the upgrade
+weapon fire without an order, so an AI army's Metal Extractors upgrade as a player's do.
+They are carried by user ruling (2026-12-12). Do not lower the ammo's `max_velocity`
+from 100, and do not swap it for bomb ammo: `docs/sources.md`, "Exiles", says what
+each does.
 
 ## Load order
 
