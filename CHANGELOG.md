@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased
+
+### Exiles AI
+
+- Upgrades its Metal Extractors to Tweaked and then Improved Metal Extractors, as a player's Metal Extractors do. An upgrade waits until the army can see an enemy unit on the same planet
+
 ## v3.0.0 - 2026-12-11
 
 ### Every AI

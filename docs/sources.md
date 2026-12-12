@@ -212,13 +212,15 @@ allow commercial use without the copyright holder's prior written permission.
 | #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
 | #46        | `3e24214` | Leave orbital fabbers out of the Orbital Launcher rush count                                                                    | `pa/ai/fabber_builds/exiles/fabber_orbital_builds.json`                                                                                                                    |
 | #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
+| #49        | `6aeb87c` | Let the upgrade weapon of the basic and Tweaked Metal Extractors fire without an order, so an AI's Metal Extractors upgrade     | The unit, weapon, and ammo file in each of `pa/units/land/t_metal_extractor_0/` and `pa/units/land/t_metal_extractor_01/`                                                  |
 
 Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
 #27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
 from `87aacee`, which had not changed #46's file since 0.8.5.4. #47's branch starts
 there too, and `87aacee` has #29's `aim_bone` change in `ambush_twr.json`. This mod's
 copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that
-change.
+change. #49's branch starts there as well, and `87aacee` has the 0.8.5.4 content in
+#49's six files, so this mod's six copies have the same content as #49's head.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -268,6 +270,47 @@ at most 13% and 29% of the checks of any 2 minutes. With the recover range at 50
 no `production`, tested 2026-12-08 on PA 124749 (labs) in the same match: Q-Uber's base
 threat reading was set 96-100% of the time from 14 minutes (except at 22-24 minutes), up
 to 223 of its units sat at home, and the game had no winner at the 40-minute limit.
+
+#49 changes two units, not an AI file, so it applies to every player. It is for
+NikolaMX/Exiles-Faction#48. A basic Metal Extractor becomes a Tweaked one after 120
+seconds, and a Tweaked one becomes an Improved one after 150 more: a self-destruct weapon
+charges for that time, and its shot spawns the next unit. In the release the weapon has
+`manual_fire`, and only Exiles' `live_game` script
+(`ui/mods/com.pa.nik.exiles/mechanics.js`) orders it to fire, for the local player's
+army. An AI army has no client, so its extractors stayed basic. #49 lets the weapon fire
+without an order:
+
+- The weapon has `auto_attack` and `auto_fire_when_charged` in place of `manual_fire`,
+  `auto_task_type`, and `no_busy_auto_attack`, and its `target_layers` are the six land,
+  water, air, and orbital layers. It fires when it is charged and its army can see an
+  enemy unit on the same planet, in any layer. With no enemy in sight it waits, so an
+  AI's extractors on a planet where it sees no enemy stay basic. An enemy on another
+  planet does not count.
+- The unit keeps one `tools` entry, the `secondary_weapon` one. With both entries the
+  weapon fires twice, and two units spawn on one spot.
+- The ammo's `max_velocity` is 100 in place of 0. An `auto_attack` weapon whose ammo has
+  both velocities at 0 stops the server when its target moves
+  (`ERROR Invalid desired angle detected!`), and at 1 it did so at sim 1110 of an AI
+  game. The limit depends on the speed of the target, so 100 is a tested value: do not
+  lower it. The projectile still does not move, because `initial_velocity` is 0 and its
+  stage has no thrust, so the new unit spawns on the metal spot. Do not swap the ammo for
+  `base_bomb` ammo: with it the new unit landed up to 10.8 from the spot.
+
+The script still orders the local player's extractors, so those upgrade at the same
+times as in the release. A shape that needs no target was tested and not used: `PBAOE`
+ammo fires with no enemy in sight but does not act on `spawn_unit_on_death`, and
+`spawn_unit_on_death` on the unit also spawns the next tier when an enemy kills the
+extractor. The AI's threat table gives the three extractors the same values as before
+(reach 5, and 0 for each `Anti` value).
+
+Tested 2026-12-12 on PA 124751 (labs) with Exiles 0.8.5.4 and this mod's `pa/`. In a
+sandbox on Alloy the player's extractors became Tweaked at 120.5 seconds and Improved at
+271.0, 0.1 from the spot, one unit to a spot. On Alloy, Absurd facing Q-Uber, both
+Exiles: both AIs upgraded their extractors (57 Tweaked and 44 Improved first seen), each
+on its spot, and the game ended at sim 1257 with no server error. With #49's files over
+Exiles 0.8.5.4 in a sandbox on Pacific, 36 extractors, 32 of them at the water level and
+12 in an idle AI's army with an enemy in sight, all upgraded in place. With the release's
+files there, the AI's 12 stayed basic.
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
