@@ -146,20 +146,21 @@ is Ferret-Master/Bug-Faction `main` at `d468425`. Each file below is the 1.40 fi
 with the PRs that touch it merged in. All the PRs were open and unmerged. Licence:
 MIT.
 
-| PR  | Head      | Fix                                                                         | Files                                                                                                                                          |
-| --- | --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| #79 | `f318d2d` | Gate orbital research units on the token, not the station                   | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
-| #82 | `9c80790` | Give the nuke and anti-nuke slot tests their own `string0`                  | `pa/ai/factory_builds/bugs/factory_misc_builds.json`                                                                                           |
-| #83 | `817d63c` | Count only mobile units in the orbital fighter and laser caps               | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
-| #85 | `1207253` | Give the Scourge Toxin Impactor 1 direct damage                             | `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`                                                                                          |
-| #86 | `f7bc3ee` | Build Zappers and Tempests for another planet only against aircraft         | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
-| #87 | `d012b0d` | Let the AI research the Stealth Ripper                                      | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`                                                                                         |
-| #88 | `0fa26dd` | Test for the Stealth Ripper token, not any Bot token                        | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`, `pa/ai/factory_builds/bugs/factory_land_builds.json`                                   |
-| #89 | `6db03fc` | Use only Bugs units in the Bugs scout platoons                              | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
-| #92 | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
-| #93 | `2aa720e` | Build Belchers where land units cannot reach the enemy                      | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
-| #96 | `d2019e7` | Count only Lilu Nests and Holkins in the Lilu Nest artillery cap            | `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`                                                                                          |
-| #97 | `243d00d` | Leave orbital fabbers out of the Spire rush count                           | `pa/ai/fabber_builds/bugs/fabber_orbital_additional.json`, `pa/ai/fabber_builds/bugs/fabber_orbital_builds.json`                               |
+| PR   | Head      | Fix                                                                         | Files                                                                                                                                          |
+| ---- | --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| #79  | `f318d2d` | Gate orbital research units on the token, not the station                   | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
+| #82  | `9c80790` | Give the nuke and anti-nuke slot tests their own `string0`                  | `pa/ai/factory_builds/bugs/factory_misc_builds.json`                                                                                           |
+| #83  | `817d63c` | Count only mobile units in the orbital fighter and laser caps               | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
+| #85  | `1207253` | Give the Scourge Toxin Impactor 1 direct damage                             | `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`                                                                                          |
+| #86  | `f7bc3ee` | Build Zappers and Tempests for another planet only against aircraft         | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
+| #87  | `d012b0d` | Let the AI research the Stealth Ripper                                      | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`                                                                                         |
+| #88  | `0fa26dd` | Test for the Stealth Ripper token, not any Bot token                        | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`, `pa/ai/factory_builds/bugs/factory_land_builds.json`                                   |
+| #89  | `6db03fc` | Use only Bugs units in the Bugs scout platoons                              | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
+| #92  | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
+| #93  | `2aa720e` | Build Belchers where land units cannot reach the enemy                      | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
+| #96  | `d2019e7` | Count only Lilu Nests and Holkins in the Lilu Nest artillery cap            | `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`                                                                                          |
+| #97  | `243d00d` | Leave orbital fabbers out of the Spire rush count                           | `pa/ai/fabber_builds/bugs/fabber_orbital_additional.json`, `pa/ai/fabber_builds/bugs/fabber_orbital_builds.json`                               |
+| #102 | `37ca64f` | Drop the Artillery unit type from the Fast Needler                          | `pa/units/land/bug_needler/bug_needler_fast.json`                                                                                              |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
 replaces the base game's file in every game, with or without Bug Faction, and runs
@@ -185,6 +186,21 @@ its `Orbital_*` templates do not require `Mobile`, while nothing replaces `bugs.
 With the base names, a game with Penchant AI and Bug Faction would let Bugs units
 that cannot move, such as the orbital research tokens and the Cataclysm, join orbital
 platoons.
+
+#102 changes a unit, not an AI file. It is for Ferret-Master/Bug-Faction#101. The Fast
+Needler was made as a copy of the Needler while the Needler still had `Artillery`, and
+kept the type after the Needler lost it, although both fire the same direct-fire weapon.
+With the type, the AI put Fast Needlers in the Artillery squad of the base game's land
+attack and amphibious raid templates, and counted them in the 35% artillery cap of
+Bug Faction's Bombardier, Bug Sniper, and Hydra entries. It is carried by user ruling
+(2026-12-13), as `CLAUDE.md` records. No `buildable_types` gives a different result
+for it without the type.
+
+Tested 2026-12-13 on PA 124751 (labs) with Bug Faction 1.40 and this mod's `pa/` plus a
+probe file. On Duelist an Absurd Bugs AI was given 10 Fast Needlers after landing. With
+the 1.40 file, its pool and planet counts of `Amphibious & Artillery & Mobile` were true
+at all 936 checks to sim 1:56; with #102's file they were false at all 936, while a count
+of its amphibious basic tanks was true at all 936.
 
 Not carried: #84 (unit list order), #73 and #74 (assets). #73 and #74 are not AI fixes.
 #84 changes no AI file, but it is for Ferret-Master/Bug-Faction #81: by that issue, Bug
