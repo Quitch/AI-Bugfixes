@@ -18,9 +18,8 @@ with the lower priority wins. So:
   `bugs/fabber_defense_builds.json`, `bugs/platoon_land_builds.json`,
   `exiles/factory_land_builds.json`, `exiles/factory_air_builds.json` and
   `exiles/fabber_defense_builds_air.json` replace these, so while Penchant AI is enabled
-  those files have only the fixes that its copies carry. These are its copies on
-  `develop` at `3bfa4e5` (2026-12-13). Release 3.7.0 has all of them but
-  `bugs/platoon_land_builds.json`, which is unreleased. Its copy of
+  those files have only the fixes that its copies carry. These are its copies in
+  release 3.7.1 (2026-12-13), built from `develop` at `3bfa4e5`. Its copy of
   `bugs/factory_land_builds.json` carries Bug Faction #86, #88, and #93, its copy of
   `bugs/fabber_defense_builds.json` carries Bug Faction #96, and its copy of
   `bugs/platoon_land_builds.json` carries Bug Faction #89 and #105. That copy gates
@@ -36,10 +35,10 @@ with the lower priority wins. So:
   `Mobile`; it ships no `bugs.json` and no
   `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 had
   priority 100, and this mod's release waited for 3.7.0, or these copies would have
-  stripped Penchant AI's gates. In the same way, do not release #105's copy before a
-  Penchant AI release that ships `bugs/platoon_land_builds.json`: with Penchant AI 3.7.0,
-  this mod's copy applies, and AIP Platoon playing Bugs attacks with #105's builds at
-  any enemy strength.
+  stripped Penchant AI's gates. In the same way, this mod's 3.1.0, which added #105's
+  copy, waited for 3.7.1, the first Penchant AI release that ships
+  `bugs/platoon_land_builds.json`: with Penchant AI 3.7.0, this mod's copy applies, and
+  AIP Platoon playing Bugs attacks with #105's builds at any enemy strength.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
