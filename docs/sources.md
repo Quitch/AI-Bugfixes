@@ -13,27 +13,33 @@ Last checked: 2026-12-11, against PA 124751 (the labs build).
 `modinfo.json` has `priority` 95. Of two server mods that ship one path, the one
 with the lower priority wins. So:
 
-- **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 from the release after
-  3.6.5) wins. Its gated copies of 9 of the TITANS files and of
-  `bugs/factory_land_builds.json`, `bugs/fabber_defense_builds.json`,
+- **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 since 3.7.0) wins. Its
+  gated copies of 9 of the TITANS files and of `bugs/factory_land_builds.json`,
+  `bugs/fabber_defense_builds.json`, `bugs/platoon_land_builds.json`,
   `exiles/factory_land_builds.json`, `exiles/factory_air_builds.json` and
   `exiles/fabber_defense_builds_air.json` replace these, so while Penchant AI is enabled
-  those files have only the fixes that its copies carry. No Penchant AI release has
-  priority 90 yet, so these are its copies on `develop` at `e422eb9` (2026-12-11).
-  Check them again when that release ships. Its copy of
-  `bugs/factory_land_builds.json` carries Bug Faction #86, #88, and #93, and its copy of
-  `bugs/fabber_defense_builds.json` carries Bug Faction #96. Its Exiles copies carry
-  Exiles #37 and the build-condition half of Exiles #39, and keep the Shah at
-  priority 97. With its gates left out, each of the five copies has the same entries as
-  this mod's.
+  those files have only the fixes that its copies carry. These are its copies on
+  `develop` at `3bfa4e5` (2026-12-13). Release 3.7.0 has all of them but
+  `bugs/platoon_land_builds.json`, which is unreleased. Its copy of
+  `bugs/factory_land_builds.json` carries Bug Faction #86, #88, and #93, its copy of
+  `bugs/fabber_defense_builds.json` carries Bug Faction #96, and its copy of
+  `bugs/platoon_land_builds.json` carries Bug Faction #89 and #105. That copy gates
+  #105's Small to XLarge builds off for AIP Platoon, which runs its own copies of them
+  capped by enemy strength, as it does for the base game's land attack builds. Its
+  Exiles copies carry Exiles #37 and the build-condition half of Exiles #39, and keep the
+  Shah at priority 97. With its gates left out, each of the six copies has the same
+  entries as this mod's.
   Exiles #38's priority-199 Shah entry is in a file of its own, which Penchant AI does
   not ship, so it still applies. Penchant AI ships no unit map, so this mod's
   `unit_maps/exiles.json` (Exiles #41) also applies. Penchant AI's
   `platoon_templates.json` has the base game's `Orbital_*` templates, without
   `Mobile`; it ships no `bugs.json` and no
-  `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 has
-  priority 100: do not release this mod before a Penchant AI release with priority 90,
-  or these copies strip Penchant AI's gates.
+  `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 had
+  priority 100, and this mod's release waited for 3.7.0, or these copies would have
+  stripped Penchant AI's gates. In the same way, do not release #105's copy before a
+  Penchant AI release that ships `bugs/platoon_land_builds.json`: with Penchant AI 3.7.0,
+  this mod's copy applies, and AIP Platoon playing Bugs attacks with #105's builds at
+  any enemy strength.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
