@@ -21,6 +21,7 @@ Each file is Bug Faction 1.40's file, with these changes:
 | `pa/ai/platoon_builds/bugs/platoon_land_builds.json`      | Scout platoons take only Bugs units                                                                                                                                                                                                |
 | `pa/ai/platoon_templates/bugs.json`                       | Scout templates take only Bugs units                                                                                                                                                                                               |
 | `pa/ai/platoon_builds/platoon_orbital_builds.json`        | Orbital titans attack surface units when the enemy has no orbital units                                                                                                                                                            |
+| `pa/units/land/bug_needler/bug_needler_fast.json`         | Removes `UNITTYPE_Artillery`                                                                                                                                                                                                       |
 | `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`     | `damage` 0 to 1                                                                                                                                                                                                                    |
 
 ## Exiles
