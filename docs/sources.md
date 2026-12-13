@@ -198,9 +198,10 @@ for it without the type.
 
 Tested 2026-12-13 on PA 124751 (labs) with Bug Faction 1.40 and this mod's `pa/` plus a
 probe file. On Duelist an Absurd Bugs AI was given 10 Fast Needlers after landing. With
-the 1.40 file, its pool and planet counts of `Amphibious & Artillery & Mobile` were true
-at all 936 checks to sim 1:56; with #102's file they were false at all 936, while a count
-of its amphibious basic tanks was true at all 936.
+the 1.40 file, its pool count of `Amphibious & Artillery & Mobile` and its planet count
+of `Amphibious & Artillery & Mobile & Offense` were true at all 936 checks to sim 1:56;
+with #102's file both were false at all 936, while a count of its amphibious basic tanks
+was true at all 936.
 
 Not carried: #84 (unit list order), #73 and #74 (assets). #73 and #74 are not AI fixes.
 #84 changes no AI file, but it is for Ferret-Master/Bug-Faction #81: by that issue, Bug
