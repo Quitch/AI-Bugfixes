@@ -5,6 +5,7 @@
 ### Bug Faction AI
 
 - No longer treats the researched Needler as artillery: it fights in the main body of its land attacks and amphibious raids, and it no longer counts as artillery when the AI decides whether to build Bombardiers, Bug Snipers, and Hydras
+- No longer keeps its Grunts, Warrior Grunts, and Crushers at base when it has few lighter land units to send with them
 
 ### Exiles AI
 

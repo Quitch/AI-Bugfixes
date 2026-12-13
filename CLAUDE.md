@@ -97,8 +97,10 @@ bomb ammo: `docs/sources.md`, "Exiles", says what each does.
 
 `modinfo.json` has `priority` 95. Which mod wins a shared path, and what Penchant AI's
 copies take away from this mod, is in "Load order" in `docs/sources.md`. The rule that
-matters for releasing: **do not release this mod before Penchant AI's priority-90
-release**, or these copies replace Penchant AI's gated copies.
+matters for releasing: **do not release a copy here before Penchant AI has released its
+gated copy of the same path**, or Penchant AI personalities run this copy ungated.
+Penchant AI 3.7.0 has priority 90 and every gated copy but
+`bugs/platoon_land_builds.json` (Bug Faction #105), which is not released yet.
 
 ## Editing and formatting
 
@@ -165,7 +167,7 @@ the live `-dev` mod folder, so never check `master` out here.
 
 To release:
 
-1. Check the gate in [Load order](#load-order): Penchant AI's priority-90 release must
+1. Check the gate in [Load order](#load-order): the Penchant AI release it names must
    be out before `master` is pushed.
 2. On `develop`, a "Prep for release" commit bumps `version`, `date`, and usually
    `build` (the PA build tested against) in `modinfo.json`, and retitles
