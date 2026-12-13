@@ -35,19 +35,22 @@ those files, or to a source's version or licence. The files fall into three grou
   making this copy differ. With GWO checked out beside this repo, check one with:
   `git -C ../../client_mods/GW-AI-Overhaul show <commit>:pa/ai/<file> | cmp - pa/ai/<file>`
 - **Bug Faction**: `bugs/` folders, `pa/ai/platoon_templates/bugs.json`,
-  `pa/ai/platoon_builds/platoon_orbital_builds.json`, and
-  `pa/units/structure/bug_nuke/`. Each is the released faction file with its open
-  upstream PRs merged in. Bug Faction ships `platoon_orbital_builds.json` at the stock
-  path, so this copy runs every faction's orbital platoons in every game, with or
-  without Bug Faction, and it needs the `Bugs_Orbital_*` templates in this mod's
-  `bugs.json`. Do not swap it for GWO's copy, which has the same entries with the base
-  `Orbital_*` template names: Penchant AI's `platoon_templates.json` beats this mod's,
-  and its `Orbital_*` templates lack `Mobile`.
+  `pa/ai/platoon_builds/platoon_orbital_builds.json`, `pa/units/structure/bug_nuke/`,
+  and the Fast Needler (`pa/units/land/bug_needler/bug_needler_fast.json`). Each is the
+  released faction file with its open upstream PRs merged in. Bug Faction ships
+  `platoon_orbital_builds.json` at the stock path, so this copy runs every faction's
+  orbital platoons in every game, with or without Bug Faction, and it needs the
+  `Bugs_Orbital_*` templates in this mod's `bugs.json`. Do not swap it for GWO's copy,
+  which has the same entries with the base `Orbital_*` template names: Penchant AI's
+  `platoon_templates.json` beats this mod's, and its `Orbital_*` templates lack
+  `Mobile`.
 - **Exiles**: `exiles/` folders, `pa/ai/unit_maps/exiles.json`,
   `pa/units/land/missile_facility/`, the Lice,
   Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
-  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), and the deployed
-  Ambush Turret (`pa/units/land/ambush_twr/ambush_twr.json`), built the same way.
+  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), the deployed
+  Ambush Turret (`pa/units/land/ambush_twr/ambush_twr.json`), and the basic and
+  Tweaked Metal Extractors (`pa/units/land/t_metal_extractor_0/`,
+  `pa/units/land/t_metal_extractor_01/`), built the same way.
   Except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`, which is not a
   copy: no other mod ships that path, so it adds its entries beside the faction's. It
   holds Exiles #38's Shah entry at priority 199, under its own name, while this mod's
@@ -62,33 +65,42 @@ When a source ships the fixes, the copy is deleted or rebuilt from the new relea
 follow "Checking a source again" in `docs/sources.md`.
 
 Scope: a carried fix cannot depend on deleting another mod's file, and it changes no
-`unit_types` unless the user has ruled that change in. Three Exiles changes are so
-ruled. `Amphibious` on the Lice and Meerkat: without it they join no amphibious
-platoon, and the alternative is a row for those two units in every amphibious
+`unit_types` unless the user has ruled that change in. Four changes are so ruled, three
+of them Exiles'. `Amphibious` on the Lice and Meerkat: without it they join no
+amphibious platoon, and the alternative is a row for those two units in every amphibious
 template. `OrbitalDefense` on the Shah: without it no selector can tell the Shah from
-the Exiles advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with it,
-every `Bot & SelfDestruct` selector that lacks `Mobile`, such as the base game's Boom
-raid pool tests, counts the immobile unit as a Boom bot. The ammo files are not AI
-files: they give zero-damage missiles 1 direct damage, because a loaded zero-damage
-missile can freeze the game. The deployed Ambush Turret's unit file is not an AI file
-either, and it changes the turret for players too: the copy adds `production` of 1
-energy. It is carried by user ruling (2026-12-08): the turret's recover tool has a range
-of 5000, the AI gives a deployed turret that threat reach, and one sighting holds every
-AI that faces Exiles at home. The AI does not read the weapon ranges of a unit that
-produces a resource, a Commander excepted, so the turret's reach becomes 5 and its
-recover tool stays as Exiles ships it. Do not carry a shorter recover range in its
-place: at 130 the turret
-hid again only while an enemy was 80 to 130 from it (user ruling, 2026-12-11). If
-Exiles closes #47 without merging it, keep carrying its `production` lines, on the
-file of the Exiles release of the day, unless Exiles shipped a different fix or
-workaround instead (user ruling, 2026-12-09, given for #42, which #47 replaces).
+the Exiles advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with it, every
+`Bot & SelfDestruct` selector that lacks `Mobile`, such as the base game's Boom raid
+pool tests, counts the immobile unit as a Boom bot. No `Artillery` on Bug Faction's Fast
+Needler (user ruling, 2026-12-13): it has the Needler's direct-fire weapon, and the type
+put it in the artillery squads and the artillery caps that the Bombardier, Bug Sniper,
+and Hydra are built against. The ammo files are not AI files: they give zero-damage
+missiles 1 direct damage, because a loaded zero-damage missile can freeze the game. The
+deployed Ambush Turret's unit file is not an AI file either, and it changes the turret
+for players too: the copy adds `production` of 1 energy. It is carried by user ruling
+(2026-12-08): the turret's recover tool has a range of 5000, the AI gives a deployed
+turret that threat reach, and one sighting holds every AI that faces Exiles at home. The
+AI does not read the weapon ranges of a unit that produces a resource, a Commander
+excepted, so the turret's reach becomes 5 and its recover tool stays as Exiles ships it.
+Do not carry a shorter recover range in its place: at 130 the turret hid again only
+while an enemy was 80 to 130 from it (user ruling, 2026-12-11). If Exiles closes #47
+without merging it, keep carrying its `production` lines, on the file of the Exiles
+release of the day, unless Exiles shipped a different fix or workaround instead (user
+ruling, 2026-12-09, given for #42, which #47 replaces). The unit, weapon, and ammo files
+of the basic and Tweaked Metal Extractors are not AI files either, and they change the
+units for players too: the copies let the upgrade weapon fire without an order, so an AI
+army's Metal Extractors upgrade as a player's do. They are carried by user ruling
+(2026-12-12). Do not lower the ammo's `max_velocity` from 100, and do not swap it for
+bomb ammo: `docs/sources.md`, "Exiles", says what each does.
 
 ## Load order
 
 `modinfo.json` has `priority` 95. Which mod wins a shared path, and what Penchant AI's
 copies take away from this mod, is in "Load order" in `docs/sources.md`. The rule that
-matters for releasing: **do not release this mod before Penchant AI's priority-90
-release**, or these copies replace Penchant AI's gated copies.
+matters for releasing: **do not release a copy here before Penchant AI has released its
+gated copy of the same path**, or Penchant AI personalities run this copy ungated.
+Penchant AI 3.7.0 has priority 90 and every gated copy but
+`bugs/platoon_land_builds.json` (Bug Faction #105), which is not released yet.
 
 ## Editing and formatting
 
@@ -155,7 +167,7 @@ the live `-dev` mod folder, so never check `master` out here.
 
 To release:
 
-1. Check the gate in [Load order](#load-order): Penchant AI's priority-90 release must
+1. Check the gate in [Load order](#load-order): the Penchant AI release it names must
    be out before `master` is pushed.
 2. On `develop`, a "Prep for release" commit bumps `version`, `date`, and usually
    `build` (the PA build tested against) in `modinfo.json`, and retitles

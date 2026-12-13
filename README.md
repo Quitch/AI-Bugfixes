@@ -37,6 +37,8 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds Belchers where its land units cannot reach the enemy.
 - Correctly counts its artillery when it builds Lilu Nests.
 - Leaves orbital fabbers out of the fabbers it counts before it rushes a Spire.
+- No longer treats the researched Needler as artillery: it fights in the main body of its land attacks and amphibious raids, and it no longer counts as artillery when the AI decides whether to build Bombardiers, Bug Snipers, and Hydras.
+- No longer keeps its Grunts, Warrior Grunts, and Crushers at base when it has few lighter land units to send with them.
 
 ### Exiles AI
 
@@ -52,6 +54,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Correctly counts its Boom bots.
 - Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build.
 - Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher.
+- Upgrades its Metal Extractors to Tweaked and then Improved Metal Extractors, as a player's Metal Extractors do. An upgrade waits until the army can see an enemy unit on the same planet.
 
 ## Compatibility
 

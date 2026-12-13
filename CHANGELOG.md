@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v3.1.0 - 2026-12-13
+
+### Bug Faction AI
+
+- No longer treats the researched Needler as artillery
+- No longer keeps its Grunts, Warrior Grunts, and Crushers at base when it has few lighter land units to send with them
+
+### Exiles AI
+
+- Upgrades its Metal Extractors to Tweaked and then Improved Metal Extractors
+
 ## v3.0.0 - 2026-12-11
 
 ### Every AI
