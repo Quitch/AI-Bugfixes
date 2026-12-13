@@ -161,6 +161,7 @@ MIT.
 | #96  | `d2019e7` | Count only Lilu Nests and Holkins in the Lilu Nest artillery cap            | `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`                                                                                          |
 | #97  | `243d00d` | Leave orbital fabbers out of the Spire rush count                           | `pa/ai/fabber_builds/bugs/fabber_orbital_additional.json`, `pa/ai/fabber_builds/bugs/fabber_orbital_builds.json`                               |
 | #102 | `37ca64f` | Drop the Artillery unit type from the Fast Needler                          | `pa/units/land/bug_needler/bug_needler_fast.json`                                                                                              |
+| #105 | `2832251` | Let Bugs land attack platoons form from Heavy units alone                   | `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json`                                                      |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
 replaces the base game's file in every game, with or without Bug Faction, and runs
@@ -202,6 +203,21 @@ the 1.40 file, its pool count of `Amphibious & Artillery & Mobile` and its plane
 of `Amphibious & Artillery & Mobile & Offense` were true at all 936 checks to sim 1:56;
 with #102's file both were false at all 936, while a count of its amphibious basic tanks
 was true at all 936.
+
+#105 is for Bugs AI Grunts, Warrior Grunts, and Crushers that stay at base. They are
+`Heavy`, and the base game's land attack templates take `Heavy` units only in the Close
+squad, capped at 50% of the platoon. `CanAttackWithPoolUnitsLand` takes its units from
+the template, so a pool of mostly `Heavy` units seldom passes it. #105 adds Bugs copies
+of those templates and their builds, with the Close squad capped by count, as the Fast
+and General squads are. Both of its files also carry #89, which changes other entries.
+The base game's land transfer templates keep the 50% cap: #105 does not change them.
+
+Tested 2026-12-13 on PA 124751 (labs) on Crag, an Absurd Bugs AI against an Absurd MLA
+AI at 5x, with Bug Faction 1.40 and this mod's `pa/` plus a probe file. In the test
+copy, the Bugs land factory built only Grunts, Warrior Grunts, Crushers, and fabbers.
+Grunts came within 400 of the enemy Commander's start from sim 3:23, and from sim 4:00
+the pool held 5 or more `Heavy` units at no check. `Bugs - Land Attack Platoon Small`
+passed `CanAttackWithPoolUnitsLand` in 439 of 719 checks, Medium in 40 of 100.
 
 Not carried: #84 (unit list order), #73 and #74 (assets). #73 and #74 are not AI fixes.
 #84 changes no AI file, but it is for Ferret-Master/Bug-Faction #81: by that issue, Bug
