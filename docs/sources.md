@@ -334,6 +334,12 @@ without an order:
   lower it. The projectile still does not move, because `initial_velocity` is 0 and its
   stage has no thrust, so the new unit spawns on the metal spot. Do not swap the ammo for
   `base_bomb` ammo: with it the new unit landed up to 10.8 from the spot.
+- The ammo has `collision_check` `"ground"`, as stock `unit_cannon_deploy.json` (also a
+  Staged shot that spawns a unit when it dies) has. It appears to stop the shot testing
+  against unit collision boxes. Without it, a shot fired at the sea surface while an enemy
+  structure sits on the same point stops the server with a
+  `LinearCurve::appendImpulse attempting to add a NaN` error (#42; PA issue #2163). Two
+  AI armies can place extractors on one water metal spot at the same time.
 
 The script still orders the local player's extractors, so those upgrade at the same
 times as in the release. A shape that needs no target was tested and not used: `PBAOE`
@@ -350,6 +356,16 @@ on its spot, and the game ended at sim 1257 with no server error. With #49's fil
 Exiles 0.8.5.4 in a sandbox on Pacific, 36 extractors, 32 of them at the water level and
 12 in an idle AI's army with an enemy in sight, all upgraded in place. With the release's
 files there, the AI's 12 stayed basic.
+
+`collision_check` tested 2026-12-14 on PA 124751 (labs) with Exiles 0.8.5.4, on Pacific.
+In a sandbox, 20 basic extractors at the sea surface, each with an enemy structure on the
+same point (`bug_basic_extractor` or stock `metal_extractor`): without the key the server
+stopped at the first upgrade in 4 of 4 games; with it, in 2 of 2 games, all 20 became
+Tweaked and then Improved and the server did not stop. The same stack on land did not
+stop the server with or without the key. In 4-army games (2 Bugs and 2 Exiles Q-Uber,
+economy 3) the server stopped in 7 of 25 games without the key and in 0 of 12 with it,
+and those 12 games had 1,078 upgrades, each on its spot (762 at the sea surface, 316 on
+land).
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
