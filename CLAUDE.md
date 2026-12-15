@@ -90,7 +90,7 @@ ruling, 2026-12-09, given for #42, which #47 replaces). The unit, weapon, and am
 of the basic and Tweaked Metal Extractors are not AI files either, and they change the
 units for players too: the copies let the upgrade weapon fire without an order, so an AI
 army's Metal Extractors upgrade as a player's do. They are carried by user ruling
-(2026-12-12). Do not lower the ammo's `max_velocity` from 100, and do not swap it for
+(2026-12-12). Do not remove the ammo's `collision_check` `"ground"`, do not lower its `max_velocity` from 100, and do not swap it for
 bomb ammo: `docs/sources.md`, "Exiles", says what each does.
 
 ## Load order
