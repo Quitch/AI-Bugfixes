@@ -19,7 +19,8 @@ with the lower priority wins. So:
   `exiles/factory_land_builds.json`, `exiles/factory_air_builds.json` and
   `exiles/fabber_defense_builds_air.json` replace these, so while Penchant AI is enabled
   those files have only the fixes that its copies carry. These are its copies in
-  release 3.7.1 (2026-12-13), built from `develop` at `3bfa4e5`. Its copy of
+  release 3.7.1 (2026-12-13), built from `develop` at `e24cfc04`, whose `pa/` files
+  are the same as at `3bfa4e5`. Its copy of
   `bugs/factory_land_builds.json` carries Bug Faction #86, #88, and #93, its copy of
   `bugs/fabber_defense_builds.json` carries Bug Faction #96, and its copy of
   `bugs/platoon_land_builds.json` carries Bug Faction #89 and #105. That copy gates
