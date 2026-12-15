@@ -335,9 +335,10 @@ without an order:
   stage has no thrust, so the new unit spawns on the metal spot. Do not swap the ammo for
   `base_bomb` ammo: with it the new unit landed up to 10.8 from the spot.
 - The ammo has `collision_check` `"ground"`, as stock `unit_cannon_deploy.json` (also a
-  Staged shot that spawns a unit when it dies) has. It appears to stop the shot testing
-  against unit collision boxes. Without it, a shot fired at the sea surface while an enemy
-  structure sits on the same point stops the server with a
+  Staged shot that spawns a unit when it dies) has. With it the shot never tests against a
+  unit's collision box, and that test is where the bad value comes from (PA developer,
+  2026-12-15). Without it, a shot fired at the sea surface while an enemy structure sits
+  on the same point stops the server with a
   `LinearCurve::appendImpulse attempting to add a NaN` error (#42; PA issue #2163). Two
   AI armies can place extractors on one water metal spot at the same time.
 
@@ -365,7 +366,12 @@ Tweaked and then Improved and the server did not stop. The same stack on land di
 stop the server with or without the key. In 4-army games (2 Bugs and 2 Exiles Q-Uber,
 economy 3) the server stopped in 7 of 25 games without the key and in 0 of 12 with it,
 and those 12 games had 1,078 upgrades, each on its spot (762 at the sea surface, 316 on
-land).
+land). The developer's note also says that the shot now detonates at the ground or
+seafloor point under its target, and that the new unit appears there. The games did not
+show that: each of the 762 new extractors at the sea surface appeared at the point of the
+extractor it replaced (distance 0.0), and in 41,507 unit samples no upgraded extractor was
+below the height of the floating basic ones. The shot's second stage is `die_here`, so it
+appears to die in place before it travels.
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
