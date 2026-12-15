@@ -422,9 +422,9 @@ Not carried:
    shipped a different fix or workaround (user ruling, 2026-12-09, given for #42). And
    except the two extractor ammo files, `t_metal_extractor_0_ammo.json` and
    `t_metal_extractor_01_ammo.json`: keep their `collision_check` `"ground"`. If a new
-   head of #49 drops the key, put it back, and if #49 is closed keep the two files, as
-   the new release's files with the key, until an Exiles release's ammo has the key or
-   the game has the fix for PA issue #2163.
+   head of #49 drops the key, put it back, and if #49 is merged or closed keep the two
+   files, as the new release's files with the key, until an Exiles release's ammo has
+   the key or the game has the fix for PA issue #2163.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is
