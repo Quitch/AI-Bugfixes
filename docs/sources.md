@@ -257,9 +257,12 @@ Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already
 #27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
 from `87aacee`, which had not changed #46's file since 0.8.5.4. #47's branch starts
 there too, and `87aacee` has #29's `aim_bone` change in `ambush_twr.json`. This mod's
-copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that
-change. #49's branch starts there as well, and `87aacee` has the 0.8.5.4 content in
-#49's six files, so this mod's six copies have the same content as #49's head.
+copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that change.
+#49's branch starts there as well, and `87aacee` has the 0.8.5.4 content in #49's six
+files, so this mod's six copies have the same content as #49's head, but for one key:
+the two ammo copies also have `collision_check` `"ground"` (Quitch/AI-Bugfixes#42). That
+key is this mod's own change. #49's head does not have it, and no Exiles PR or issue has
+it yet.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -335,12 +338,13 @@ without an order:
   stage has no thrust, so the new unit spawns on the metal spot. Do not swap the ammo for
   `base_bomb` ammo: with it the new unit landed up to 10.8 from the spot.
 - The ammo has `collision_check` `"ground"`, as stock `unit_cannon_deploy.json` (also a
-  Staged shot that spawns a unit when it dies) has. With it the shot never tests against a
-  unit's collision box, and that test is where the bad value comes from (PA developer,
+  Staged shot that spawns a unit when it dies) has. With it the shot never tests against
+  a unit's collision box, and that test is where the bad value comes from (PA developer,
   2026-12-15). Without it, a shot fired at the sea surface while an enemy structure sits
   on the same point stops the server with a
-  `LinearCurve::appendImpulse attempting to add a NaN` error (#42; PA issue #2163). Two
-  AI armies can place extractors on one water metal spot at the same time.
+  `LinearCurve::appendImpulse attempting to add a NaN` error (Quitch/AI-Bugfixes#42; PA
+  issue #2163). Two AI armies can place extractors on one water metal spot at the same
+  time.
 
 The script still orders the local player's extractors, so those upgrade at the same
 times as in the release. A shape that needs no target was tested and not used: `PBAOE`
@@ -415,7 +419,12 @@ Not carried:
    `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4. And
    except `pa/units/land/ambush_twr/ambush_twr.json`: if #47 is closed, still carry its
    `production` lines, on the new release's file, unless Exiles closed #47 because it
-   shipped a different fix or workaround (user ruling, 2026-12-09, given for #42).
+   shipped a different fix or workaround (user ruling, 2026-12-09, given for #42). And
+   except the two extractor ammo files, `t_metal_extractor_0_ammo.json` and
+   `t_metal_extractor_01_ammo.json`: #49's head does not have their `collision_check`
+   `"ground"`, so put the key back after a rebuild from a new head, and when #49 is
+   merged or closed keep the two files, as the new release's files with the key, until
+   an Exiles release's ammo has the key or the game has the fix for PA issue #2163.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is
