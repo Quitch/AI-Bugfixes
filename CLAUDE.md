@@ -99,8 +99,8 @@ bomb ammo: `docs/sources.md`, "Exiles", says what each does.
 copies take away from this mod, is in "Load order" in `docs/sources.md`. The rule that
 matters for releasing: **do not release a copy here before Penchant AI has released its
 gated copy of the same path**, or Penchant AI personalities run this copy ungated.
-Penchant AI 3.7.0 has priority 90 and every gated copy but
-`bugs/platoon_land_builds.json` (Bug Faction #105), which is not released yet.
+Penchant AI 3.7.1 has priority 90 and every gated copy, `bugs/platoon_land_builds.json`
+(Bug Faction #105) included.
 
 ## Editing and formatting
 
