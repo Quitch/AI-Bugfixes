@@ -359,19 +359,20 @@ Exiles 0.8.5.4 in a sandbox on Pacific, 36 extractors, 32 of them at the water l
 files there, the AI's 12 stayed basic.
 
 `collision_check` tested 2026-12-14 on PA 124751 (labs) with Exiles 0.8.5.4, on Pacific.
-In a sandbox, 20 basic extractors at the sea surface, each with an enemy structure on the
-same point (`bug_basic_extractor` or stock `metal_extractor`): without the key the server
-stopped at the first upgrade in 4 of 4 games; with it, in 2 of 2 games, all 20 became
-Tweaked and then Improved and the server did not stop. The same stack on land did not
-stop the server with or without the key. In 4-army games (2 Bugs and 2 Exiles Q-Uber,
-economy 3) the server stopped in 7 of 25 games without the key and in 0 of 12 with it,
-and those 12 games had 1,078 upgrades, each on its spot (762 at the sea surface, 316 on
-land). The developer's note also says that the shot now detonates at the ground or
-seafloor point under its target, and that the new unit appears there. The games did not
-show that: each of the 762 new extractors at the sea surface appeared at the point of the
-extractor it replaced (distance 0.0), and in 41,507 unit samples no upgraded extractor was
-below the height of the floating basic ones. The shot's second stage is `die_here`, so it
-appears to die in place before it travels.
+In a sandbox, 20 basic extractors at the sea surface, each with an enemy structure on
+the same point (`bug_basic_extractor` or stock `metal_extractor`): without the key the
+server stopped at the first upgrade in 4 of 4 games; with it, in 2 of 2 games, all 20
+became Tweaked and then Improved and the server did not stop. The same stack on land did
+not stop the server with or without the key. In 4-army games (2 Bugs and 2 Exiles
+Q-Uber, economy 3) the server stopped in 7 of 25 games without the key and in 0 of 12
+with it, and those 12 games had 1,078 upgrades, each on its spot (762 at the sea
+surface, 316 on land). Each of the 762 new extractors at the sea surface appeared at the
+point of the extractor it replaced (distance 0.0), and in 41,507 unit samples no
+upgraded extractor was below the height of the floating basic ones. The key also moves
+the shot's target point to the ground or seafloor under its target, but that point
+matters only to a shot that flies. This shot does not move: its `die_here` stage ends it
+where it was fired, and the new unit is made at that point with no snap to a layer (PA
+developer, 2026-12-15).
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
