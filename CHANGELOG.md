@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## v3.1.1 - 2026-12-17
 
 ### Exiles AI
 
