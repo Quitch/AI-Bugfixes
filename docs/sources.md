@@ -18,9 +18,9 @@ with the lower priority wins. So:
   `bugs/fabber_defense_builds.json`, `bugs/platoon_land_builds.json`,
   `exiles/factory_land_builds.json`, `exiles/factory_air_builds.json` and
   `exiles/fabber_defense_builds_air.json` replace these, so while Penchant AI is enabled
-  those files have only the fixes that its copies carry. These are its copies on
-  `develop` at `3bfa4e5` (2026-12-13). Release 3.7.0 has all of them but
-  `bugs/platoon_land_builds.json`, which is unreleased. Its copy of
+  those files have only the fixes that its copies carry. These are its copies in
+  release 3.7.1 (2026-12-13), built from `develop` at `e24cfc04`, whose `pa/` files
+  are the same as at `3bfa4e5`. Its copy of
   `bugs/factory_land_builds.json` carries Bug Faction #86, #88, and #93, its copy of
   `bugs/fabber_defense_builds.json` carries Bug Faction #96, and its copy of
   `bugs/platoon_land_builds.json` carries Bug Faction #89 and #105. That copy gates
@@ -36,10 +36,10 @@ with the lower priority wins. So:
   `Mobile`; it ships no `bugs.json` and no
   `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 had
   priority 100, and this mod's release waited for 3.7.0, or these copies would have
-  stripped Penchant AI's gates. In the same way, do not release #105's copy before a
-  Penchant AI release that ships `bugs/platoon_land_builds.json`: with Penchant AI 3.7.0,
-  this mod's copy applies, and AIP Platoon playing Bugs attacks with #105's builds at
-  any enemy strength.
+  stripped Penchant AI's gates. In the same way, this mod's 3.1.0, which added #105's
+  copy, waited for 3.7.1, the first Penchant AI release that ships
+  `bugs/platoon_land_builds.json`: with Penchant AI 3.7.0, this mod's copy applies, and
+  AIP Platoon playing Bugs attacks with #105's builds at any enemy strength.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
@@ -251,15 +251,17 @@ allow commercial use without the copyright holder's prior written permission.
 | #41        | `22d54c0` | Build the Hover Fabricator and the Advanced Hover Fabricator, not the `NoBuild` vehicle fabricators                             | `pa/ai/unit_maps/exiles.json`                                                                                                                                              |
 | #46        | `3e24214` | Leave orbital fabbers out of the Orbital Launcher rush count                                                                    | `pa/ai/fabber_builds/exiles/fabber_orbital_builds.json`                                                                                                                    |
 | #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
-| #49        | `6aeb87c` | Let the upgrade weapon of the basic and Tweaked Metal Extractors fire without an order, so an AI's Metal Extractors upgrade     | The unit, weapon, and ammo file in each of `pa/units/land/t_metal_extractor_0/` and `pa/units/land/t_metal_extractor_01/`                                                  |
+| #49        | `57e771b` | Let the upgrade weapon of the basic and Tweaked Metal Extractors fire without an order, so an AI's Metal Extractors upgrade     | The unit, weapon, and ammo file in each of `pa/units/land/t_metal_extractor_0/` and `pa/units/land/t_metal_extractor_01/`                                                  |
 
 Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
 #27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
 from `87aacee`, which had not changed #46's file since 0.8.5.4. #47's branch starts
 there too, and `87aacee` has #29's `aim_bone` change in `ambush_twr.json`. This mod's
-copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that
-change. #49's branch starts there as well, and `87aacee` has the 0.8.5.4 content in
-#49's six files, so this mod's six copies have the same content as #49's head.
+copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that change.
+#49's branch starts there as well, and `87aacee` has the 0.8.5.4 content in #49's six
+files, so this mod's six copies have the same content as #49's head. That head
+(`57e771b`, 2026-12-15) also has the two ammo files' `collision_check` `"ground"`
+(Quitch/AI-Bugfixes#42), which this mod had first.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -334,6 +336,15 @@ without an order:
   lower it. The projectile still does not move, because `initial_velocity` is 0 and its
   stage has no thrust, so the new unit spawns on the metal spot. Do not swap the ammo for
   `base_bomb` ammo: with it the new unit landed up to 10.8 from the spot.
+- The ammo has `collision_check` `"ground"`, as stock `unit_cannon_deploy.json` has.
+  That ammo carries a unit and lets it go where it lands; it has no
+  `spawn_unit_on_death`, so only the tests below show the key working with one. With the
+  key the shot never tests against a unit's collision box, and that test is where the bad
+  value comes from (PA developer, 2026-12-15). Without it, a shot fired at the sea
+  surface while an enemy structure sits on the same point stops the server with a
+  `LinearCurve::appendImpulse attempting to add a NaN` error (Quitch/AI-Bugfixes#42; PA
+  issue #2163). Two AI armies can place extractors on one water metal spot at the same
+  time.
 
 The script still orders the local player's extractors, so those upgrade at the same
 times as in the release. A shape that needs no target was tested and not used: `PBAOE`
@@ -350,6 +361,22 @@ on its spot, and the game ended at sim 1257 with no server error. With #49's fil
 Exiles 0.8.5.4 in a sandbox on Pacific, 36 extractors, 32 of them at the water level and
 12 in an idle AI's army with an enemy in sight, all upgraded in place. With the release's
 files there, the AI's 12 stayed basic.
+
+`collision_check` tested 2026-12-14 on PA 124751 (labs) with Exiles 0.8.5.4, on Pacific.
+In a sandbox, 20 basic extractors at the sea surface, each with an enemy structure on
+the same point (`bug_basic_extractor` or stock `metal_extractor`): without the key the
+server stopped at the first upgrade in 4 of 4 games; with it, in 2 of 2 games, all 20
+became Tweaked and then Improved and the server did not stop. The same stack on land did
+not stop the server with or without the key. In 4-army games (2 Bugs and 2 Exiles
+Q-Uber, economy 3) the server stopped in 7 of 25 games without the key and in 0 of 12
+with it, and those 12 games had 1,078 upgrades, each on its spot (762 at the sea
+surface, 316 on land). Each of the 762 new extractors at the sea surface appeared at the
+point of the extractor it replaced (distance 0.0), and in 41,507 unit samples no
+upgraded extractor was below the height of the floating basic ones. The key also moves
+the shot's target point to the ground or seafloor under its target, but that point
+matters only to a shot that flies. This shot does not move: its `die_here` stage ends it
+where it was fired, and the new unit is made at that point with no snap to a layer (PA
+developer, 2026-12-15).
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
 tag, like GWO items 1 and 2.
@@ -383,16 +410,21 @@ Not carried:
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix. A PR, open or closed, whose change the
    source made another way, as Exiles `main` has for #27 and #28: treat it as merged.
-3. Rebuild each file from the new release with the PRs still carried, or delete it
-   when none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
+3. Rebuild each file from the new release with the PRs still carried, or delete it when
+   none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
-   fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates
-   that file needs: follow the rule under [Bug Faction](#bug-faction), and keep
-   `bugs.json` while the orbital file is carried. And except
+   fix, and `pa/ai/platoon_templates/bugs.json`, whose `Bugs_Orbital_*` templates that
+   file needs: follow the rule under [Bug Faction](#bug-faction), and keep `bugs.json`
+   while the orbital file is carried. And except
    `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`: follow step 4. And
    except `pa/units/land/ambush_twr/ambush_twr.json`: if #47 is closed, still carry its
    `production` lines, on the new release's file, unless Exiles closed #47 because it
-   shipped a different fix or workaround (user ruling, 2026-12-09, given for #42).
+   shipped a different fix or workaround (user ruling, 2026-12-09, given for #42). And
+   except the two extractor ammo files, `t_metal_extractor_0_ammo.json` and
+   `t_metal_extractor_01_ammo.json`: keep their `collision_check` `"ground"`. If a new
+   head of #49 drops the key, put it back, and if #49 is merged or closed keep the two
+   files, as the new release's files with the key, until an Exiles release's ammo has
+   the key or the game has the fix for PA issue #2163.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is

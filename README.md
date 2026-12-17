@@ -55,6 +55,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build.
 - Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher.
 - Upgrades its Metal Extractors to Tweaked and then Improved Metal Extractors, as a player's Metal Extractors do. An upgrade waits until the army can see an enemy unit on the same planet.
+- A game no longer stops when an Exiles Metal Extractor upgrades on water while an enemy structure stands on the same spot.
 
 ## Compatibility
 

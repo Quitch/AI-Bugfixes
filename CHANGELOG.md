@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v3.1.1 - 2026-12-17
+
+### Exiles AI
+
+- A game no longer stops when an Exiles Metal Extractor upgrades on water while an enemy structure stands on the same spot
+
 ## v3.1.0 - 2026-12-13
 
 ### Bug Faction AI
