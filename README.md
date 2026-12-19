@@ -25,21 +25,6 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Correctly counts targets for its Pelters.
 - Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher.
 
-### Bug Faction AI
-
-- Builds orbital units only after their research has finished.
-- Researches the Stealth Ripper.
-- Builds anti-nuke missiles beside a full nuke silo.
-- Correctly counts its orbital fighters and lasers.
-- Builds Zappers and Tempests for another planet only when an enemy has aircraft.
-- Correctly forms its scout platoons.
-- A loaded Bugs nuke silo no longer freezes the game.
-- Builds Belchers where its land units cannot reach the enemy.
-- Correctly counts its artillery when it builds Lilu Nests.
-- Leaves orbital fabbers out of the fabbers it counts before it rushes a Spire.
-- No longer treats the researched Needler as artillery: it fights in the main body of its land attacks and amphibious raids, and it no longer counts as artillery when the AI decides whether to build Bombardiers, Bug Snipers, and Hydras.
-- No longer keeps its Grunts, Warrior Grunts, and Crushers at base when it has few lighter land units to send with them.
-
 ### Exiles AI
 
 - Builds anti-nuke missiles beside a full missile facility.
@@ -60,7 +45,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 ## Compatibility
 
 - Where Penchant AI ships the same AI file, Penchant AI's copy is used, so some of these fixes do not apply while it is enabled.
-- The Bug Faction and Exiles fixes, and the Ambush Turret fix, are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
+- The Exiles fixes, and the Ambush Turret fix, are copies of those mods' files with the fixes applied. The Shah's priority is a separate entry, so Penchant AI's copy of the Exiles land build file does not replace it. They do nothing without their faction.
 - Galactic War loads this mod only with GW Server Mods. With it, Galactic War uses this mod's files as a skirmish does, for GW-AI-Overhaul's Bug Faction and Exiles armies too. GW-AI-Overhaul's Penchant AI armies use its own copies of some faction build files, as a skirmish uses Penchant AI's copies.
 
 ## Licence

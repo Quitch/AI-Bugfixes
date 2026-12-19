@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased
+
+### Bug Faction AI
+
+- Bug Faction 1.41 has these fixes itself, so this mod no longer carries them
+
 ## v3.1.1 - 2026-12-17
 
 ### Exiles AI

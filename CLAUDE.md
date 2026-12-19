@@ -34,10 +34,10 @@ those files, or to a source's version or licence. The files fall into three grou
   byte copies. The Boom raid fix, which started here, went into GWO (#809) rather than
   making this copy differ. With GWO checked out beside this repo, check one with:
   `git -C ../../client_mods/GW-AI-Overhaul show <commit>:pa/ai/<file> | cmp - pa/ai/<file>`
-- **Bug Faction**: `bugs/` folders, `pa/ai/platoon_templates/bugs.json`,
-  `pa/ai/platoon_builds/platoon_orbital_builds.json`, `pa/units/structure/bug_nuke/`,
-  and the Fast Needler (`pa/units/land/bug_needler/bug_needler_fast.json`). Each is the
-  released faction file with its open upstream PRs merged in. Bug Faction ships
+- **Bug Faction**: `pa/ai/platoon_templates/bugs.json` and
+  `pa/ai/platoon_builds/platoon_orbital_builds.json`, byte copies of the release's
+  files. Bug Faction 1.41 ships every fix this mod carried for it; these two stay for
+  Bug Faction #92, which the base game also needs. Bug Faction ships
   `platoon_orbital_builds.json` at the stock path, so this copy runs every faction's
   orbital platoons in every game, with or without Bug Faction, and it needs the
   `Bugs_Orbital_*` templates in this mod's `bugs.json`. Do not swap it for GWO's copy,
@@ -65,17 +65,14 @@ When a source ships the fixes, the copy is deleted or rebuilt from the new relea
 follow "Checking a source again" in `docs/sources.md`.
 
 Scope: a carried fix cannot depend on deleting another mod's file, and it changes no
-`unit_types` unless the user has ruled that change in. Four changes are so ruled, three
-of them Exiles'. `Amphibious` on the Lice and Meerkat: without it they join no
-amphibious platoon, and the alternative is a row for those two units in every amphibious
-template. `OrbitalDefense` on the Shah: without it no selector can tell the Shah from
-the Exiles advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with it, every
+`unit_types` unless the user has ruled that change in. Three changes are so ruled, all
+Exiles'. `Amphibious` on the Lice and Meerkat: without it they join no amphibious
+platoon, and the alternative is a row for those two units in every amphibious template.
+`OrbitalDefense` on the Shah: without it no selector can tell the Shah from the Exiles
+advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with it, every
 `Bot & SelfDestruct` selector that lacks `Mobile`, such as the base game's Boom raid
-pool tests, counts the immobile unit as a Boom bot. No `Artillery` on Bug Faction's Fast
-Needler (user ruling, 2026-12-13): it has the Needler's direct-fire weapon, and the type
-put it in the artillery squads and the artillery caps that the Bombardier, Bug Sniper,
-and Hydra are built against. The ammo files are not AI files: they give zero-damage
-missiles 1 direct damage, because a loaded zero-damage missile can freeze the game. The
+pool tests, counts the immobile unit as a Boom bot. The ammo files are not AI files:
+they give zero-damage missiles 1 direct damage, because a loaded zero-damage missile can freeze the game. The
 deployed Ambush Turret's unit file is not an AI file either, and it changes the turret
 for players too: the copy adds `production` of 1 energy. It is carried by user ruling
 (2026-12-08): the turret's recover tool has a range of 5000, the AI gives a deployed
@@ -99,8 +96,7 @@ bomb ammo: `docs/sources.md`, "Exiles", says what each does.
 copies take away from this mod, is in "Load order" in `docs/sources.md`. The rule that
 matters for releasing: **do not release a copy here before Penchant AI has released its
 gated copy of the same path**, or Penchant AI personalities run this copy ungated.
-Penchant AI 3.7.1 has priority 90 and every gated copy, `bugs/platoon_land_builds.json`
-(Bug Faction #105) included.
+Penchant AI 3.7.1 has priority 90 and every gated copy.
 
 ## Editing and formatting
 

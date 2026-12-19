@@ -6,23 +6,12 @@ This mod's own work is licensed under the Creative Commons Attribution 4.0 Inter
 
 [Bug Faction](https://github.com/Ferret-Master/Bug-Faction) by Ferret-Master. Copyright (c) 2021 Ferret-Master. Licensed under the MIT License.
 
-Each file is Bug Faction 1.40's file, with these changes:
+Each file is Bug Faction 1.41's file, unchanged:
 
-| File                                                      | Changes                                                                                                                                                                                                                            |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`     | The Lilu Nest's artillery cap does not count the Hydra research structure                                                                                                                                                          |
-| `pa/ai/fabber_builds/bugs/fabber_orbital_additional.json` | The Commander's Spire rush counts no orbital fabber among the fabbers it waits for                                                                                                                                                 |
-| `pa/ai/fabber_builds/bugs/fabber_orbital_builds.json`     | The Spire rush counts no orbital fabber among the fabbers it waits for                                                                                                                                                             |
-| `pa/ai/fabber_builds/bugs/fabber_research_builds.json`    | The Stealth Ripper research no longer needs the AI to have no basic bot factory, and it tests for the Stealth Ripper's research token, not any bot token                                                                           |
-| `pa/ai/factory_builds/bugs/factory_land_builds.json`      | The Ripper and Stealth Ripper entries test for the Stealth Ripper research token, not any bot token. Zappers and Tempests for another planet need enemy aircraft in the system. The Belcher needs no land route                    |
-| `pa/ai/factory_builds/bugs/factory_misc_builds.json`      | The nuke and anti-nuke open-slot tests name their unit                                                                                                                                                                             |
-| `pa/ai/factory_builds/bugs/factory_orbital_builds.json`   | The orbital research units test for their research token, not the research station. The orbital fighter and laser platform caps, the Tyrant's fighter ratio, and the Advanced Orbital Radar's fighter test count only mobile units |
-| `pa/ai/platoon_builds/bugs/platoon_air_builds.json`       | Scout platoons take only Bugs units                                                                                                                                                                                                |
-| `pa/ai/platoon_builds/bugs/platoon_land_builds.json`      | Scout platoons take only Bugs units. Adds land attack platoons that use the land attack templates in `bugs.json`                                                                                                                   |
-| `pa/ai/platoon_templates/bugs.json`                       | Scout templates take only Bugs units. Adds land attack templates that cap the Close squad by count, not by share                                                                                                                   |
-| `pa/ai/platoon_builds/platoon_orbital_builds.json`        | Orbital titans attack surface units when the enemy has no orbital units                                                                                                                                                            |
-| `pa/units/land/bug_needler/bug_needler_fast.json`         | Removes `UNITTYPE_Artillery`                                                                                                                                                                                                       |
-| `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`     | `damage` 0 to 1                                                                                                                                                                                                                    |
+| File                                               | Why it is carried                                                       |
+| -------------------------------------------------- | ----------------------------------------------------------------------- |
+| `pa/ai/platoon_builds/platoon_orbital_builds.json` | Orbital titans attack surface units when the enemy has no orbital units |
+| `pa/ai/platoon_templates/bugs.json`                | Holds the orbital templates that `platoon_orbital_builds.json` names    |
 
 ## Exiles
 

@@ -6,7 +6,8 @@ applied, except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` (see
 that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
-Last checked: 2026-12-11, against PA 124751 (the labs build).
+Last checked: Exiles on 2026-12-11, against PA 124751 (the labs build); Bug Faction on
+2026-12-19, against PA 124755.
 
 ## Load order
 
@@ -14,21 +15,13 @@ Last checked: 2026-12-11, against PA 124751 (the labs build).
 with the lower priority wins. So:
 
 - **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 since 3.7.0) wins. Its
-  gated copies of 9 of the TITANS files and of `bugs/factory_land_builds.json`,
-  `bugs/fabber_defense_builds.json`, `bugs/platoon_land_builds.json`,
-  `exiles/factory_land_builds.json`, `exiles/factory_air_builds.json` and
-  `exiles/fabber_defense_builds_air.json` replace these, so while Penchant AI is enabled
-  those files have only the fixes that its copies carry. These are its copies in
-  release 3.7.1 (2026-12-13), built from `develop` at `e24cfc04`, whose `pa/` files
-  are the same as at `3bfa4e5`. Its copy of
-  `bugs/factory_land_builds.json` carries Bug Faction #86, #88, and #93, its copy of
-  `bugs/fabber_defense_builds.json` carries Bug Faction #96, and its copy of
-  `bugs/platoon_land_builds.json` carries Bug Faction #89 and #105. That copy gates
-  #105's Small to XLarge builds off for AIP Platoon, which runs its own copies of them
-  capped by enemy strength, as it does for the base game's land attack builds. Its
-  Exiles copies carry Exiles #37 and the build-condition half of Exiles #39, and keep the
-  Shah at priority 97. With its gates left out, each of the six copies has the same
-  entries as this mod's.
+  gated copies of 9 of the TITANS files and of `exiles/factory_land_builds.json`,
+  `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
+  these, so while Penchant AI is enabled those files have only the fixes that its copies
+  carry. These are its copies in release 3.7.1 (2026-12-13), built from `develop` at
+  `e24cfc04`, whose `pa/` files are the same as at `3bfa4e5`. Its Exiles copies carry
+  Exiles #37 and the build-condition half of Exiles #39, and keep the Shah at priority 97. With its gates left out, each of the three copies has the same entries as this
+  mod's.
   Exiles #38's priority-199 Shah entry is in a file of its own, which Penchant AI does
   not ship, so it still applies. Penchant AI ships no unit map, so this mod's
   `unit_maps/exiles.json` (Exiles #41) also applies. Penchant AI's
@@ -36,17 +29,14 @@ with the lower priority wins. So:
   `Mobile`; it ships no `bugs.json` and no
   `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 had
   priority 100, and this mod's release waited for 3.7.0, or these copies would have
-  stripped Penchant AI's gates. In the same way, this mod's 3.1.0, which added #105's
-  copy, waited for 3.7.1, the first Penchant AI release that ships
-  `bugs/platoon_land_builds.json`: with Penchant AI 3.7.0, this mod's copy applies, and
-  AIP Platoon playing Bugs attacks with #105's builds at any enemy strength.
+  stripped Penchant AI's gates.
 - **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
   of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
   That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
   `- Custom6` on `UnitCannon` that kept the Lamya out, as Exiles' PR #36 does by
-  deleting that copy. Bug Faction's own copy of
-  `pa/ai/platoon_builds/platoon_orbital_builds.json` is replaced by this mod's, which
-  differs from it only by Bug Faction #92.
+  deleting that copy. Bug Faction's own copies of
+  `pa/ai/platoon_builds/platoon_orbital_builds.json` and `pa/ai/platoon_templates/bugs.json`
+  are replaced by this mod's, which are the same as Bug Faction 1.41's.
 
 ## Galactic War
 
@@ -80,14 +70,14 @@ this mod as a zip of `develop` `1c1280f`. The referee payload in the battle's se
 - In both battles with this mod enabled, every tree's `platoon_orbital_builds.json` was
   this mod's copy. With it disabled, `platoon_templates.json` was Exiles' copy, not GWO's.
 
+This mod no longer ships the Bug Faction copies named in the second item: Bug Faction
+1.41 ships the same files.
+
 Both armies ran GWO's Titans brain. A Penchant brain army takes the race build lists
 that GWO ships under `/pa/ai_penchant/` from GWO, as a skirmish takes them from Penchant
 AI. Of this mod's files, those are Exiles' `factory_air_builds.json`,
-`factory_land_builds.json` and `fabber_defense_builds_air.json`, and Bug Faction's
-`factory_land_builds.json` and `fabber_defense_builds.json`. GWO's copy of
-`fabber_defense_builds.json` carries Bug Faction #96 from GWO `develop` at `b6802eb79`
-(Quitch/GW-AI-Overhaul#847), and its copies of the three Exiles files carry Exiles #37
-from `77378edcb` (Quitch/GW-AI-Overhaul#851); no GWO release has either yet. The army
+`factory_land_builds.json` and `fabber_defense_builds_air.json`. GWO's copies of the
+three carry Exiles #37 from `77378edcb` (Quitch/GW-AI-Overhaul#851). The army
 takes the rest of the race's AI, its unit map, and its specs from the root mounts above
 (GWO `docs/races.md`, "Penchant").
 That case was not tested.
@@ -139,35 +129,24 @@ Orbital Launcher, no longer counts toward the fabbers the rush waits for. The ba
 game counts `Fabber - (Naval & Orbital)` in the first group, where the bracket takes
 nothing away, and `Fabber` in the other two. No other mod ships either file, Penchant
 AI included, so both apply with Penchant AI enabled. Bug Faction, Exiles, and Legion
-run their own rush entries, in their own files, and each has an open PR for the same
-count. This mod carries Bug Faction's (#97) and Exiles' (#46), under
-[Bug Faction](#bug-faction) and [Exiles](#exiles). Legion's
+run their own rush entries, in their own files. Bug Faction 1.41 counts the same way
+(#97). This mod carries Exiles' PR for it (#46), under [Exiles](#exiles). Legion's
 (Legion-Expansion/Legion-Expansion #829) is not carried: this mod carries no Legion
 file.
 
 ## Bug Faction
 
-Version at the last check: **1.40** (Community Mods, build 124667, 2026-09-11), which
-is Ferret-Master/Bug-Faction `main` at `d468425`. Each file below is the 1.40 file
-with the PRs that touch it merged in. All the PRs were open and unmerged. Licence:
-MIT.
+Version at the last check: **1.41** (Community Mods, build 124755, 2026-12-19), which
+is Ferret-Master/Bug-Faction `main` at `d80a3a2`. Licence: MIT.
 
-| PR   | Head      | Fix                                                                         | Files                                                                                                                                          |
-| ---- | --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| #79  | `f318d2d` | Gate orbital research units on the token, not the station                   | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
-| #82  | `9c80790` | Give the nuke and anti-nuke slot tests their own `string0`                  | `pa/ai/factory_builds/bugs/factory_misc_builds.json`                                                                                           |
-| #83  | `817d63c` | Count only mobile units in the orbital fighter and laser caps               | `pa/ai/factory_builds/bugs/factory_orbital_builds.json`                                                                                        |
-| #85  | `1207253` | Give the Scourge Toxin Impactor 1 direct damage                             | `pa/units/structure/bug_nuke/ammo/bug_nuke_ammo.json`                                                                                          |
-| #86  | `f7bc3ee` | Build Zappers and Tempests for another planet only against aircraft         | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
-| #87  | `d012b0d` | Let the AI research the Stealth Ripper                                      | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`                                                                                         |
-| #88  | `0fa26dd` | Test for the Stealth Ripper token, not any Bot token                        | `pa/ai/fabber_builds/bugs/fabber_research_builds.json`, `pa/ai/factory_builds/bugs/factory_land_builds.json`                                   |
-| #89  | `6db03fc` | Use only Bugs units in the Bugs scout platoons                              | `pa/ai/platoon_builds/bugs/platoon_air_builds.json`, `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json` |
-| #92  | `8762069` | Let orbital titans attack surface units when the enemy has no orbital units | `pa/ai/platoon_builds/platoon_orbital_builds.json`                                                                                             |
-| #93  | `2aa720e` | Build Belchers where land units cannot reach the enemy                      | `pa/ai/factory_builds/bugs/factory_land_builds.json`                                                                                           |
-| #96  | `d2019e7` | Count only Lilu Nests and Holkins in the Lilu Nest artillery cap            | `pa/ai/fabber_builds/bugs/fabber_defense_builds.json`                                                                                          |
-| #97  | `243d00d` | Leave orbital fabbers out of the Spire rush count                           | `pa/ai/fabber_builds/bugs/fabber_orbital_additional.json`, `pa/ai/fabber_builds/bugs/fabber_orbital_builds.json`                               |
-| #102 | `37ca64f` | Drop the Artillery unit type from the Fast Needler                          | `pa/units/land/bug_needler/bug_needler_fast.json`                                                                                              |
-| #105 | `2832251` | Let Bugs land attack platoons form from Heavy units alone                   | `pa/ai/platoon_builds/bugs/platoon_land_builds.json`, `pa/ai/platoon_templates/bugs.json`                                                      |
+1.41 ships every Bug Faction PR this mod carried (#79, #82, #83, #85 to #89, #92, #93,
+#96, #97, #102, and #105), so this mod deleted its copies of the files they change. It
+keeps two, each a byte copy of 1.41's file:
+
+| File                                               | Why it is kept                                        |
+| -------------------------------------------------- | ----------------------------------------------------- |
+| `pa/ai/platoon_builds/platoon_orbital_builds.json` | #92, which the base game needs too                    |
+| `pa/ai/platoon_templates/bugs.json`                | The `Bugs_Orbital_*` templates the orbital file names |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
 replaces the base game's file in every game, with or without Bug Faction, and runs
@@ -177,14 +156,14 @@ templates and the entries' pool tests are the stock ones with `& Mobile` added, 
 every stock, Legion, and Exiles orbital fighter, laser platform, titan, and radar
 satellite is `Mobile`. So without Bug Faction the only change in behaviour from the
 base game is #92, which the base game needs too: its own `Orbital Titan Attack` entry
-has the same fault. #92 is listed under TITANS AI in the README and changelog,
-because the units it affects are orbital titans of every faction, such as the MLA
-Helios and the Legion Tyr.
+has the same fault (PA 124755 still tests `WL_Orbital` in both groups). #92 is listed
+under TITANS AI in the README and changelog, because the units it affects are orbital
+titans of every faction, such as the MLA Helios and the Legion Tyr.
 
 So this file follows its own rule in "Checking a source again": keep #92's fix in it
-until the base game also ships the fix, even after Bug Faction ships or closes #92.
-While Bug Faction ships the file, rebuild it from Bug Faction's release. Delete it only
-when the base game and Bug Faction both have the fix.
+until the base game also ships the fix. While Bug Faction ships the file, rebuild it
+from Bug Faction's release. Delete it only when the base game and Bug Faction both have
+the fix.
 
 GWO's own copy of this file (`12bd518e9`, items 14 and 15) has the same entries with
 the base game's `Orbital_*` template names. This copy keeps the `Bugs_Orbital_*`
@@ -193,42 +172,6 @@ its `Orbital_*` templates do not require `Mobile`, while nothing replaces `bugs.
 With the base names, a game with Penchant AI and Bug Faction would let Bugs units
 that cannot move, such as the orbital research tokens and the Cataclysm, join orbital
 platoons.
-
-#102 changes a unit, not an AI file. It is for Ferret-Master/Bug-Faction#101. The Fast
-Needler was made as a copy of the Needler while the Needler still had `Artillery`, and
-kept the type after the Needler lost it, although both fire the same direct-fire weapon.
-With the type, the AI put Fast Needlers in the Artillery squad of the base game's land
-attack and amphibious raid templates, and counted them in the 35% artillery cap of
-Bug Faction's Bombardier, Bug Sniper, and Hydra entries. It is carried by user ruling
-(2026-12-13), as `CLAUDE.md` records. No `buildable_types` gives a different result
-for it without the type.
-
-Tested 2026-12-13 on PA 124751 (labs) with Bug Faction 1.40 and this mod's `pa/` plus a
-probe file. On Duelist an Absurd Bugs AI was given 10 Fast Needlers after landing. With
-the 1.40 file, its pool count of `Amphibious & Artillery & Mobile` and its planet count
-of `Amphibious & Artillery & Mobile & Offense` were true at all 936 checks to sim 1:56;
-with #102's file both were false at all 936, while a count of its amphibious basic tanks
-was true at all 936.
-
-#105 is for Bugs AI Grunts, Warrior Grunts, and Crushers that stay at base. They are
-`Heavy`, and the base game's land attack templates take `Heavy` units only in the Close
-squad, capped at 50% of the platoon. `CanAttackWithPoolUnitsLand` takes its units from
-the template, so a pool of mostly `Heavy` units seldom passes it. #105 adds Bugs copies
-of those templates and their builds, with the Close squad capped by count, as the Fast
-and General squads are. Both of its files also carry #89, which changes other entries.
-The base game's land transfer templates keep the 50% cap: #105 does not change them.
-
-Tested 2026-12-13 on PA 124751 (labs) on Crag, an Absurd Bugs AI against an Absurd MLA
-AI at 5x, with Bug Faction 1.40 and this mod's `pa/` plus a probe file. In the test
-copy, the Bugs land factory built only Grunts, Warrior Grunts, Crushers, and fabbers.
-Grunts came within 400 of the enemy Commander's start from sim 3:23, and from sim 4:00
-the pool held 5 or more `Heavy` units at no check. `Bugs - Land Attack Platoon Small`
-passed `CanAttackWithPoolUnitsLand` in 439 of 719 checks, Medium in 40 of 100.
-
-Not carried: #84 (unit list order), #73 and #74 (assets). #73 and #74 are not AI fixes.
-#84 changes no AI file, but it is for Ferret-Master/Bug-Faction #81: by that issue, Bug
-Faction's unit list order lowers the metal income at which every AI starts advanced
-technology from 99 to 65. Whether this mod can carry #84 has not been checked.
 
 ## Exiles
 
@@ -404,7 +347,8 @@ Not carried:
 
 1. Compare the version on Community Mods
    (`https://mods.planetaryannihilation.net/community-mods/mods`) with the one above.
-   Both factions publish `main`, so a merged PR is released once the version changes.
+   Both factions publish `main`, so a merged PR is released once the version changes
+   and Community Mods publishes it.
    Also compare each source's `LICENSE` with the text in `THIRD-PARTY-NOTICES.md`.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
