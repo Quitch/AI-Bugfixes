@@ -179,9 +179,15 @@ platoons.
 Version at the last check: **0.8.6** (Community Mods, build 124757, 2026-12-21),
 which is NikolaMX/Exiles-Faction `main` at `ed1bd93`. Each file below is the 0.8.6
 file with the PRs that touch it merged in, except `factory_land_builds_aibf.json`,
-which holds only #38's entry (see below). All the PRs were open and unmerged. Licence:
-the Exiles Custom Mod Licence, which replaced MIT at `638a040` (2026-11-30) and does not
-allow commercial use without the copyright holder's prior written permission.
+which holds only #38's entry (see below). All the PRs were open and unmerged.
+
+Licence: the Exiles Custom Mod Licence, which replaced MIT at `638a040` (2026-11-30) and
+does not allow commercial use without the copyright holder's prior written permission.
+0.8.5.4 (`01c68e6`) shipped under MIT, and every Exiles file that this mod copies was in
+it. 0.8.6 changes only four of them: `ambush_twr.json`, `lice.json`, `tin_ded.json`, and
+`t_metal_extractor_0.json`. MIT's one condition is that its notice stays with each copy,
+so `THIRD-PARTY-NOTICES.md` gives both notices, and this mod follows the custom licence
+(Quitch/AI-Bugfixes#41, user ruling, 2026-12-22).
 
 | PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -368,6 +374,8 @@ Not carried:
    Both factions publish `main`, so a merged PR is released once the version changes
    and Community Mods publishes it.
    Also compare each source's `LICENSE` with the text in `THIRD-PARTY-NOTICES.md`.
+   Exiles' `LICENSE` now holds only the custom licence. Keep the "Exiles 0.8.5.4: MIT License"
+   text while any file here holds content from 0.8.5.4 or earlier.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix. A PR, open or closed, whose change the

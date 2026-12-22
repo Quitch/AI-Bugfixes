@@ -1,6 +1,6 @@
 # Third-party notices
 
-This mod's own work is licensed under the Creative Commons Attribution 4.0 International licence in [`LICENSE`](LICENSE). The files listed below hold Bug Faction and Exiles content, changed by this mod, and each stays under its source's licence. Both licences are reproduced in full below.
+This mod's own work is licensed under the Creative Commons Attribution 4.0 International licence in [`LICENSE`](LICENSE). The files listed below hold Bug Faction and Exiles content, changed by this mod, and each stays under its source's licence. The licence texts are reproduced in full below.
 
 ## Bug Faction
 
@@ -15,7 +15,7 @@ Each file is Bug Faction 1.41's file, unchanged:
 
 ## Exiles
 
-[Exiles](https://github.com/NikolaMX/Exiles-Faction) by Nikola "NikolaMX" Michaylov. Copyright (c) 2026 Nikola "NikolaMX" Michaylov. Licensed under the Exiles Custom Mod Licence, which does not allow commercial use without the copyright holder's prior written permission.
+[Exiles](https://github.com/NikolaMX/Exiles-Faction) by Nikola "NikolaMX" Michaylov. These files hold content that Exiles first released under the MIT License, Copyright (c) 2025 NikolaMX, in version 0.8.5.4 and earlier. On 2026-11-30 Exiles replaced that licence with the Exiles Custom Mod Licence, Copyright (c) 2026 Nikola "NikolaMX" Michaylov, which does not allow commercial use without the copyright holder's prior written permission. This mod gives both notices, and follows the Exiles Custom Mod Licence for these files.
 
 Each file is Exiles 0.8.6's file, with these changes, except where its row says otherwise:
 
@@ -51,6 +51,32 @@ Each file is Exiles 0.8.6's file, with these changes, except where its row says 
 MIT License
 
 Copyright (c) 2021 Ferret-Master
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Exiles 0.8.5.4: MIT License
+
+```text
+MIT License
+
+Copyright (c) 2025 NikolaMX
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
