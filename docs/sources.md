@@ -40,18 +40,17 @@ with the lower priority wins. So:
 
 ## Galactic War
 
-Galactic War loads server mods only through GW Server Mods (GWSM), which GW-AI-Overhaul
-(GWO) needs for its faction races. GWSM mounts each enabled server mod zip at the root,
-and in a battle every server mod beats every client mod, GWO included (GWSM
-`docs/design.md`, "Which mod wins a path"). Of two server mods that ship one path, the
-one with the lower priority wins, as in a skirmish. So Galactic War uses this mod's
-copies as a skirmish does: over Exiles' (99) and Bug Faction's (100), and also over GWO's
-own copies of the same paths. The 11 TITANS files change nothing there only while they
-stay byte copies of the files in the GWO release that runs the war.
-`platoon_orbital_builds.json` is not one of the 11: its
-`Bugs_Orbital_*` template names replace GWO's copy for every army. GWSM cannot mount a
-folder at the root, so only a zip install, as Community Mods installs it, reaches
-Galactic War. A `-dev` folder checkout does not.
+Galactic War loads server mods only through GW Server Mods (GWSM). GW-AI-Overhaul (GWO)
+depends on GWSM and, from the release after 7.14.0, on this mod. GWSM mounts each enabled
+server mod zip at the root, and in a battle every server mod beats every client mod, GWO
+included (GWSM `docs/design.md`, "Which mod wins a path"). Of two server mods that ship
+one path, the one with the lower priority wins, as in a skirmish. So Galactic War uses
+this mod's copies as a skirmish does: over Exiles' (99) and Bug Faction's (100). GWO up to
+7.14.0 has its own copies of the TITANS files, which this mod's replace. Later releases
+have none, so a change to a TITANS file here changes every Titans army in Galactic War,
+and without this mod those armies run the base game's files. GWSM cannot mount a folder
+at the root, so only a zip install, as Community Mods installs it, reaches Galactic War.
+A `-dev` folder checkout does not.
 
 Tested 2026-12-08 on PA 124749 (labs), on an isolated client with GWO `develop`
 `387a81d32`, GWSM `develop` `45d1a52`, the Exiles 0.8.5.4 and Bug Faction 1.40 zips, and
@@ -84,17 +83,15 @@ That case was not tested.
 
 ## TITANS AI
 
-Source: Quitch/GW-AI-Overhaul `develop` at `12bd518e9`. The 11 files are byte copies
-of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
-"What GWO changes in the `pa/ai/` files, and why", explains each item;
-`npm run diff:titans-ai` in GWO prints the differing entries against the install (55
-in these 11 files with PA 124757, the labs build, on 2026-12-22). GWO's
-`platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is not copied: this
-mod carries its own, under [Bug Faction](#bug-faction). GWO's two orbital fabber files
-(item 16) are not copied either: the base game ships that fix. Delete a file here when
-the base game ships every item in it.
+Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) numbers and
+explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
+dropped its copies. `npm run diff:titans-ai` lists what differs from the base game: 55
+entries in these 11 files with PA 124757, the labs build, on 2026-12-22.
+`platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
+[Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
+base game ships every item in it.
 
-| File                                                         | GWO items       |
+| File                                                         | Items           |
 | ------------------------------------------------------------ | --------------- |
 | `fabber_builds/fabber_defense_builds.json`                   | 1, 11           |
 | `factory_builds/factory_air_builds.json`                     | 2               |
@@ -108,8 +105,8 @@ the base game ships every item in it.
 | `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13, 15 |
 | `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12              |
 
-Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag. They are
-kept so the files stay the same as GWO's.
+Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag, which every
+Galactic War AI has.
 
 Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started in
 this mod and went into GWO with GW-AI-Overhaul #809. This mod's templates replace
@@ -119,8 +116,7 @@ Bug Faction's `bug_boomer_mine_unlock`, which also matches the base rows, and fo
 Exiles' own `tin_ded` if this mod's copy is deleted. No base-game unit changes.
 
 Item 15 adds `Mobile` to the five `Orbital_*` templates. No entry in this mod names
-them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`. They are
-kept so the file stays the same as GWO's.
+them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`.
 
 Item 16 counts `Fabber - Orbital` in the three groups of `Orbital Launcher - Rush` and
 `Orbital Launcher - Rush - Commander`, so an orbital fabber, which cannot build the
@@ -164,13 +160,12 @@ until the base game also ships the fix. While Bug Faction ships the file, rebuil
 from Bug Faction's release. Delete it only when the base game and Bug Faction both have
 the fix.
 
-GWO's own copy of this file (`12bd518e9`, items 14 and 15) has the same entries with
-the base game's `Orbital_*` template names. This copy keeps the `Bugs_Orbital_*`
-names because of Penchant AI: its `platoon_templates.json` replaces this mod's, and
-its `Orbital_*` templates do not require `Mobile`, while nothing replaces `bugs.json`.
-With the base names, a game with Penchant AI and Bug Faction would let Bugs units
-that cannot move, such as the orbital research tokens and the Cataclysm, join orbital
-platoons.
+The file has items 14 and 15 of [`titans-ai.md`](titans-ai.md). It keeps the
+`Bugs_Orbital_*` names, not the base game's `Orbital_*` names, because of Penchant AI:
+its `platoon_templates.json` replaces this mod's, and its `Orbital_*` templates do not
+require `Mobile`, while nothing replaces `bugs.json`. With the base names, a game with
+Penchant AI and Bug Faction would let Bugs units that cannot move, such as the orbital
+research tokens and the Cataclysm, join orbital platoons.
 
 ## Exiles
 
@@ -344,7 +339,7 @@ where it was fired, and the new unit is made at that point with no snap to a lay
 developer, 2026-12-15).
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
-tag, like GWO items 1 and 2.
+tag, like TITANS AI items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
 `platoon_templates.json`. That is not carried: a mod cannot delete another mod's file.
@@ -362,7 +357,7 @@ that the conditions do not count.
 Not carried:
 
 - #25, #29, #30, #31, #34: not AI fixes.
-- #26 (closed, superseded by #36): its anti-nuke `Mobile` row is GWO item 6, already
+- #26 (closed, superseded by #36): its anti-nuke `Mobile` row is TITANS AI item 6, already
   in this mod's `platoon_templates.json`.
 
 ## Checking a source again
