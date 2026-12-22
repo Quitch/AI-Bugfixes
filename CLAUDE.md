@@ -23,10 +23,11 @@ its own `CLAUDE.md` identifies it. Treat it as read-only reference. The stock co
 [`docs/sources.md`](docs/sources.md) is the record of every file under `pa/`: its
 source, the source version or commit, the fixes it carries, and the upstream PR heads.
 Read it before touching `pa/`, and change it with any change there. Bug Faction's MIT
-License and Exiles' licence require a notice in each copy: `THIRD-PARTY-NOTICES.md`,
-which ships, lists every file that holds Bug Faction or Exiles content, with its
-changes, its source's copyright line, and its licence text. Change it with any change to
-those files, or to a source's version or licence. The files fall into three groups:
+License and both Exiles licences (MIT up to 0.8.5.4, then its custom licence) require a
+notice in each copy: `THIRD-PARTY-NOTICES.md`, which ships, lists every file that holds
+Bug Faction or Exiles content, with its changes, its source's copyright lines, and its
+licence texts. Change it with any change to those files, or to a source's version or
+licence. The files fall into three groups:
 
 - **TITANS AI**: 13 files under `pa/ai/` outside the faction folders, listed in
   `docs/sources.md`. They are byte copies of GW-AI-Overhaul's `pa/ai/` files at the
