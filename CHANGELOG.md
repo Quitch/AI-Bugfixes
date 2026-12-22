@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## v3.1.2 - 2026-12-22
 
 ### Bug Faction AI
 
