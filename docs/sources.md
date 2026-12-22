@@ -219,8 +219,10 @@ a sandbox on Alloy the Ambush Turret hid 49.6 seconds after it deployed with no 
 a player's extractor became Tweaked after about 120 seconds, and Advanced Hover
 Fabricators captured an enemy Shah and an enemy basic Metal Extractor. The threat table
 gives the turret the same row as with 0.8.5.4. Its old `aim_bone`, `bone_muzzle`, is not on
-its model: an Alloy game with the 0.8.5.4 copy logged `Unable to find bone [bone_muzzle]`
-29 times, and these games never did.
+its model: a Duelist System game with v3.1.2's copy, on the same PA and Exiles, logged
+`Unable to find bone [bone_muzzle]` 6 times, and these games never did. The same game
+without this mod, to sim 914, had no Hover Fabricator and no upgraded extractor in either
+army, so #41 and #49 are still needed.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
