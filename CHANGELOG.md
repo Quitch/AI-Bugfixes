@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## v3.1.3 - 2026-12-22
 
 ### TITANS AI
 
