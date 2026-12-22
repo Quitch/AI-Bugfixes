@@ -30,21 +30,21 @@ licence texts. Change it with any change to those files, or to a source's versio
 licence. The files fall into three groups:
 
 - **TITANS AI**: 11 files under `pa/ai/` outside the faction folders, listed in
-  `docs/sources.md`. They are byte copies of GW-AI-Overhaul's `pa/ai/` files at the
-  commit named there; GWO's `docs/shadowing.md` explains each numbered fix. Keep them
-  byte copies. The Boom raid fix, which started here, went into GWO (#809) rather than
-  making this copy differ. With GWO checked out beside this repo, check one with:
-  `git -C ../../client_mods/GW-AI-Overhaul show <commit>:pa/ai/<file> | cmp - pa/ai/<file>`
+  `docs/sources.md`. They are the base game's files with the numbered fixes in
+  `docs/titans-ai.md`. This repo is their only home: GW-AI-Overhaul (GWO) depends on
+  this mod and ships no TITANS AI file, so make a TITANS AI fix here, for a fault found
+  in Galactic War too. Where Penchant AI's files or GWO's `pa/ai_penchant/` and
+  `pa/ai_tech/` have the same fault, they need their own fix. GWO's tests read copies of
+  four of the files (GWO `docs/testing.md`, "Test fixtures").
 - **Bug Faction**: `pa/ai/platoon_templates/bugs.json` and
   `pa/ai/platoon_builds/platoon_orbital_builds.json`, byte copies of the release's
   files. Bug Faction 1.41 ships every fix this mod carried for it; these two stay for
   Bug Faction #92, which the base game also needs. Bug Faction ships
   `platoon_orbital_builds.json` at the stock path, so this copy runs every faction's
   orbital platoons in every game, with or without Bug Faction, and it needs the
-  `Bugs_Orbital_*` templates in this mod's `bugs.json`. Do not swap it for GWO's copy,
-  which has the same entries with the base `Orbital_*` template names: Penchant AI's
-  `platoon_templates.json` beats this mod's, and its `Orbital_*` templates lack
-  `Mobile`.
+  `Bugs_Orbital_*` templates in this mod's `bugs.json`. Do not change its entries to
+  the base `Orbital_*` template names: Penchant AI's `platoon_templates.json` beats this
+  mod's, and its `Orbital_*` templates lack `Mobile`.
 - **Exiles**: `exiles/` folders, `pa/ai/unit_maps/exiles.json`,
   `pa/units/land/missile_facility/`, the Lice, Meerkat, and dead Tin specs
   (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
@@ -102,10 +102,10 @@ Penchant AI 3.7.1 has priority 90 and every gated copy.
 
 On `develop`, `pa/**` is in `.prettierignore` so copies keep their source's formatting
 and a re-sync diffs cleanly. The TITANS files are minified onto one line with no
-trailing newline, as GWO's and the base game's are. The faction files are
-pretty-printed as their sources are. Edit them as text; never reformat them or
-round-trip them through a JSON serialiser. (On `master` every `pa/**/*.json` is
-minified: see [Release flow](#release-flow).)
+trailing newline, as the base game's are. The faction files are pretty-printed as their
+sources are. Edit them as text; never reformat them or round-trip them through a JSON
+serialiser. (On `master` every `pa/**/*.json` is minified: see
+[Release flow](#release-flow).)
 
 ## Commands
 
@@ -113,6 +113,7 @@ minified: see [Release flow](#release-flow).)
 npm run verify          # format:check, then test: the check to run before a PR
 npm run format:write    # Prettier on everything except pa/**
 npm test                # node --test
+npm run diff:titans-ai  # the TITANS files against the installed game: docs/titans-ai.md
 node --test --test-name-pattern="minifyJson"   # one suite or test by name
 ```
 
@@ -122,14 +123,15 @@ because a malformed AI file crashes the PA server without naming the file.
 
 Behaviour is verified by loading PA with the mod enabled and playing a skirmish against
 the AI. Galactic War loads this mod only through GW Server Mods, and only as a zip.
-There its copies win over GW-AI-Overhaul's own copies of the same paths, and the faction
-copies reach GW-AI-Overhaul's Bug Faction and Exiles armies, so rows tagged `GalacticWar`
-can apply (`docs/sources.md`, "Galactic War").
+There GWO's Titans armies run its TITANS files, and the faction copies reach GWO's Bug
+Faction and Exiles armies, so rows tagged `GalacticWar` can apply (`docs/sources.md`,
+"Galactic War").
 
 ## Changelog and README
 
 Adding or dropping a fix changes three places together: `docs/sources.md`, the README's
-"What It Does" list, and `CHANGELOG.md` under `## Unreleased`. Both lists group fixes by
+"What It Does" list, and `CHANGELOG.md` under `## Unreleased`. A TITANS AI fix also
+changes `docs/titans-ai.md`. Both lists group fixes by
 Every AI, TITANS, Bug Faction, and Exiles, and say what the AI now does, not which file
 changed. Every AI holds a fix that reaches each AI whatever faction it plays, such as
 the Ambush Turret's threat reach. A change to a faction's units that helps only an AI
