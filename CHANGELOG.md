@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased
+
+### Exiles AI
+
+- Updated for Exiles 0.8.6
+
 ## v3.1.2 - 2026-12-22
 
 ### Bug Faction AI

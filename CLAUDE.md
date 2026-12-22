@@ -45,9 +45,9 @@ those files, or to a source's version or licence. The files fall into three grou
   `platoon_templates.json` beats this mod's, and its `Orbital_*` templates lack
   `Mobile`.
 - **Exiles**: `exiles/` folders, `pa/ai/unit_maps/exiles.json`,
-  `pa/units/land/missile_facility/`, the Lice,
-  Meerkat, Shah, and dead Tin specs (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
-  `pa/units/land/shah/`, `pa/units/land/tin/dead/tin_ded.json`), the deployed
+  `pa/units/land/missile_facility/`, the Lice, Meerkat, and dead Tin specs
+  (`pa/units/land/lice/`, `pa/units/land/meerkat/`,
+  `pa/units/land/tin/dead/tin_ded.json`), the deployed
   Ambush Turret (`pa/units/land/ambush_twr/ambush_twr.json`), and the basic and
   Tweaked Metal Extractors (`pa/units/land/t_metal_extractor_0/`,
   `pa/units/land/t_metal_extractor_01/`), built the same way.
@@ -65,11 +65,10 @@ When a source ships the fixes, the copy is deleted or rebuilt from the new relea
 follow "Checking a source again" in `docs/sources.md`.
 
 Scope: a carried fix cannot depend on deleting another mod's file, and it changes no
-`unit_types` unless the user has ruled that change in. Three changes are so ruled, all
+`unit_types` unless the user has ruled that change in. Two changes are so ruled, both
 Exiles'. `Amphibious` on the Lice and Meerkat: without it they join no amphibious
 platoon, and the alternative is a row for those two units in every amphibious template.
-`OrbitalDefense` on the Shah: without it no selector can tell the Shah from the Exiles
-advanced tanks. No `SelfDestruct` on the dead Tin (`tin_ded`): with it, every
+No `SelfDestruct` on the dead Tin (`tin_ded`): with it, every
 `Bot & SelfDestruct` selector that lacks `Mobile`, such as the base game's Boom raid
 pool tests, counts the immobile unit as a Boom bot. The ammo files are not AI files:
 they give zero-damage missiles 1 direct damage, because a loaded zero-damage missile can freeze the game. The

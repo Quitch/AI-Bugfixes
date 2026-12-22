@@ -6,7 +6,7 @@ applied, except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` (see
 that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
-Last checked: Exiles on 2026-12-11, against PA 124751 (the labs build); Bug Faction on
+Last checked: Exiles on 2026-12-22, against PA 124757 (the labs build); Bug Faction on
 2026-12-19, against PA 124755.
 
 ## Load order
@@ -70,8 +70,9 @@ this mod as a zip of `develop` `1c1280f`. The referee payload in the battle's se
 - In both battles with this mod enabled, every tree's `platoon_orbital_builds.json` was
   this mod's copy. With it disabled, `platoon_templates.json` was Exiles' copy, not GWO's.
 
-This mod no longer ships the Bug Faction copies named in the second item: Bug Faction
-1.41 ships the same files.
+This mod no longer ships the Shah copy named in the first item, because Exiles 0.8.6's
+Shah has `OrbitalDefense`, or the Bug Faction copies named in the second: Bug Faction 1.41
+ships the same files.
 
 Both armies ran GWO's Titans brain. A Penchant brain army takes the race build lists
 that GWO ships under `/pa/ai_penchant/` from GWO, as a skirmish takes them from Penchant
@@ -175,8 +176,8 @@ platoons.
 
 ## Exiles
 
-Version at the last check: **0.8.5.4** (Community Mods, build 124730, 2026-11-18),
-which is NikolaMX/Exiles-Faction `main` at `638a040`. Each file below is the 0.8.5.4
+Version at the last check: **0.8.6** (Community Mods, build 124757, 2026-12-21),
+which is NikolaMX/Exiles-Faction `main` at `ed1bd93`. Each file below is the 0.8.6
 file with the PRs that touch it merged in, except `factory_land_builds_aibf.json`,
 which holds only #38's entry (see below). All the PRs were open and unmerged. Licence:
 the Exiles Custom Mod Licence, which replaced MIT at `638a040` (2026-11-30) and does not
@@ -184,8 +185,6 @@ allow commercial use without the copyright holder's prior written permission.
 
 | PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #27        | `8b66f8c` | Give the nuke and anti-nuke slot conditions separate `string0` values                                                           | `pa/ai/factory_builds/exiles/factory_misc_builds.json`                                                                                                                     |
-| #28        | `dd08025` | Give the Shah the `OrbitalDefense` unit type                                                                                    | `pa/units/land/shah/shah.json`                                                                                                                                             |
 | #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
 | #36 (part) | `b3a1910` | The Lamya's own template and platoon, and `tin_ded` without `SelfDestruct`                                                      | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`, `pa/units/land/tin/dead/tin_ded.json`                     |
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
@@ -196,15 +195,32 @@ allow commercial use without the copyright holder's prior written permission.
 | #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
 | #49        | `57e771b` | Let the upgrade weapon of the basic and Tweaked Metal Extractors fire without an order, so an AI's Metal Extractors upgrade     | The unit, weapon, and ammo file in each of `pa/units/land/t_metal_extractor_0/` and `pa/units/land/t_metal_extractor_01/`                                                  |
 
-Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
-#27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
-from `87aacee`, which had not changed #46's file since 0.8.5.4. #47's branch starts
-there too, and `87aacee` has #29's `aim_bone` change in `ambush_twr.json`. This mod's
-copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that change.
-#49's branch starts there as well, and `87aacee` has the 0.8.5.4 content in #49's six
-files, so this mod's six copies have the same content as #49's head. That head
-(`57e771b`, 2026-12-15) also has the two ammo files' `collision_check` `"ground"`
+0.8.6 has #27's and #28's changes, made by hand, with both PRs still open, so this mod
+deleted its copies of `exiles/factory_misc_builds.json` and `shah.json`. The branches of
+#46, #47, and #49 start from `87aacee` (2026-12-10). 0.8.6 adds a `captured` event, the
+capture effect, to four files that this mod carries: `ambush_twr.json`, `lice.json`,
+`tin_ded.json`, and `t_metal_extractor_0.json`. So this mod's copies of `ambush_twr.json`
+and `t_metal_extractor_0.json` are the heads of #47 and #49 with that event added. The
+other five files of #49 have the same content as its head. That head (`57e771b`,
+2026-12-15) also has the two ammo files' `collision_check` `"ground"`
 (Quitch/AI-Bugfixes#42), which this mod had first.
+
+0.8.6 also changes the `unit_types` of units that this mod does not carry, and the build
+conditions in its copies count some of them. The Taipan, Torch, Cyclops, and Brick gain
+`Artillery`, the Tarantula gains `AirDefense`, and the anti-ballistics structure gains
+`Shield`. Exiles' own files have the same conditions, so the copies need no change for
+it. The two hover fabricators of #41 gain a capture tool and `ORDER_Capture`.
+
+0.8.6 tested 2026-12-22 on PA 124757 (labs) with this mod's `pa/`, two Absurd armies to a
+game. Alloy ended at sim 1518 with one army destroyed, and Duelist System ran to sim 1456.
+The server did not stop and refused no build order. All four armies upgraded their Metal
+Extractors and built the Hover Fabricator, and one built 3 Shahs and 9 `tank_heavy_adv`. In
+a sandbox on Alloy the Ambush Turret hid 49.6 seconds after it deployed with no enemy near,
+a player's extractor became Tweaked after about 120 seconds, and Advanced Hover
+Fabricators captured an enemy Shah and an enemy basic Metal Extractor. The threat table
+gives the turret the same row as with 0.8.5.4. Its old `aim_bone`, `bone_muzzle`, is not on
+its model: an Alloy game with the 0.8.5.4 copy logged `Unable to find bone [bone_muzzle]`
+29 times, and these games never did.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -212,7 +228,7 @@ file no other mod ships, adds the same entry at priority 199 as "Exiles - Advanc
 Orbital Defence Vehicle - AI Bugfixes". A factory takes the higher entry when its
 conditions pass, so the Shah is built at 199 with or without Penchant AI, whose copy of
 `factory_land_builds.json` replaces this mod's. The entry's cap counts
-`(Tank | Bot) & OrbitalDefense`, which this mod's `shah.json` (#28) supplies.
+`(Tank | Bot) & OrbitalDefense`, a type that the Shah has from Exiles 0.8.6 (#28).
 
 #41's unit map loads for every AI that uses `/pa/ai/`, such as the base game's
 personalities and Penchant AI, also without Exiles, because such an AI loads each file in
@@ -353,7 +369,7 @@ Not carried:
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix. A PR, open or closed, whose change the
-   source made another way, as Exiles `main` has for #27 and #28: treat it as merged.
+   source made another way, as Exiles 0.8.6 has for #27 and #28: treat it as merged.
 3. Rebuild each file from the new release with the PRs still carried, or delete it when
    none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
@@ -371,8 +387,8 @@ Not carried:
    the key or the game has the fix for PA issue #2163.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
-   file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is
-   closed and Exiles' Shah has no `OrbitalDefense`: the entry's cap counts the Shah only
+   file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if a
+   release's Shah no longer has `OrbitalDefense`: the entry's cap counts the Shah only
    by that type. Once a release has the Shah at 199, by #38 or another way, keep the
    file until a Penchant AI release's copy of `exiles/factory_land_builds.json` also has
    the Shah at 199, or Penchant AI no longer ships that file: until then it is the only
