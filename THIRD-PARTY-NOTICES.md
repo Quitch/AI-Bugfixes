@@ -1,6 +1,6 @@
 # Third-party notices
 
-This mod's own work is licensed under the Creative Commons Attribution 4.0 International licence in [`LICENSE`](LICENSE). The files listed below hold Bug Faction and Exiles content, changed by this mod, and each stays under its source's licence. Both licences are reproduced in full below.
+This mod's own work is licensed under the Creative Commons Attribution 4.0 International licence in [`LICENSE`](LICENSE). The files listed below hold Bug Faction and Exiles content, changed by this mod, and each stays under its source's licence. The licence texts are reproduced in full below.
 
 ## Bug Faction
 
@@ -15,9 +15,9 @@ Each file is Bug Faction 1.41's file, unchanged:
 
 ## Exiles
 
-[Exiles](https://github.com/NikolaMX/Exiles-Faction) by Nikola "NikolaMX" Michaylov. Copyright (c) 2026 Nikola "NikolaMX" Michaylov. Licensed under the Exiles Custom Mod Licence, which does not allow commercial use without the copyright holder's prior written permission.
+[Exiles](https://github.com/NikolaMX/Exiles-Faction) by Nikola "NikolaMX" Michaylov. These files hold content that Exiles first released under the MIT License, Copyright (c) 2025 NikolaMX, in version 0.8.5.4 and earlier. On 2026-11-30 Exiles replaced that licence with the Exiles Custom Mod Licence, Copyright (c) 2026 Nikola "NikolaMX" Michaylov, which does not allow commercial use without the copyright holder's prior written permission. This mod gives both notices, and follows the Exiles Custom Mod Licence for these files.
 
-Each file is Exiles 0.8.5.4's file, with these changes, except where its row says otherwise:
+Each file is Exiles 0.8.6's file, with these changes, except where its row says otherwise:
 
 | File                                                                  | Changes                                                                                                                                                                                            |
 | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,7 +26,6 @@ Each file is Exiles 0.8.5.4's file, with these changes, except where its row say
 | `pa/ai/factory_builds/exiles/factory_air_builds.json`                 | The fighter entries have separate rows for Galactic War AIs, which need enemy aircraft on the planet, or in the system when the AI is alone on its planet                                          |
 | `pa/ai/factory_builds/exiles/factory_land_builds.json`                | Mobile anti-air for another planet needs enemy aircraft in the system. The land route test moves from units that can cross water to units that cannot                                              |
 | `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json`           | Not an Exiles file. Holds a copy of the Advanced Orbital Defence Vehicle entry from Exiles' `factory_land_builds.json`, renamed, with priority 199 in place of 97                                  |
-| `pa/ai/factory_builds/exiles/factory_misc_builds.json`                | The nuke and anti-nuke open-slot tests name their unit                                                                                                                                             |
 | `pa/ai/platoon_templates/exiles/platoon_templates.json`               | Adds the `Exiles_Lamya` template                                                                                                                                                                   |
 | `pa/ai/unit_maps/exiles.json`                                         | The basic and advanced vehicle fabricators map to the Hover Fabricator and the Advanced Hover Fabricator                                                                                           |
 | `pa/units/land/ambush_twr/ambush_twr.json`                            | Adds `production` of 1 energy                                                                                                                                                                      |
@@ -34,7 +33,6 @@ Each file is Exiles 0.8.5.4's file, with these changes, except where its row say
 | `pa/units/land/meerkat/meerkat.json`                                  | Adds `UNITTYPE_Amphibious`                                                                                                                                                                         |
 | `pa/units/land/missile_facility/large_DOT_ammo.json`                  | `damage` 0 to 1                                                                                                                                                                                    |
 | `pa/units/land/missile_facility/large_stun_ammo.json`                 | `damage` 0 to 1                                                                                                                                                                                    |
-| `pa/units/land/shah/shah.json`                                        | Adds `UNITTYPE_OrbitalDefense`                                                                                                                                                                     |
 | `pa/units/land/t_metal_extractor_0/t_metal_extractor_0.json`          | Removes the first of the two `tools` entries                                                                                                                                                       |
 | `pa/units/land/t_metal_extractor_0/t_metal_extractor_0_ammo.json`     | `max_velocity` 0 to 100. Adds `collision_check` `"ground"`                                                                                                                                         |
 | `pa/units/land/t_metal_extractor_0/t_metal_extractor_0_weapon.json`   | `auto_attack` false to true. Adds `auto_fire_when_charged`. Removes `manual_fire`, `auto_task_type`, and `no_busy_auto_attack`. `target_layers` names the six land, water, air, and orbital layers |
@@ -53,6 +51,32 @@ Each file is Exiles 0.8.5.4's file, with these changes, except where its row say
 MIT License
 
 Copyright (c) 2021 Ferret-Master
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Exiles 0.8.5.4: MIT License
+
+```text
+MIT License
+
+Copyright (c) 2025 NikolaMX
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

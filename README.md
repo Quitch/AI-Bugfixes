@@ -23,18 +23,15 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Attacks with orbital titans when the enemy has no orbital units.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
 - Correctly counts targets for its Pelters.
-- Leaves orbital fabbers out of the fabbers it counts before it rushes an Orbital Launcher.
 
 ### Exiles AI
 
-- Builds anti-nuke missiles beside a full missile facility.
 - Builds anti-air for another planet only when an enemy has aircraft.
 - Gives each Lamya its own platoon.
 - A loaded Exiles missile facility no longer freezes the game.
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy.
 - Every AI puts the Lice and the Meerkat in its amphibious platoons.
 - Builds Cubs and Rhinos only where they can reach the enemy by land.
-- Stops building Shahs once they make up a tenth of its combat tanks and bots, unless orbital units threaten its base, and sends Shahs with land attacks only as anti-orbital escorts.
 - Builds Shahs against orbital units even when it can afford its other advanced tanks.
 - Correctly counts its Boom bots.
 - Builds the Hover Fabricator and the Advanced Hover Fabricator in place of the vehicle fabricators that players cannot build.

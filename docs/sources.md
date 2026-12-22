@@ -6,8 +6,8 @@ applied, except `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` (see
 that source. When a source ships a fix, delete the copy, or rebuild it from the new
 source if other fixes in it are still unshipped.
 
-Last checked: Exiles on 2026-12-11, against PA 124751 (the labs build); Bug Faction on
-2026-12-19, against PA 124755.
+Last checked: the base game and Exiles on 2026-12-22, against PA 124757 (the labs
+build); Bug Faction on 2026-12-19, against PA 124755.
 
 ## Load order
 
@@ -40,19 +40,17 @@ with the lower priority wins. So:
 
 ## Galactic War
 
-Galactic War loads server mods only through GW Server Mods (GWSM), which GW-AI-Overhaul
-(GWO) needs for its faction races. GWSM mounts each enabled server mod zip at the root,
-and in a battle every server mod beats every client mod, GWO included (GWSM
-`docs/design.md`, "Which mod wins a path"). Of two server mods that ship one path, the
-one with the lower priority wins, as in a skirmish. So Galactic War uses this mod's
-copies as a skirmish does: over Exiles' (99) and Bug Faction's (100), and also over GWO's
-own copies of the same paths. The 13 TITANS files change nothing there only while they
-stay byte copies of the files in the GWO release that runs the war. A GWO release
-without item 16 has no copy of the two orbital fabber files, so there this mod's two
-replace the base game's. `platoon_orbital_builds.json` is not one of the 13: its
-`Bugs_Orbital_*` template names replace GWO's copy for every army. GWSM cannot mount a
-folder at the root, so only a zip install, as Community Mods installs it, reaches
-Galactic War. A `-dev` folder checkout does not.
+Galactic War loads server mods only through GW Server Mods (GWSM). GW-AI-Overhaul (GWO)
+depends on GWSM and, from the release after 7.14.0, on this mod. GWSM mounts each enabled
+server mod zip at the root, and in a battle every server mod beats every client mod, GWO
+included (GWSM `docs/design.md`, "Which mod wins a path"). Of two server mods that ship
+one path, the one with the lower priority wins, as in a skirmish. So Galactic War uses
+this mod's copies as a skirmish does: over Exiles' (99) and Bug Faction's (100). GWO up to
+7.14.0 has its own copies of the TITANS files, which this mod's replace. Later releases
+have none, so a change to a TITANS file here changes every Titans army in Galactic War,
+and without this mod those armies run the base game's files. GWSM cannot mount a folder
+at the root, so only a zip install, as Community Mods installs it, reaches Galactic War.
+A `-dev` folder checkout does not.
 
 Tested 2026-12-08 on PA 124749 (labs), on an isolated client with GWO `develop`
 `387a81d32`, GWSM `develop` `45d1a52`, the Exiles 0.8.5.4 and Bug Faction 1.40 zips, and
@@ -70,8 +68,9 @@ this mod as a zip of `develop` `1c1280f`. The referee payload in the battle's se
 - In both battles with this mod enabled, every tree's `platoon_orbital_builds.json` was
   this mod's copy. With it disabled, `platoon_templates.json` was Exiles' copy, not GWO's.
 
-This mod no longer ships the Bug Faction copies named in the second item: Bug Faction
-1.41 ships the same files.
+This mod no longer ships the Shah copy named in the first item, because Exiles 0.8.6's
+Shah has `OrbitalDefense`, or the Bug Faction copies named in the second: Bug Faction 1.41
+ships the same files.
 
 Both armies ran GWO's Titans brain. A Penchant brain army takes the race build lists
 that GWO ships under `/pa/ai_penchant/` from GWO, as a skirmish takes them from Penchant
@@ -84,20 +83,17 @@ That case was not tested.
 
 ## TITANS AI
 
-Source: Quitch/GW-AI-Overhaul `develop` at `12bd518e9`. The 13 files are byte copies
-of GWO's `pa/ai/` files. GWO's `docs/shadowing.md`,
-"What GWO changes in the `pa/ai/` files, and why", explains each item;
-`npm run diff:titans-ai` in GWO prints the differing entries against the install (57
-in these 13 files with PA 124751, the labs build, on 2026-12-10). GWO's other file,
-`platoon_builds/platoon_orbital_builds.json` (items 14 and 15), is not copied: this
-mod carries its own, under [Bug Faction](#bug-faction). Delete a file here when the
+Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) numbers and
+explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
+dropped its copies. `npm run diff:titans-ai` lists what differs from the base game: 55
+entries in these 11 files with PA 124757, the labs build, on 2026-12-22.
+`platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
+[Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
 base game ships every item in it.
 
-| File                                                         | GWO items       |
+| File                                                         | Items           |
 | ------------------------------------------------------------ | --------------- |
 | `fabber_builds/fabber_defense_builds.json`                   | 1, 11           |
-| `fabber_builds/fabber_orbital_additional.json`               | 16              |
-| `fabber_builds/fabber_orbital_builds.json`                   | 16              |
 | `factory_builds/factory_air_builds.json`                     | 2               |
 | `factory_builds/factory_air_builds_additional.json`          | 2               |
 | `factory_builds/factory_land_builds.json`                    | 3               |
@@ -109,8 +105,8 @@ base game ships every item in it.
 | `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13, 15 |
 | `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12              |
 
-Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag. They are
-kept so the files stay the same as GWO's.
+Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag, which every
+Galactic War AI has.
 
 Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started in
 this mod and went into GWO with GW-AI-Overhaul #809. This mod's templates replace
@@ -120,19 +116,18 @@ Bug Faction's `bug_boomer_mine_unlock`, which also matches the base rows, and fo
 Exiles' own `tin_ded` if this mod's copy is deleted. No base-game unit changes.
 
 Item 15 adds `Mobile` to the five `Orbital_*` templates. No entry in this mod names
-them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`. They are
-kept so the file stays the same as GWO's.
+them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`.
 
 Item 16 counts `Fabber - Orbital` in the three groups of `Orbital Launcher - Rush` and
 `Orbital Launcher - Rush - Commander`, so an orbital fabber, which cannot build the
-Orbital Launcher, no longer counts toward the fabbers the rush waits for. The base
-game counts `Fabber - (Naval & Orbital)` in the first group, where the bracket takes
-nothing away, and `Fabber` in the other two. No other mod ships either file, Penchant
-AI included, so both apply with Penchant AI enabled. Bug Faction, Exiles, and Legion
-run their own rush entries, in their own files. Bug Faction 1.41 counts the same way
-(#97). This mod carries Exiles' PR for it (#46), under [Exiles](#exiles). Legion's
-(Legion-Expansion/Legion-Expansion #829) is not carried: this mod carries no Legion
-file.
+Orbital Launcher, does not count toward the fabbers the rush waits for. The base game
+counts the same way in PA 124753 (labs) and later, and PA 124755 is the first public
+build with it. This mod's `fabber_orbital_builds.json` and
+`fabber_orbital_additional.json` had the same entries as the base game's, so they were
+deleted. Bug Faction, Exiles, and Legion run their own rush entries, in their own files.
+Bug Faction 1.41 counts the same way (#97). This mod carries Exiles' PR for it (#46),
+under [Exiles](#exiles). Legion's (Legion-Expansion/Legion-Expansion #829) is not
+carried: this mod carries no Legion file.
 
 ## Bug Faction
 
@@ -165,27 +160,30 @@ until the base game also ships the fix. While Bug Faction ships the file, rebuil
 from Bug Faction's release. Delete it only when the base game and Bug Faction both have
 the fix.
 
-GWO's own copy of this file (`12bd518e9`, items 14 and 15) has the same entries with
-the base game's `Orbital_*` template names. This copy keeps the `Bugs_Orbital_*`
-names because of Penchant AI: its `platoon_templates.json` replaces this mod's, and
-its `Orbital_*` templates do not require `Mobile`, while nothing replaces `bugs.json`.
-With the base names, a game with Penchant AI and Bug Faction would let Bugs units
-that cannot move, such as the orbital research tokens and the Cataclysm, join orbital
-platoons.
+The file has items 14 and 15 of [`titans-ai.md`](titans-ai.md). It keeps the
+`Bugs_Orbital_*` names, not the base game's `Orbital_*` names, because of Penchant AI:
+its `platoon_templates.json` replaces this mod's, and its `Orbital_*` templates do not
+require `Mobile`, while nothing replaces `bugs.json`. With the base names, a game with
+Penchant AI and Bug Faction would let Bugs units that cannot move, such as the orbital
+research tokens and the Cataclysm, join orbital platoons.
 
 ## Exiles
 
-Version at the last check: **0.8.5.4** (Community Mods, build 124730, 2026-11-18),
-which is NikolaMX/Exiles-Faction `main` at `638a040`. Each file below is the 0.8.5.4
+Version at the last check: **0.8.6** (Community Mods, build 124757, 2026-12-21),
+which is NikolaMX/Exiles-Faction `main` at `ed1bd93`. Each file below is the 0.8.6
 file with the PRs that touch it merged in, except `factory_land_builds_aibf.json`,
-which holds only #38's entry (see below). All the PRs were open and unmerged. Licence:
-the Exiles Custom Mod Licence, which replaced MIT at `638a040` (2026-11-30) and does not
-allow commercial use without the copyright holder's prior written permission.
+which holds only #38's entry (see below). All the PRs were open and unmerged.
+
+Licence: the Exiles Custom Mod Licence, which replaced MIT at `638a040` (2026-11-30) and
+does not allow commercial use without the copyright holder's prior written permission.
+0.8.5.4 (`01c68e6`) shipped under MIT, and every Exiles file that this mod copies was in
+it. 0.8.6 changes only four of them: `ambush_twr.json`, `lice.json`, `tin_ded.json`, and
+`t_metal_extractor_0.json`. MIT's one condition is that its notice stays with each copy,
+so `THIRD-PARTY-NOTICES.md` gives both notices, and this mod follows the custom licence
+(Quitch/AI-Bugfixes#41, user ruling, 2026-12-22).
 
 | PR         | Head      | Fix                                                                                                                             | Files                                                                                                                                                                      |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #27        | `8b66f8c` | Give the nuke and anti-nuke slot conditions separate `string0` values                                                           | `pa/ai/factory_builds/exiles/factory_misc_builds.json`                                                                                                                     |
-| #28        | `dd08025` | Give the Shah the `OrbitalDefense` unit type                                                                                    | `pa/units/land/shah/shah.json`                                                                                                                                             |
 | #35        | `e72419f` | Give the NI-1 and NI-2 missiles 1 direct damage                                                                                 | `pa/units/land/missile_facility/large_DOT_ammo.json`, `pa/units/land/missile_facility/large_stun_ammo.json`                                                                |
 | #36 (part) | `b3a1910` | The Lamya's own template and platoon, and `tin_ded` without `SelfDestruct`                                                      | `pa/ai/platoon_builds/exiles/platoon_misc_builds.json`, `pa/ai/platoon_templates/exiles/platoon_templates.json`, `pa/units/land/tin/dead/tin_ded.json`                     |
 | #37        | `f0f3e72` | Build mobile anti-air for another planet only against aircraft, and split Galactic War fighters and anti-air towers as GWO does | `pa/ai/factory_builds/exiles/factory_air_builds.json`, `pa/ai/factory_builds/exiles/factory_land_builds.json`, `pa/ai/fabber_builds/exiles/fabber_defense_builds_air.json` |
@@ -196,15 +194,34 @@ allow commercial use without the copyright holder's prior written permission.
 | #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
 | #49        | `57e771b` | Let the upgrade weapon of the basic and Tweaked Metal Extractors fire without an order, so an AI's Metal Extractors upgrade     | The unit, weapon, and ammo file in each of `pa/units/land/t_metal_extractor_0/` and `pa/units/land/t_metal_extractor_01/`                                                  |
 
-Exiles `main` is at `87aacee` (2026-12-10), which no release has yet. It already has
-#27's and #28's changes, made by hand, with both PRs still open. #46's branch starts
-from `87aacee`, which had not changed #46's file since 0.8.5.4. #47's branch starts
-there too, and `87aacee` has #29's `aim_bone` change in `ambush_twr.json`. This mod's
-copy is the 0.8.5.4 file with #47's `production` lines, so it does not have that change.
-#49's branch starts there as well, and `87aacee` has the 0.8.5.4 content in #49's six
-files, so this mod's six copies have the same content as #49's head. That head
-(`57e771b`, 2026-12-15) also has the two ammo files' `collision_check` `"ground"`
+0.8.6 has #27's and #28's changes, made by hand, with both PRs still open, so this mod
+deleted its copies of `exiles/factory_misc_builds.json` and `shah.json`. The branches of
+#46, #47, and #49 start from `87aacee` (2026-12-10). 0.8.6 adds a `captured` event, the
+capture effect, to four files that this mod carries: `ambush_twr.json`, `lice.json`,
+`tin_ded.json`, and `t_metal_extractor_0.json`. So this mod's copies of `ambush_twr.json`
+and `t_metal_extractor_0.json` are the heads of #47 and #49 with that event added. The
+other five files of #49 have the same content as its head. That head (`57e771b`,
+2026-12-15) also has the two ammo files' `collision_check` `"ground"`
 (Quitch/AI-Bugfixes#42), which this mod had first.
+
+0.8.6 also changes the `unit_types` of units that this mod does not carry, and the build
+conditions in its copies count some of them. The Taipan, Torch, Cyclops, and Brick gain
+`Artillery`, the Tarantula gains `AirDefense`, and the anti-ballistics structure gains
+`Shield`. Exiles' own files have the same conditions, so the copies need no change for
+it. The two hover fabricators of #41 gain a capture tool and `ORDER_Capture`.
+
+0.8.6 tested 2026-12-22 on PA 124757 (labs) with this mod's `pa/`, two Absurd armies to a
+game. Alloy ended at sim 1518 with one army destroyed, and Duelist System ran to sim 1456.
+The server did not stop and refused no build order. All four armies upgraded their Metal
+Extractors and built the Hover Fabricator, and one built 3 Shahs and 9 `tank_heavy_adv`. In
+a sandbox on Alloy the Ambush Turret hid 49.6 seconds after it deployed with no enemy near,
+a player's extractor became Tweaked after about 120 seconds, and Advanced Hover
+Fabricators captured an enemy Shah and an enemy basic Metal Extractor. The threat table
+gives the turret the same row as with 0.8.5.4. Its old `aim_bone`, `bone_muzzle`, is not on
+its model: a Duelist System game with v3.1.2's copy, on the same PA and Exiles, logged
+`Unable to find bone [bone_muzzle]` 6 times, and these games never did. The same game
+without this mod, to sim 914, had no Hover Fabricator and no upgraded extractor in either
+army, so #41 and #49 are still needed.
 
 #38 is carried differently from the other PRs. This mod's `factory_land_builds.json`
 keeps the release's Shah entry at priority 97, and `factory_land_builds_aibf.json`, a
@@ -212,7 +229,7 @@ file no other mod ships, adds the same entry at priority 199 as "Exiles - Advanc
 Orbital Defence Vehicle - AI Bugfixes". A factory takes the higher entry when its
 conditions pass, so the Shah is built at 199 with or without Penchant AI, whose copy of
 `factory_land_builds.json` replaces this mod's. The entry's cap counts
-`(Tank | Bot) & OrbitalDefense`, which this mod's `shah.json` (#28) supplies.
+`(Tank | Bot) & OrbitalDefense`, a type that the Shah has from Exiles 0.8.6 (#28).
 
 #41's unit map loads for every AI that uses `/pa/ai/`, such as the base game's
 personalities and Penchant AI, also without Exiles, because such an AI loads each file in
@@ -322,7 +339,7 @@ where it was fired, and the new unit is made at that point with no snap to a lay
 developer, 2026-12-15).
 
 The Galactic War rows from #37 apply only to an AI with the `GalacticWar` personality
-tag, like GWO items 1 and 2.
+tag, like TITANS AI items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
 `platoon_templates.json`. That is not carried: a mod cannot delete another mod's file.
@@ -340,7 +357,7 @@ that the conditions do not count.
 Not carried:
 
 - #25, #29, #30, #31, #34: not AI fixes.
-- #26 (closed, superseded by #36): its anti-nuke `Mobile` row is GWO item 6, already
+- #26 (closed, superseded by #36): its anti-nuke `Mobile` row is TITANS AI item 6, already
   in this mod's `platoon_templates.json`.
 
 ## Checking a source again
@@ -350,10 +367,12 @@ Not carried:
    Both factions publish `main`, so a merged PR is released once the version changes
    and Community Mods publishes it.
    Also compare each source's `LICENSE` with the text in `THIRD-PARTY-NOTICES.md`.
+   Exiles' `LICENSE` now holds only the custom licence. Keep the "Exiles 0.8.5.4: MIT License"
+   text while any file here holds content from 0.8.5.4 or earlier.
 2. For each PR, `gh pr view <n> -R <owner>/<repo> --json state,mergedAt,headRefOid`.
    A merged PR in a release: its fix ships with the faction. A changed head: rebuild
    from the new head. A closed PR: drop its fix. A PR, open or closed, whose change the
-   source made another way, as Exiles `main` has for #27 and #28: treat it as merged.
+   source made another way, as Exiles 0.8.6 has for #27 and #28: treat it as merged.
 3. Rebuild each file from the new release with the PRs still carried, or delete it when
    none is left, and update this page and `THIRD-PARTY-NOTICES.md`. Except
    `pa/ai/platoon_builds/platoon_orbital_builds.json`, which also carries a base-game
@@ -371,8 +390,8 @@ Not carried:
    the key or the game has the fix for PA issue #2163.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
-   file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if #28 is
-   closed and Exiles' Shah has no `OrbitalDefense`: the entry's cap counts the Shah only
+   file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if a
+   release's Shah no longer has `OrbitalDefense`: the entry's cap counts the Shah only
    by that type. Once a release has the Shah at 199, by #38 or another way, keep the
    file until a Penchant AI release's copy of `exiles/factory_land_builds.json` also has
    the Shah at 199, or Penchant AI no longer ships that file: until then it is the only

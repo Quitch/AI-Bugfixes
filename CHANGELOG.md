@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v3.1.3 - 2026-12-22
+
+### TITANS AI
+
+- PA 124753 has the Orbital Launcher rush fix itself, so this mod no longer carries it
+
+### Exiles AI
+
+- Updated for Exiles 0.8.6
+
 ## v3.1.2 - 2026-12-22
 
 ### Bug Faction AI
