@@ -121,8 +121,8 @@ them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`.
 Item 16 counts `Fabber - Orbital` in the three groups of `Orbital Launcher - Rush` and
 `Orbital Launcher - Rush - Commander`, so an orbital fabber, which cannot build the
 Orbital Launcher, does not count toward the fabbers the rush waits for. The base game
-counts the same way in PA 124753 (labs) and later, and PA 124755 is the first public
-build with it. This mod's `fabber_orbital_builds.json` and
+counts the same way in PA 124753 (labs) and later, and PA 124755 is the first build on
+Steam's Default Public Branch with it. This mod's `fabber_orbital_builds.json` and
 `fabber_orbital_additional.json` had the same entries as the base game's, so they were
 deleted. Bug Faction, Exiles, and Legion run their own rush entries, in their own files.
 Bug Faction 1.41 counts the same way (#97). This mod carries Exiles' PR for it (#46),
@@ -387,7 +387,9 @@ Not carried:
    `t_metal_extractor_01_ammo.json`: keep their `collision_check` `"ground"`. If a new
    head of #49 drops the key, put it back, and if #49 is merged or closed keep the two
    files, as the new release's files with the key, until an Exiles release's ammo has
-   the key or the game has the fix for PA issue #2163.
+   the key or the game on Steam's Default Public Branch has the fix for PA issue #2163.
+   The fix on the `labs` branch alone is not enough: players on the default branch
+   would lose the key without having the fix.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if a
