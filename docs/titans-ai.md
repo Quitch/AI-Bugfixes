@@ -15,7 +15,8 @@ Against PA 124757, the 12 TITANS files differ from the base game's in 57 entries
 
 `npm run diff:titans-ai` lists each entry that differs from the installed game's. Run it
 after a PA patch, delete each file whose fixes the base game now has, and update the
-counts and the list here to match. It reads the install from Steam's default folder, or
+counts and the list here to match. Two files have a check first: see
+[`sources.md`](sources.md#titans-ai). It reads the install from Steam's default folder, or
 from the media folder that `PA_MEDIA` names.
 
 It compares each file under `pa/ai/` with the copy the game would load without this mod.
