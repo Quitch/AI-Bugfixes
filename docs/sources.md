@@ -91,7 +91,9 @@ dropped its copies; item 17 started here. `npm run diff:titans-ai` lists what di
 the base game: 57 entries in these 12 files with PA 124757, the labs build, on 2026-12-24.
 `platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
 [Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
-base game ships every item in it.
+base game ships every item in it. Before you delete `platoon_builds/platoon_land_builds.json`
+or `platoon_templates/platoon_templates.json`, read [Exiles](#exiles): Exiles ships its own
+copies of both, which then run again.
 
 | File                                                         | Items           |
 | ------------------------------------------------------------ | --------------- |
@@ -379,9 +381,10 @@ times, 452 and 561 of them with no such teleporter. The mount order was set by h
 the game does not test the priorities.
 
 The PA developers merged item 17 on 2026-12-24 (PA #2404), and it comes with the first
-labs build after 124758. That build does not fix a game with Exiles: without this mod's
-copy, Exiles' own copy runs again and brings the fault back, until an Exiles release has
-#36 or #57.
+labs build after 124758. That build does not fix a game with Exiles. Without this mod's
+copy, Exiles' own copy runs again for every faction, and it brings back the fault and the
+three differences above. An Exiles release with #57 ends only the fault. One with #36
+deletes Exiles' copy, which ends all of it.
 
 Not carried:
 
