@@ -19,6 +19,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Builds anti-air bots and vehicles for another planet, and anti-air bots from the Unit Cannon, only when an enemy has aircraft.
 - Correctly forms its land attack and Boom raid platoons.
 - Sends Booms and Locusts through teleporters when it reinforces another planet.
+- Sends land units to another planet only once a planet that needs them has a teleporter.
 - Attacks with Hornets and Wyrms.
 - Attacks with orbital titans when the enemy has no orbital units.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
