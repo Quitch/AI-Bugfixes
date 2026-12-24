@@ -35,7 +35,8 @@ with the lower priority wins. So:
   `pa/ai/platoon_builds/platoon_land_builds.json` are replaced by this mod's (see
   [Exiles](#exiles)). For the templates, that drops its `Offense`-only land raid, land
   attack, and bot scout rows, and the `- Custom6` on `UnitCannon` that kept the Lamya
-  out, as Exiles' PR #36 does by deleting that copy. Bug Faction's own copies of
+  out, as Exiles' PR #36 does by deleting that copy. For the land platoon builds, it adds
+  the teleporter test (TITANS AI item 17), as Exiles' PR #57 does. Bug Faction's own copies of
   `pa/ai/platoon_builds/platoon_orbital_builds.json` and `pa/ai/platoon_templates/bugs.json`
   are replaced by this mod's, which are the same as Bug Faction 1.41's.
 
@@ -168,6 +169,13 @@ its `platoon_templates.json` replaces this mod's, and its `Orbital_*` templates 
 require `Mobile`, while nothing replaces `bugs.json`. With the base names, a game with
 Penchant AI and Bug Faction would let Bugs units that cannot move, such as the orbital
 research tokens and the Cataclysm, join orbital platoons.
+
+Bug Faction has no build of its own that sends land units to another planet. Its armies use
+the base game's two, so TITANS AI item 17 is the fix for them too. Tested 2026-12-24 on PA
+124757 (labs) with Bug Faction 1.41, two Absurd armies on Zaphod System for 20 minutes. In
+the army with the base game's file, the two builds passed 411 times, each time with no
+teleporter on a planet that asked. In the army with this mod's file, they never passed: no
+planet that asked had a teleporter in that game, so no Bugs units were seen to cross.
 
 ## Exiles
 
@@ -355,14 +363,37 @@ three differences that no longer apply: its land raid, land attack, and bot scou
 leave out scouts, radar, and jammers, which this mod's templates take; its Boom raid
 conditions count only `Mobile` bots; and its raid and attack builds lack the base game's
 `target_layers`. Up to v3.1.3 this mod did not ship the path, so Exiles' copy ran in every
-game with Exiles, for every faction. If the base game ships item 17 before Exiles ships #36,
-deleting this mod's copy brings Exiles' back.
+game with Exiles, for every faction.
+
+#57 (`cf71ac0`, for NikolaMX/Exiles-Faction#56) adds TITANS AI item 17's two tests to
+Exiles' copy of `platoon_land_builds.json`. This mod's copy of that file already has them
+and replaces Exiles', so #57 needs no file here.
+
+Tested 2026-12-24 on PA 124757 (labs) with Exiles 0.8.6 and this mod's file, two Absurd
+armies on Zaphod System for 20 minutes, without a client. The build that ran was this
+mod's: the log shows it refused by the new test, which Exiles' copy does not have. The two
+builds passed 35 times, each time with a teleporter on a planet that asked, and units
+crossed: in the 40 seconds after the first passes, one army went from no land units on
+Zaphod Beta to more than 40. In two games with Exiles' own copy they passed 479 and 1,015
+times, 452 and 561 of them with no such teleporter. The mount order was set by hand, so
+the game does not test the priorities.
+
+The PA developers merged item 17 on 2026-12-24 (PA #2404), and it comes with the first
+labs build after 124758. That build does not fix a game with Exiles: without this mod's
+copy, Exiles' own copy runs again and brings the fault back, until an Exiles release has
+#36 or #57.
 
 Not carried:
 
 - #25, #29, #30, #31, #34: not AI fixes.
 - #26 (closed, superseded by #36): its anti-nuke `Mobile` row is TITANS AI item 6, already
   in this mod's `platoon_templates.json`.
+- #55, the AI-only Tin that revives without Alt-Fire: it adds units, so this mod would need
+  a `pa/units/unit_list.json`. Community Mods merges the lists of the active server mods,
+  but uses a list as it is when only one of them has one. So the list here would have to
+  name every base-game unit, and in games without a faction mod it would hide any unit that
+  a later build adds. When an Exiles release has #55, rebuild `pa/ai/unit_maps/exiles.json`
+  from it, or this mod's copy keeps the AI on the player's Tin.
 
 ## Checking a source again
 
