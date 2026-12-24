@@ -7,7 +7,7 @@ to the base game, so that this mod can stop shipping the copies.
 The numbers are fixed: GW-AI-Overhaul (GWO) cites them in its docs and tests as "TITANS
 AI fix 12". Do not reuse the number of a retired item.
 
-Against PA 124757, the 11 TITANS files differ from the base game's in 55 entries, and
+Against PA 124757, the 12 TITANS files differ from the base game's in 57 entries, and
 `platoon_builds/platoon_orbital_builds.json` in all 6. Every other entry is identical. A
 `1` here against a `1.0` in base is the same value, from the minification.
 
@@ -41,7 +41,7 @@ files in GWO.
 
 Items 1 to 5 are one change: the AI builds anti-air only when someone has aircraft. Items
 1 and 2 apply only to an AI with the `GalacticWar` personality tag, which every Galactic
-War AI has. Items 6 to 9 and 13 to 15 are platoon fixes. Item 10 works around an engine
+War AI has. Items 6 to 9, 13 to 15, and 17 are platoon fixes. Item 10 works around an engine
 fault. Item 11 is a target count. Item 12 removes duplicate template definitions.
 
 1. **Basic Air Defense** (`fabber_defense_builds.json`). Base has one `GalacticWar`
@@ -167,7 +167,7 @@ fault. Item 11 is a target count. Item 12 removes duplicate template definitions
     research token `bug_boomer_mine_unlock`. Every base unit that matches is mobile, so
     an MLA army does not change. Exiles' own copy already requires `Mobile`, and this
     mod's replaces it. The builds that form these templates still count
-    `Bot & SelfDestruct`: this mod does not copy the base `platoon_land_builds.json`. So
+    `Bot & SelfDestruct`: this mod's `platoon_land_builds.json` changes only item 17. So
     for a Bugs army the count takes the research token too. This mod's `tin_ded` has no
     `SelfDestruct` (Exiles #36), so an Exiles army's count does not take it. Why: a Boom
     raid takes only units that can move, as the Boom row of the transfer templates does
@@ -201,3 +201,18 @@ fault. Item 11 is a target count. Item 12 removes duplicate template definitions
     ([`sources.md`](sources.md#titans-ai)). Each of the three groups counts
     `Fabber - Orbital`, because an orbital fabber cannot build the launcher. Why: GWO
     #845 (2026).
+17. **Land Transfer To Planet - Alone** and **Land Transfer To Planet**
+    (`platoon_land_builds.json`). This mod adds `OtherPlanetCanReceiveLandUnitAssistance`
+    after base's `OtherPlanetNeedsLandUnitAssistance`. Base tests only that another planet
+    asks for land units and that this planet has a teleporter. The task needs a finished
+    teleporter on both planets: without one there, the platoon takes the units, gives them
+    back on its first step, and logs nothing, and a unit that cannot teleport is lost from
+    the unit pool (PA dev team, 2026-12-24, from the code). The added test is true only
+    when a planet that asks has a finished teleporter. Base's test stays, because it also
+    compares the planets' priority: it is false when this planet asks with an equal or
+    higher one, and then the task finds no planet to go to. One gap stays, which no build
+    data can close: the task goes to the planet with the highest priority, even when that
+    planet has no teleporter and another one that asks has (PA issue #2402). These two
+    tests are the only change in the file, so that the base game can take it as it is (PA
+    issue #2401). Why: "TITANS AIs send land units to another planet only once a planet
+    that needs them has a teleporter" (#54, 2026).

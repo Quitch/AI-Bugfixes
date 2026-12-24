@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Unreleased
+
+### TITANS AI
+
+- Sends land units to another planet only once a planet that needs them has a teleporter
+- With Exiles enabled, every AI uses the base game's land platoon builds, with this mod's fix
+
 ## v3.1.3 - 2026-12-22
 
 ### TITANS AI
