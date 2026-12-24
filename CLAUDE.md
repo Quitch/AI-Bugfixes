@@ -29,7 +29,7 @@ Bug Faction or Exiles content, with its changes, its source's copyright lines, a
 licence texts. Change it with any change to those files, or to a source's version or
 licence. The files fall into three groups:
 
-- **TITANS AI**: 11 files under `pa/ai/` outside the faction folders, listed in
+- **TITANS AI**: 12 files under `pa/ai/` outside the faction folders, listed in
   `docs/sources.md`. They are the base game's files with the numbered fixes in
   `docs/titans-ai.md`. This repo is their only home: GW-AI-Overhaul (GWO) depends on
   this mod and ships no TITANS AI file, so make a TITANS AI fix here, for a fault found

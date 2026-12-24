@@ -15,7 +15,7 @@ build); Bug Faction on 2026-12-19, against PA 124755.
 with the lower priority wins. So:
 
 - **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 since 3.7.0) wins. Its
-  gated copies of 9 of the TITANS files and of `exiles/factory_land_builds.json`,
+  gated copies of 10 of the TITANS files and of `exiles/factory_land_builds.json`,
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
   these, so while Penchant AI is enabled those files have only the fixes that its copies
   carry. These are its copies in release 3.7.1 (2026-12-13), built from `develop` at
@@ -30,11 +30,12 @@ with the lower priority wins. So:
   `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 had
   priority 100, and this mod's release waited for 3.7.0, or these copies would have
   stripped Penchant AI's gates.
-- **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
-  of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
-  That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
-  `- Custom6` on `UnitCannon` that kept the Lamya out, as Exiles' PR #36 does by
-  deleting that copy. Bug Faction's own copies of
+- **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copies
+  of `pa/ai/platoon_templates/platoon_templates.json` and
+  `pa/ai/platoon_builds/platoon_land_builds.json` are replaced by this mod's (see
+  [Exiles](#exiles)). For the templates, that drops its `Offense`-only land raid, land
+  attack, and bot scout rows, and the `- Custom6` on `UnitCannon` that kept the Lamya
+  out, as Exiles' PR #36 does by deleting that copy. Bug Faction's own copies of
   `pa/ai/platoon_builds/platoon_orbital_builds.json` and `pa/ai/platoon_templates/bugs.json`
   are replaced by this mod's, which are the same as Bug Faction 1.41's.
 
@@ -85,8 +86,8 @@ That case was not tested.
 
 Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) numbers and
 explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
-dropped its copies. `npm run diff:titans-ai` lists what differs from the base game: 55
-entries in these 11 files with PA 124757, the labs build, on 2026-12-22.
+dropped its copies; item 17 started here. `npm run diff:titans-ai` lists what differs from
+the base game: 57 entries in these 12 files with PA 124757, the labs build, on 2026-12-24.
 `platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
 [Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
 base game ships every item in it.
@@ -102,6 +103,7 @@ base game ships every item in it.
 | `factory_builds/factory_misc_builds.json`                    | 10              |
 | `factory_builds/factory_uc_builds_x1.json`                   | 4               |
 | `platoon_builds/platoon_air_builds.json`                     | 9               |
+| `platoon_builds/platoon_land_builds.json`                    | 17              |
 | `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13, 15 |
 | `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12              |
 
@@ -342,17 +344,19 @@ The Galactic War rows from #37 apply only to an AI with the `GalacticWar` person
 tag, like TITANS AI items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
-`platoon_templates.json`. That is not carried: a mod cannot delete another mod's file.
+`platoon_templates.json`. A mod cannot delete another mod's file, but this mod ships both
+paths, from the base game's files, so its copies replace Exiles' and have the same effect.
 Its unit-type change, `UNITTYPE_SelfDestruct` off `tin_ded`, is carried (see
 `CLAUDE.md`). The Lamya platoon is carried because this mod's `platoon_templates.json`
 replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` template.
 
-Exiles' own `pa/ai/platoon_builds/platoon_land_builds.json` still loads until #36
-deletes it. Its Boom raid conditions count only `Mobile` bots, which matches this
-mod's Boom raid templates. Its land raid, land attack, and bot scout conditions count only
-`Offense` bots that are not scouts, radar, or jammers, while this mod's templates
-take any mobile bot outside their own list, so those platoons can also take a bot
-that the conditions do not count.
+Exiles 0.8.6's `platoon_land_builds.json` has the same 25 builds as the base game's, with
+three differences that no longer apply: its land raid, land attack, and bot scout conditions
+leave out scouts, radar, and jammers, which this mod's templates take; its Boom raid
+conditions count only `Mobile` bots; and its raid and attack builds lack the base game's
+`target_layers`. Up to v3.1.3 this mod did not ship the path, so Exiles' copy ran in every
+game with Exiles, for every faction. If the base game ships item 17 before Exiles ships #36,
+deleting this mod's copy brings Exiles' back.
 
 Not carried:
 
