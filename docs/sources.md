@@ -15,7 +15,7 @@ build); Bug Faction on 2026-12-19, against PA 124755.
 with the lower priority wins. So:
 
 - **Penchant AI** (`com.pa.quitch.qaipersonalities`, priority 90 since 3.7.0) wins. Its
-  gated copies of 9 of the TITANS files and of `exiles/factory_land_builds.json`,
+  gated copies of 10 of the TITANS files and of `exiles/factory_land_builds.json`,
   `exiles/factory_air_builds.json` and `exiles/fabber_defense_builds_air.json` replace
   these, so while Penchant AI is enabled those files have only the fixes that its copies
   carry. These are its copies in release 3.7.1 (2026-12-13), built from `develop` at
@@ -30,11 +30,13 @@ with the lower priority wins. So:
   `platoon_orbital_builds.json` (see [Bug Faction](#bug-faction)). Penchant AI 3.6.5 had
   priority 100, and this mod's release waited for 3.7.0, or these copies would have
   stripped Penchant AI's gates.
-- **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copy
-  of `pa/ai/platoon_templates/platoon_templates.json` is replaced by this mod's.
-  That drops its `Offense`-only land raid, land attack, and bot scout rows, and the
-  `- Custom6` on `UnitCannon` that kept the Lamya out, as Exiles' PR #36 does by
-  deleting that copy. Bug Faction's own copies of
+- **Exiles** (99), **Bug Faction** (100) and **Legion** (100) lose. Exiles' own copies
+  of `pa/ai/platoon_templates/platoon_templates.json` and
+  `pa/ai/platoon_builds/platoon_land_builds.json` are replaced by this mod's (see
+  [Exiles](#exiles)). For the templates, that drops its `Offense`-only land raid, land
+  attack, and bot scout rows, and the `- Custom6` on `UnitCannon` that kept the Lamya
+  out, as Exiles' PR #36 does by deleting that copy. For the land platoon builds, it adds
+  the teleporter test (TITANS AI item 17), as Exiles' PR #57 does. Bug Faction's own copies of
   `pa/ai/platoon_builds/platoon_orbital_builds.json` and `pa/ai/platoon_templates/bugs.json`
   are replaced by this mod's, which are the same as Bug Faction 1.41's.
 
@@ -85,11 +87,13 @@ That case was not tested.
 
 Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) numbers and
 explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
-dropped its copies. `npm run diff:titans-ai` lists what differs from the base game: 55
-entries in these 11 files with PA 124757, the labs build, on 2026-12-22.
+dropped its copies; item 17 started here. `npm run diff:titans-ai` lists what differs from
+the base game: 57 entries in these 12 files with PA 124757, the labs build, on 2026-12-24.
 `platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
 [Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
-base game ships every item in it.
+base game ships every item in it. Before you delete `platoon_builds/platoon_land_builds.json`
+or `platoon_templates/platoon_templates.json`, read [Exiles](#exiles): Exiles ships its own
+copies of both, which then run again.
 
 | File                                                         | Items           |
 | ------------------------------------------------------------ | --------------- |
@@ -102,6 +106,7 @@ base game ships every item in it.
 | `factory_builds/factory_misc_builds.json`                    | 10              |
 | `factory_builds/factory_uc_builds_x1.json`                   | 4               |
 | `platoon_builds/platoon_air_builds.json`                     | 9               |
+| `platoon_builds/platoon_land_builds.json`                    | 17              |
 | `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13, 15 |
 | `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12              |
 
@@ -121,8 +126,8 @@ them: its orbital file names the `Bugs_Orbital_*` templates in `bugs.json`.
 Item 16 counts `Fabber - Orbital` in the three groups of `Orbital Launcher - Rush` and
 `Orbital Launcher - Rush - Commander`, so an orbital fabber, which cannot build the
 Orbital Launcher, does not count toward the fabbers the rush waits for. The base game
-counts the same way in PA 124753 (labs) and later, and PA 124755 is the first public
-build with it. This mod's `fabber_orbital_builds.json` and
+counts the same way in PA 124753 (labs) and later, and PA 124755 is the first build on
+Steam's Default Public Branch with it. This mod's `fabber_orbital_builds.json` and
 `fabber_orbital_additional.json` had the same entries as the base game's, so they were
 deleted. Bug Faction, Exiles, and Legion run their own rush entries, in their own files.
 Bug Faction 1.41 counts the same way (#97). This mod carries Exiles' PR for it (#46),
@@ -166,6 +171,13 @@ its `platoon_templates.json` replaces this mod's, and its `Orbital_*` templates 
 require `Mobile`, while nothing replaces `bugs.json`. With the base names, a game with
 Penchant AI and Bug Faction would let Bugs units that cannot move, such as the orbital
 research tokens and the Cataclysm, join orbital platoons.
+
+Bug Faction has no build of its own that sends land units to another planet. Its armies use
+the base game's two, so TITANS AI item 17 is the fix for them too. Tested 2026-12-24 on PA
+124757 (labs) with Bug Faction 1.41, two Absurd armies on Zaphod System for 20 minutes. In
+the army with the base game's file, the two builds passed 411 times, each time with no
+teleporter on a planet that asked. In the army with this mod's file, they never passed: no
+planet that asked had a teleporter in that game, so no Bugs units were seen to cross.
 
 ## Exiles
 
@@ -342,23 +354,49 @@ The Galactic War rows from #37 apply only to an AI with the `GalacticWar` person
 tag, like TITANS AI items 1 and 2.
 
 PR #36 also deletes Exiles' copies of `platoon_land_builds.json` and
-`platoon_templates.json`. That is not carried: a mod cannot delete another mod's file.
+`platoon_templates.json`. A mod cannot delete another mod's file, but this mod ships both
+paths, from the base game's files, so its copies replace Exiles' and have the same effect.
 Its unit-type change, `UNITTYPE_SelfDestruct` off `tin_ded`, is carried (see
 `CLAUDE.md`). The Lamya platoon is carried because this mod's `platoon_templates.json`
 replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` template.
 
-Exiles' own `pa/ai/platoon_builds/platoon_land_builds.json` still loads until #36
-deletes it. Its Boom raid conditions count only `Mobile` bots, which matches this
-mod's Boom raid templates. Its land raid, land attack, and bot scout conditions count only
-`Offense` bots that are not scouts, radar, or jammers, while this mod's templates
-take any mobile bot outside their own list, so those platoons can also take a bot
-that the conditions do not count.
+Exiles 0.8.6's `platoon_land_builds.json` has the same 25 builds as the base game's, with
+three differences that no longer apply: its land raid, land attack, and bot scout conditions
+leave out scouts, radar, and jammers, which this mod's templates take; its Boom raid
+conditions count only `Mobile` bots; and its raid and attack builds lack the base game's
+`target_layers`. Up to v3.1.3 this mod did not ship the path, so Exiles' copy ran in every
+game with Exiles, for every faction.
+
+#57 (`cf71ac0`, for NikolaMX/Exiles-Faction#56) adds TITANS AI item 17's two tests to
+Exiles' copy of `platoon_land_builds.json`. This mod's copy of that file already has them
+and replaces Exiles', so #57 needs no file here.
+
+Tested 2026-12-24 on PA 124757 (labs) with Exiles 0.8.6 and this mod's file, two Absurd
+armies on Zaphod System for 20 minutes, without a client. The build that ran was this
+mod's: the log shows it refused by the new test, which Exiles' copy does not have. The two
+builds passed 35 times, each time with a teleporter on a planet that asked, and units
+crossed: in the 40 seconds after the first passes, one army went from no land units on
+Zaphod Beta to more than 40. In two games with Exiles' own copy they passed 479 and 1,015
+times, 452 and 561 of them with no such teleporter. The mount order was set by hand, so
+the game does not test the priorities.
+
+The PA developers merged item 17 on 2026-12-24 (PA #2404), and it comes with the first
+labs build after 124758. That build does not fix a game with Exiles. Without this mod's
+copy, Exiles' own copy runs again for every faction, and it brings back the fault and the
+three differences above. An Exiles release with #57 ends only the fault. One with #36
+deletes Exiles' copy, which ends all of it.
 
 Not carried:
 
 - #25, #29, #30, #31, #34: not AI fixes.
 - #26 (closed, superseded by #36): its anti-nuke `Mobile` row is TITANS AI item 6, already
   in this mod's `platoon_templates.json`.
+- #55, the AI-only Tin that revives without Alt-Fire: it adds units, so this mod would need
+  a `pa/units/unit_list.json`. Community Mods merges the lists of the active server mods,
+  but uses a list as it is when only one of them has one. So the list here would have to
+  name every base-game unit, and in games without a faction mod it would hide any unit that
+  a later build adds. When an Exiles release has #55, rebuild `pa/ai/unit_maps/exiles.json`
+  from it, or this mod's copy keeps the AI on the player's Tin.
 
 ## Checking a source again
 
@@ -387,7 +425,9 @@ Not carried:
    `t_metal_extractor_01_ammo.json`: keep their `collision_check` `"ground"`. If a new
    head of #49 drops the key, put it back, and if #49 is merged or closed keep the two
    files, as the new release's files with the key, until an Exiles release's ammo has
-   the key or the game has the fix for PA issue #2163.
+   the key or the game on Steam's Default Public Branch has the fix for PA issue #2163.
+   The fix on the `labs` branch alone is not enough: players on the default branch
+   would lose the key without having the fix.
 4. `pa/ai/factory_builds/exiles/factory_land_builds_aibf.json` holds #38's Shah entry
    under its own name. Rebuild the entry from #38's new head if that changes. Delete the
    file if #38 is closed and Exiles' own Shah entry is not at priority 199, or if a
