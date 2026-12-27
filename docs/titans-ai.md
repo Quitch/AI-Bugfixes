@@ -7,7 +7,7 @@ to the base game, so that this mod can stop shipping the copies.
 The numbers are fixed: GW-AI-Overhaul (GWO) cites them in its docs and tests as "TITANS
 AI fix 12". Do not reuse the number of a retired item.
 
-Against PA 124757, the 12 TITANS files differ from the base game's in 57 entries, and
+Against PA 124758, the 13 TITANS files differ from the base game's in 58 entries, and
 `platoon_builds/platoon_orbital_builds.json` in all 6. Every other entry is identical. A
 `1` here against a `1.0` in base is the same value, from the minification.
 
@@ -43,7 +43,8 @@ files in GWO.
 Items 1 to 5 are one change: the AI builds anti-air only when someone has aircraft. Items
 1 and 2 apply only to an AI with the `GalacticWar` personality tag, which every Galactic
 War AI has. Items 6 to 9, 13 to 15, and 17 are platoon fixes. Item 10 works around an engine
-fault. Item 11 is a target count. Item 12 removes duplicate template definitions.
+fault. Item 11 is a target count. Item 12 removes duplicate template definitions. Item 18
+makes an engine fault happen less often.
 
 1. **Basic Air Defense** (`fabber_defense_builds.json`). Base has one `GalacticWar`
    `true` group, with `EnemyAirPresenceOnPlanet` and no other limit. This mod replaces
@@ -217,3 +218,14 @@ fault. Item 11 is a target count. Item 12 removes duplicate template definitions
     tests are the only change in the file, so that the base game can take it as it is (PA
     issue #2401). Why: "TITANS AIs send land units to another planet only once a planet
     that needs them has a teleporter" (#54, 2026).
+18. **Advanced Metal Extractor - cdr Desire** (`commander_economy_builds.json`). This mod
+    adds `BaseThreatened` `false` as the first test of both groups. A Commander drops a
+    part-built Advanced Metal Extractor when enemy units come near, and so does each fabber
+    that helps it. Nobody finishes the structure, so it decays and explodes, and the entry
+    then often passes again. The added test stops a start while the base is under threat. It
+    cannot stop a drop after the start, so the fault is less frequent, not gone. What makes
+    the engine drop the build is not established: with no armed enemy in the game no build
+    was dropped, but a base under threat does not always lose its build. While its base is
+    under threat a Commander builds no Advanced Metal Extractor, so an army under attack can
+    have fewer. The two added tests are the only change in the file. Delete it when the base
+    game's Commanders finish what they start. Why: GWO #947 (2026).

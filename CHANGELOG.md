@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased
+
+### TITANS AI
+
+- Commanders wait until their base is safe before they start an Advanced Metal Extractor, so they less often leave one part-built to explode
+
 ## v3.1.4 - 2026-12-24
 
 ### TITANS AI
