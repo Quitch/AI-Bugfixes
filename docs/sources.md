@@ -87,9 +87,9 @@ That case was not tested.
 
 Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) numbers and
 explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
-dropped its copies; item 17 started here. `npm run diff:titans-ai` lists what differs from
-the base game: 57 entries in these 12 files with PA 124757, the labs build, on 2026-12-24.
-`platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
+dropped its copies; items 17 and 18 started here. `npm run diff:titans-ai` lists what
+differs from the base game: 58 entries in these 13 files with PA 124758, the labs build, on
+2026-12-27. `platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
 [Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
 base game ships every item in it. Before you delete `platoon_builds/platoon_land_builds.json`
 or `platoon_templates/platoon_templates.json`, read [Exiles](#exiles): Exiles ships its own
@@ -97,6 +97,7 @@ copies of both, which then run again.
 
 | File                                                         | Items           |
 | ------------------------------------------------------------ | --------------- |
+| `fabber_builds/commander_economy_builds.json`                | 18              |
 | `fabber_builds/fabber_defense_builds.json`                   | 1, 11           |
 | `factory_builds/factory_air_builds.json`                     | 2               |
 | `factory_builds/factory_air_builds_additional.json`          | 2               |
@@ -112,6 +113,9 @@ copies of both, which then run again.
 
 Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag, which every
 Galactic War AI has.
+
+Item 18 is in a file that Penchant AI does not ship, so it applies while Penchant AI is
+enabled too. The base game's file has no personality gates that this copy could lose.
 
 Item 13, `Bot & Mobile & SelfDestruct` on the five `Boom_Raid_*` templates, started in
 this mod and went into GWO with GW-AI-Overhaul #809. This mod's templates replace
