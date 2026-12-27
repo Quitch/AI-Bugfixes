@@ -219,13 +219,17 @@ makes an engine fault happen less often.
     issue #2401). Why: "TITANS AIs send land units to another planet only once a planet
     that needs them has a teleporter" (#54, 2026).
 18. **Advanced Metal Extractor - cdr Desire** (`commander_economy_builds.json`). This mod
-    adds `BaseThreatened` `false` as the first test of both groups. A Commander drops a
-    part-built Advanced Metal Extractor when enemy units come near, and so does each fabber
-    that helps it. Nobody finishes the structure, so it decays and explodes, and the entry
-    then often passes again. The added test stops a start while the base is under threat. It
-    cannot stop a drop after the start, so the fault is less frequent, not gone. What makes
-    the engine drop the build is not established: with no armed enemy in the game no build
-    was dropped, but a base under threat does not always lose its build. While its base is
-    under threat a Commander builds no Advanced Metal Extractor, so an army under attack can
-    have fewer. The two added tests are the only change in the file. Delete it when the base
-    game's Commanders finish what they start. Why: GWO #947 (2026).
+    adds `BaseThreatened` `false` as the first test of both groups. By the PA developers'
+    reading of the code (2026-12-27, build 124758, the same on `main`), a Commander drops
+    its build to fight once the enemy threat around its base reaches 400, and to go back to
+    its base at a threat of 6250 or at low health. The AI then forgets the structure (PA
+    bugs 1782 and 1500). The fabbers that help stop too, nobody finishes it, and it decays
+    and explodes. The entry then often passes again. Neither check reads the base's status,
+    so the added test stops a start while the base is under threat, but not a drop after the
+    start. It reads only `AntiSurface` threat, so aircraft with no weapon against the ground
+    can cause a drop that it does not see: the 400 counts every type. The fault is less
+    frequent, not gone: in four skirmishes with the test, Commanders lost 19 and finished
+    43, against 39 and 37 in four without it. While its base is under threat a Commander
+    builds no Advanced Metal Extractor, so an army under attack can have fewer. The two
+    added tests are the only change in the file. Delete it when the base game's Commanders
+    finish what they start. Why: GWO #947 (2026).
