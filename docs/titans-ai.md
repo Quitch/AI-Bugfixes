@@ -228,8 +228,10 @@ makes an engine fault happen less often.
     so the added test stops a start while the base is under threat, but not a drop after the
     start. It reads only `AntiSurface` threat, so aircraft with no weapon against the ground
     can cause a drop that it does not see: the 400 counts every type. The fault is less
-    frequent, not gone: in four skirmishes with the test, Commanders lost 19 and finished
-    43, against 39 and 37 in four without it. While its base is under threat a Commander
+    frequent, not gone: in eight skirmishes with the test, Commanders left 44 part-built and
+    finished 77, against 40 and 37 in four without it. `BaseThreat` tests for `Land` and
+    `Air` below 200 beside it gave no gain in four more (23 left, 44 finished), so they are
+    not in the file. While its base is under threat a Commander
     builds no Advanced Metal Extractor, so an army under attack can have fewer. The two
     added tests are the only change in the file. Delete it when the base game's Commanders
     finish what they start. Why: GWO #947 (2026).
