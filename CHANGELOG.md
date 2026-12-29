@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ### TITANS AI
 
 - Commanders wait until their base is safe before they start an Advanced Metal Extractor, so they less often leave one part-built to explode

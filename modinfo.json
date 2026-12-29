@@ -24,5 +24,6 @@
   "icon": "https://raw.githubusercontent.com/Quitch/AI-Bugfixes/develop/images/icon.png",
   "priority": 95,
   "titansOnly": true,
-  "github": "https://github.com/Quitch/AI-Bugfixes"
+  "github": "https://github.com/Quitch/AI-Bugfixes",
+  "dependencies": ["com.pa.quitch.mod-changelogs"]
 }
