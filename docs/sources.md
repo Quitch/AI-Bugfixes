@@ -305,22 +305,16 @@ without an order:
   planet does not count.
 - The unit keeps one `tools` entry, the `secondary_weapon` one. With both entries the
   weapon fires twice, and two units spawn on one spot.
-- The ammo's `max_velocity` is 100 in place of 0. An `auto_attack` weapon whose ammo has
-  both velocities at 0 stops the server when its target moves
-  (`ERROR Invalid desired angle detected!`), and at 1 it did so at sim 1110 of an AI
-  game. The limit depends on the speed of the target, so 100 is a tested value: do not
+- The ammo's `max_velocity` is 100 in place of 0. An `auto_attack` weapon needs ammo that
+  moves, and how fast depends on the speed of the target. 100 is a tested value: do not
   lower it. The projectile still does not move, because `initial_velocity` is 0 and its
   stage has no thrust, so the new unit spawns on the metal spot. Do not swap the ammo for
   `base_bomb` ammo: with it the new unit landed up to 10.8 from the spot.
 - The ammo has `collision_check` `"ground"`, as stock `unit_cannon_deploy.json` has.
   That ammo carries a unit and lets it go where it lands; it has no
   `spawn_unit_on_death`, so only the tests below show the key working with one. With the
-  key the shot never tests against a unit's collision box, and that test is where the bad
-  value comes from (PA developer, 2026-12-15). Without it, a shot fired at the sea
-  surface while an enemy structure sits on the same point stops the server with a
-  `LinearCurve::appendImpulse attempting to add a NaN` error (Quitch/AI-Bugfixes#42; PA
-  issue #2163). Two AI armies can place extractors on one water metal spot at the same
-  time.
+  key the shot never tests against a unit's collision box. Do not remove it before the
+  game on Steam's Default Public Branch has the fix for PA issue #2163.
 
 The script still orders the local player's extractors, so those upgrade at the same
 times as in the release. A shape that needs no target was tested and not used: `PBAOE`
@@ -340,14 +334,11 @@ files there, the AI's 12 stayed basic.
 
 `collision_check` tested 2026-12-14 on PA 124751 (labs) with Exiles 0.8.5.4, on Pacific.
 In a sandbox, 20 basic extractors at the sea surface, each with an enemy structure on
-the same point (`bug_basic_extractor` or stock `metal_extractor`): without the key the
-server stopped at the first upgrade in 4 of 4 games; with it, in 2 of 2 games, all 20
-became Tweaked and then Improved and the server did not stop. The same stack on land did
-not stop the server with or without the key. In 4-army games (2 Bugs and 2 Exiles
-Q-Uber, economy 3) the server stopped in 7 of 25 games without the key and in 0 of 12
-with it, and those 12 games had 1,078 upgrades, each on its spot (762 at the sea
-surface, 316 on land). Each of the 762 new extractors at the sea surface appeared at the
-point of the extractor it replaced (distance 0.0), and in 41,507 unit samples no
+the same point (`bug_basic_extractor` or stock `metal_extractor`), all became Tweaked and
+then Improved with the key, in 2 of 2 games. In 12 4-army games (2 Bugs and 2 Exiles
+Q-Uber, economy 3) with the key there were 1,078 upgrades, each on its spot (762 at the
+sea surface, 316 on land). Each of the 762 new extractors at the sea surface appeared at
+the point of the extractor it replaced (distance 0.0), and in 41,507 unit samples no
 upgraded extractor was below the height of the floating basic ones. The key also moves
 the shot's target point to the ground or seafloor under its target, but that point
 matters only to a shot that flies. This shot does not move: its `die_here` stage ends it
