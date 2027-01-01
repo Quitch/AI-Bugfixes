@@ -38,7 +38,7 @@ with the lower priority wins. So:
   out, as Exiles' PR #36 does by deleting that copy. For the land platoon builds, it adds
   the teleporter test (TITANS AI item 17), as Exiles' PR #57 does. Bug Faction's own copies of
   `pa/ai/platoon_builds/platoon_orbital_builds.json` and `pa/ai/platoon_templates/bugs.json`
-  are replaced by this mod's, which are the same as Bug Faction 1.41's.
+  are replaced by this mod's, which are Bug Faction 1.41's with item 19 added.
 
 ## Galactic War
 
@@ -89,7 +89,7 @@ Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) number
 explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
 dropped its copies; items 17 and 18 started here. `npm run diff:titans-ai` lists what
 differs from the base game: 58 entries in these 13 files with PA 124758, the labs build, on
-2026-12-27. `platoon_builds/platoon_orbital_builds.json` (items 14 and 15) is under
+2026-12-27. `platoon_builds/platoon_orbital_builds.json` (items 14, 15, and 19) is under
 [Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
 base game ships every item in it. Before you delete `platoon_builds/platoon_land_builds.json`
 or `platoon_templates/platoon_templates.json`, read [Exiles](#exiles): Exiles ships its own
@@ -145,11 +145,12 @@ is Ferret-Master/Bug-Faction `main` at `d80a3a2`. Licence: MIT.
 
 1.41 ships every Bug Faction PR this mod carried (#79, #82, #83, #85 to #89, #92, #93,
 #96, #97, #102, and #105), so this mod deleted its copies of the files they change. It
-keeps two, each a byte copy of 1.41's file:
+keeps two. `bugs.json` is a byte copy of 1.41's file, and `platoon_orbital_builds.json` is
+1.41's file with one change, item 19 of [`titans-ai.md`](titans-ai.md):
 
 | File                                               | Why it is kept                                        |
 | -------------------------------------------------- | ----------------------------------------------------- |
-| `pa/ai/platoon_builds/platoon_orbital_builds.json` | #92, which the base game needs too                    |
+| `pa/ai/platoon_builds/platoon_orbital_builds.json` | #92 and item 19, which the base game needs too        |
 | `pa/ai/platoon_templates/bugs.json`                | The `Bugs_Orbital_*` templates the orbital file names |
 
 Bug Faction ships `platoon_orbital_builds.json` at the stock path, so this copy
@@ -158,18 +159,20 @@ every faction's orbital platoons. Its six entries fill the `Bugs_Orbital_*` temp
 in this mod's `bugs.json`, so keep `bugs.json` while this file is carried. Those
 templates and the entries' pool tests are the stock ones with `& Mobile` added, and
 every stock, Legion, and Exiles orbital fighter, laser platform, titan, and radar
-satellite is `Mobile`. So without Bug Faction the only change in behaviour from the
-base game is #92, which the base game needs too: its own `Orbital Titan Attack` entry
-has the same fault (PA 124755 still tests `WL_Orbital` in both groups). #92 is listed
-under TITANS AI in the README and changelog, because the units it affects are orbital
-titans of every faction, such as the MLA Helios and the Legion Tyr.
+satellite is `Mobile`. So without Bug Faction the only changes in behaviour from the
+base game are #92 and item 19. The base game needs #92 too: its own
+`Orbital Titan Attack` entry has the same fault (PA 124755 still tests `WL_Orbital` in
+both groups). Item 19 removes that entry's group for an enemy in orbit, which Bug Faction
+1.41 and the base game both have. Both are listed under TITANS AI in the README and
+changelog, because the units they affect belong to every faction, such as the MLA Helios
+and the Legion Tyr.
 
-So this file follows its own rule in "Checking a source again": keep #92's fix in it
-until the base game also ships the fix. While Bug Faction ships the file, rebuild it
-from Bug Faction's release. Delete it only when the base game and Bug Faction both have
-the fix.
+So this file follows its own rule in "Checking a source again": keep #92's fix and
+item 19 in it until the base game ships both. While Bug Faction ships the file, rebuild it
+from Bug Faction's release, and add item 19 again if the release does not have it. Delete
+it only when the base game and Bug Faction both have both fixes.
 
-The file has items 14 and 15 of [`titans-ai.md`](titans-ai.md). It keeps the
+The file has items 14, 15, and 19 of [`titans-ai.md`](titans-ai.md). It keeps the
 `Bugs_Orbital_*` names, not the base game's `Orbital_*` names, because of Penchant AI:
 its `platoon_templates.json` replaces this mod's, and its `Orbital_*` templates do not
 require `Mobile`, while nothing replaces `bugs.json`. With the base names, a game with

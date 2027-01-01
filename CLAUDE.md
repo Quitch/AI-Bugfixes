@@ -37,9 +37,10 @@ licence. The files fall into three groups:
   `pa/ai_tech/` have the same fault, they need their own fix. GWO's tests read copies of
   four of the files (GWO `docs/testing.md`, "Test fixtures").
 - **Bug Faction**: `pa/ai/platoon_templates/bugs.json` and
-  `pa/ai/platoon_builds/platoon_orbital_builds.json`, byte copies of the release's
-  files. Bug Faction 1.41 ships every fix this mod carried for it; these two stay for
-  Bug Faction #92, which the base game also needs. Bug Faction ships
+  `pa/ai/platoon_builds/platoon_orbital_builds.json`. The first is a byte copy of the
+  release's file; the second is the release's file with TITANS AI item 19. Bug Faction
+  1.41 ships every fix this mod carried for it; these two stay for Bug Faction #92 and
+  item 19, which the base game also needs. Bug Faction ships
   `platoon_orbital_builds.json` at the stock path, so this copy runs every faction's
   orbital platoons in every game, with or without Bug Faction, and it needs the
   `Bugs_Orbital_*` templates in this mod's `bugs.json`. Do not change its entries to

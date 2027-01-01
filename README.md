@@ -22,6 +22,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Sends land units to another planet only once a planet that needs them has a teleporter.
 - Attacks with Hornets and Wyrms.
 - Attacks with orbital titans when the enemy has no orbital units.
+- Attacks enemy orbital units with its Avengers while it also has an orbital titan.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
 - Correctly counts targets for its Pelters.
 - Commanders less often start an Advanced Metal Extractor that they then leave to explode.

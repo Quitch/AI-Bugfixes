@@ -7,6 +7,7 @@
 ### TITANS AI
 
 - Commanders wait until their base is safe before they start an Advanced Metal Extractor, so they less often leave one part-built to explode
+- Avengers attack enemy orbital units while the AI also has an orbital titan
 
 ## v3.1.4 - 2026-12-24
 

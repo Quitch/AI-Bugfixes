@@ -177,9 +177,8 @@ makes an engine fault happen less often.
 14. **Orbital Titan Attack** (`platoon_orbital_builds.json`). The group for an enemy
     with surface units on the planet tests `CanAttackWithPoolUnits` with
     `WL_AnySurface`. Base tests `WL_Orbital`. For this test the layer only filters
-    targets, so base's group also waits for a known enemy orbital unit, which the group
-    for an enemy in orbit already covers. Against an enemy with no orbital units, a base
-    AI never attacks with the Helios or Legion's Tyr.
+    targets, so base's group also waits for a known enemy orbital unit. Against an enemy
+    with no orbital units, a base AI never attacks with the Helios or Legion's Tyr.
     `Orbital Death Laser Attack Platoon` in the same file already tests `WL_AnySurface`.
     This is Bug Faction #92, and Bug Faction ships it from 1.41. Why: "TITANS AIs'
     Helios and Legion's Tyr attack the surface even when the enemy has no orbital units"
@@ -235,3 +234,13 @@ makes an engine fault happen less often.
     builds no Advanced Metal Extractor, so an army under attack can have fewer. The two
     added tests are the only change in the file. Delete it when the base game's Commanders
     finish what they start. Why: GWO #947 (2026).
+19. **Orbital Titan Attack** (`platoon_orbital_builds.json`). This mod removes the group for
+    an enemy with units in orbit, so that only item 14's group is left. Base has both. The
+    removed group never led to an attack: the platoon formed, attacked nothing, broke up,
+    and formed again at once. It takes up to 15 orbital fighters as an escort, and its
+    priority is above that of `Orbital Fighter Attack Platoon`, so for as long as an enemy
+    was in orbit those fighters did not attack it either. In headless games on PA 124763
+    with a Helios, 6 Avengers, and 3 enemy Arkyds, the Arkyds all survived 150 s with the
+    group and were all destroyed by 60 s without it (3 of 3 each). A Helios with no escort
+    did not attack units in orbit with the group either, so nothing is lost. Bug Faction
+    1.41 has the group too. Why: PA issue #2721 (2027).
