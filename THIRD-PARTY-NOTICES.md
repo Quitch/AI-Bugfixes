@@ -6,12 +6,12 @@ This mod's own work is licensed under the Creative Commons Attribution 4.0 Inter
 
 [Bug Faction](https://github.com/Ferret-Master/Bug-Faction) by Ferret-Master. Copyright (c) 2021 Ferret-Master. Licensed under the MIT License.
 
-Each file is Bug Faction 1.41's file, unchanged:
+Each file is Bug Faction 1.41's file. The first has the change that its row names, and the second is unchanged:
 
-| File                                               | Why it is carried                                                       |
-| -------------------------------------------------- | ----------------------------------------------------------------------- |
-| `pa/ai/platoon_builds/platoon_orbital_builds.json` | Orbital titans attack surface units when the enemy has no orbital units |
-| `pa/ai/platoon_templates/bugs.json`                | Holds the orbital templates that `platoon_orbital_builds.json` names    |
+| File                                               | Why it is carried                                                                                                                                           |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pa/ai/platoon_builds/platoon_orbital_builds.json` | Orbital titans attack surface units when the enemy has no orbital units. Changed by this mod: `Orbital Titan Attack` no longer starts for an enemy in orbit |
+| `pa/ai/platoon_templates/bugs.json`                | Holds the orbital templates that `platoon_orbital_builds.json` names                                                                                        |
 
 ## Exiles
 
