@@ -88,7 +88,7 @@ That case was not tested.
 Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) numbers and
 explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
 dropped its copies; items 17 to 20 started here. `npm run diff:titans-ai` lists what
-differs from the base game: 73 entries in these 13 files with PA 124763, the labs build, on
+differs from the base game: 75 entries in these 13 files with PA 124763, the labs build, on
 2027-01-01. `platoon_builds/platoon_orbital_builds.json` (items 14, 15, and 19) is under
 [Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
 base game ships every item in it. Before you delete `platoon_builds/platoon_land_builds.json`
@@ -362,10 +362,9 @@ replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` templat
 Exiles 0.8.6's `platoon_land_builds.json` has the same 25 builds as the base game's, with
 three differences that no longer apply: its land raid, land attack, and bot scout conditions
 leave out scouts and radar, which this mod's templates take, and jammers, which TITANS AI
-item 20 leaves out of this mod's raids and attacks too; its Boom raid conditions count only
-`Mobile` bots; and its raid and attack builds lack the base game's `target_layers`. Up to
-v3.1.3 this mod did not ship the path, so Exiles' copy ran in every game with Exiles, for
-every faction.
+item 20 leaves out of this mod's too; its Boom raid conditions count only `Mobile` bots; and
+its raid and attack builds lack the base game's `target_layers`. Up to v3.1.3 this mod did
+not ship the path, so Exiles' copy ran in every game with Exiles, for every faction.
 
 #57 (`cf71ac0`, for NikolaMX/Exiles-Faction#56) adds TITANS AI item 17's two tests to
 Exiles' copy of `platoon_land_builds.json`. This mod's copy of that file already has them
@@ -394,8 +393,8 @@ carries only the templates (user ruling, 2027-01-01). It does not ship that buil
 a copy would hide every later change that Exiles makes to its raids. So until an Exiles
 release has #66, the counts still include the Cape, and a raid's count can pass with too few
 fighters to fill its template. The raid's next test, `CanAttackWithPoolUnitsLand`, then
-fails, and the AI goes on to the next raid. The base game's raids also form for an Exiles
-army, and TITANS AI item 20 keeps the Cape out of those.
+fails, and the AI goes on to the next raid. The base game's raids and its bot scout build
+also run for an Exiles army, and TITANS AI item 20 keeps the Cape out of those.
 
 Tested 2027-01-01 on PA 124763 (labs) with Exiles 0.8.6 and this mod's `pa/`, without a
 client and with the mount order set by hand. An Exiles AI attacked four unarmed enemy
@@ -412,6 +411,10 @@ totals for the layouts where the AI attacked:
 So the changes stop the AI from sending the Cape with a raid, but they do not clearly make
 the raids destroy more. The commit message of #66 says that they do. Its games repeated one
 layout, and the gain was not there in the random ones.
+
+Without an air factory, the Cape left the unit pool at once in 11 of 11 random layouts with
+#66. With the raid and attack rows of item 20 too, it still left in all 11, as a scout. With
+all of item 20 it stayed in the pool in all 11.
 
 With 1 Cape and 9 Cubs in one layout, before item 20, the two small raids left three Cubs
 and the Cape for the medium Exiles raid, which needs four. In three games for each version,

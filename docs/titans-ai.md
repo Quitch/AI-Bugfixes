@@ -7,7 +7,7 @@ to the base game, so that this mod can stop shipping the copies.
 The numbers are fixed: GW-AI-Overhaul (GWO) cites them in its docs and tests as "TITANS
 AI fix 12". Do not reuse the number of a retired item.
 
-Against PA 124763, the 13 TITANS files differ from the base game's in 73 entries, and
+Against PA 124763, the 13 TITANS files differ from the base game's in 75 entries, and
 `platoon_builds/platoon_orbital_builds.json` in all 6. Every other entry is identical. A
 `1` here against a `1.0` in base is the same value, from the minification.
 
@@ -244,17 +244,19 @@ definitions. Item 18 makes an engine fault happen less often.
     group and were all destroyed by 60 s without it (3 of 3 each). A Helios with no escort
     did not attack units in orbit with the group either, so nothing is lost. Bug Faction
     1.41 has the group too. Why: PA issue #2721 (2027).
-20. **The five Land_Raid and seven Land_Attack templates** (`platoon_templates.json`), and
-    the five land raids, five land attacks, and two land transfers that form them
-    (`platoon_land_builds.json`). The `Fast` and `General` rows and the 12 pool counts end
-    in `- RadarJammer`. The `Defense` row of the attack templates takes `RadarJammer` beside
-    `Scout` and `Radar`. Two mobile units have that type, and neither has a weapon that the
-    AI can attack with: the base game's Nyx, a tank that also has `Radar`, and the Exiles
-    Cape, a bot that does not. Base takes the Cape as a fighter in the raids, and both in the
-    attacks and transfers. It counts them in the same way, so five Nyxes and no fighter are
-    enough for a transfer. With this change no raid takes a jammer. An attack or a transfer
-    takes one only in its `Defense` row, with the scouts, and only once it has enough
-    fighters.
+20. **The five Land_Raid and seven Land_Attack templates, and Bot_Scout**
+    (`platoon_templates.json`), and the land raids, land attacks, land transfers, and bot
+    scout build that form them (`platoon_land_builds.json`). The fighter rows (`Fast` and
+    `General`), the row of `Bot_Scout`, and the 13 pool counts end in `- RadarJammer`. The
+    `Defense` row of the attack templates takes `RadarJammer` beside `Scout` and `Radar`. Two
+    mobile units have that type, and neither has a weapon that the AI can attack with: the
+    base game's Nyx, a tank that also has `Radar`, and the Exiles Cape, a bot that does not.
+    Base takes the Cape as a fighter in the raids and as a scout, and takes both units as
+    fighters in the attacks and transfers. It counts them in the same way, so five Nyxes and
+    no fighter are enough for a transfer. With this change no land raid or scout takes a
+    jammer. An attack or a transfer takes one only in its `Defense` row, with the scouts, and
+    only once it has enough fighters. `Land_Attack_Tutorial` still takes both as fighters
+    (item 12 keeps that template as it is).
 
     Tested 2027-01-01 on PA 124763 without a client, this mod's files with and without the
     item:

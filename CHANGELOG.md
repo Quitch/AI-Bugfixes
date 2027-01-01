@@ -8,11 +8,11 @@
 
 - Commanders wait until their base is safe before they start an Advanced Metal Extractor, so they less often leave one part-built to explode
 - Avengers attack enemy orbital units while the AI also has an orbital titan
-- No longer uses unarmed radar jammers, such as the Nyx, as fighters in its land raids, attacks, and transfers to other planets. A jammer goes along as an escort, so it can wait longer at the base
+- No longer uses the Nyx, an unarmed radar jammer, as a fighter in its land attacks and transfers to other planets. It goes along as an escort, so it can wait longer at the base
 
 ### Exiles AI
 
-- No longer uses the Cape, an unarmed radar jammer, as a fighter in its land raids
+- No longer uses the Cape, an unarmed radar jammer, as a fighter or a scout. It goes along with land attacks as an escort
 
 ## v3.1.4 - 2026-12-24
 
