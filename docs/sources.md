@@ -212,6 +212,7 @@ so `THIRD-PARTY-NOTICES.md` gives both notices, and this mod follows the custom 
 | #46        | `3e24214` | Leave orbital fabbers out of the Orbital Launcher rush count                                                                    | `pa/ai/fabber_builds/exiles/fabber_orbital_builds.json`                                                                                                                    |
 | #47        | `286609d` | Give the deployed Ambush Turret `production` of 1 energy, which takes its recover range out of its threat reach                 | `pa/units/land/ambush_twr/ambush_twr.json`                                                                                                                                 |
 | #49        | `57e771b` | Let the upgrade weapon of the basic and Tweaked Metal Extractors fire without an order, so an AI's Metal Extractors upgrade     | The unit, weapon, and ammo file in each of `pa/units/land/t_metal_extractor_0/` and `pa/units/land/t_metal_extractor_01/`                                                  |
+| #66 (part) | `58f386a` | Leave the Cape out of the five Exiles land raids                                                                                | `pa/ai/platoon_templates/exiles/platoon_templates.json`                                                                                                                    |
 
 0.8.6 has #27's and #28's changes, made by hand, with both PRs still open, so this mod
 deleted its copies of `exiles/factory_misc_builds.json` and `shah.json`. The branches of
@@ -383,6 +384,32 @@ labs build after 124758. That build does not fix a game with Exiles. Without thi
 copy, Exiles' own copy runs again for every faction, and it brings back the fault and the
 three differences above. An Exiles release with #57 ends only the fault. One with #36
 deletes Exiles' copy, which ends all of it.
+
+#66 (for NikolaMX/Exiles-Faction#65) adds `- RadarJammer` to the five `Exiles_Land_Raid_*`
+templates, and to the pool counts of the five raids in Exiles'
+`pa/ai/platoon_builds/exiles/platoon_land_builds.json`. The Cape is a radar jammer with no
+weapon that the AI can attack with, and the templates took it as a fighter. This mod
+carries only the templates (user ruling, 2027-01-01). It does not ship that build file, and
+a copy would hide every later change that Exiles makes to its raids. So until an Exiles
+release has #66, the counts still include the Cape, and a raid's count can pass with too few
+fighters to fill its template. The raid's next test, `CanAttackWithPoolUnitsLand`, then
+fails, and the AI goes on to the next raid. The base game's raid and land attack templates
+still accept the Cape as a fighter.
+
+Tested 2027-01-01 on PA 124763 (labs) with Exiles 0.8.6 and this mod's `pa/`, without a
+client and with the mount order set by hand. An Exiles AI attacked four unarmed enemy
+buildings for 90 seconds, six games for each result. These are the buildings destroyed:
+
+| Units of the AI    | Without the change | Templates only   | Templates and counts |
+| ------------------ | ------------------ | ---------------- | -------------------- |
+| 1 Cape and 4 Cubs  | 1, 2, 2, 1, 1, 1   | 2, 2, 2, 2, 2, 2 | 2, 2, 2, 2, 3, 2     |
+| 2 Capes and 2 Cubs | 0, 1, 0, 0, 0, 0   | 1, 1, 1, 1, 1, 1 | 1, 1, 1, 1, 1, 1     |
+
+With 1 Cape and 9 Cubs, the two small raids left three Cubs and the Cape for the medium
+Exiles raid, which needs four. In three games for each column, that raid passed both tests
+without the change. With the templates only, its count passed and
+`CanAttackWithPoolUnitsLand` failed. With the counts too, its count failed. In both of those
+the base game's medium raid passed its tests in the same check.
 
 Not carried:
 
