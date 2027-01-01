@@ -31,6 +31,7 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 
 - Builds anti-air for another planet only when an enemy has aircraft.
 - Gives each Lamya its own platoon.
+- Less often uses the Cape, an unarmed radar jammer, as a fighter in its land raids.
 - A loaded Exiles missile facility no longer freezes the game.
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy.
 - Every AI puts the Lice and the Meerkat in its amphibious platoons.
