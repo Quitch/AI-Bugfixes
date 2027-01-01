@@ -266,7 +266,7 @@ definitions. Item 18 makes an engine fault happen less often.
       it (3 of 3). Four Ants and a Nyx crossed as five without it (2 of 2) and waited for a
       fifth Ant with it (3 of 3).
     - Attacks are not stronger. 20 Ants and a Nyx against three turrets, in 24 random
-      layouts, destroyed 104 buildings both without it and with it, and lost 472 and 465
+      layouts, destroyed 104 buildings both without it and with it, and lost 448 and 442
       units.
     - The cost is that a jammer waits at the base for a platoon with fighters. In five full
       games for each, the Nyxes spent 8% of their time in the unit pool without it and 28%
