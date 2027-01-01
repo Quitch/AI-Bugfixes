@@ -25,13 +25,14 @@ You should download and install this mod via the Planetary Annihilation: TITANS 
 - Attacks enemy orbital units with its Avengers while it also has an orbital titan.
 - Builds anti-nuke missiles beside a full Nuclear Missile Launcher.
 - Correctly counts targets for its Pelters.
+- No longer uses the Nyx, an unarmed radar jammer, as a fighter in its land attacks and transfers to other planets. It goes along as an escort, so it can wait longer at the base.
 - Commanders less often start an Advanced Metal Extractor that they then leave to explode.
 
 ### Exiles AI
 
 - Builds anti-air for another planet only when an enemy has aircraft.
 - Gives each Lamya its own platoon.
-- Less often uses the Cape, an unarmed radar jammer, as a fighter in its land raids.
+- No longer uses the Cape, an unarmed radar jammer, as a fighter or a scout. It goes along with land attacks as an escort, so it can wait longer at the base.
 - A loaded Exiles missile facility no longer freezes the game.
 - Builds Lice, Meerkats, Cyclops, and Gremlins where its land units cannot reach the enemy.
 - Every AI puts the Lice and the Meerkat in its amphibious platoons.

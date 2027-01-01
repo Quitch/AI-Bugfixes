@@ -87,29 +87,29 @@ That case was not tested.
 
 Source: the base game, with the fixes that [`titans-ai.md`](titans-ai.md) numbers and
 explains. They came from Quitch/GW-AI-Overhaul `develop` at `12bd518e9`, which has since
-dropped its copies; items 17 and 18 started here. `npm run diff:titans-ai` lists what
-differs from the base game: 58 entries in these 13 files with PA 124758, the labs build, on
-2026-12-27. `platoon_builds/platoon_orbital_builds.json` (items 14, 15, and 19) is under
+dropped its copies; items 17 to 20 started here. `npm run diff:titans-ai` lists what
+differs from the base game: 75 entries in these 13 files with PA 124763, the labs build, on
+2027-01-01. `platoon_builds/platoon_orbital_builds.json` (items 14, 15, and 19) is under
 [Bug Faction](#bug-faction). Item 16 is in the base game. Delete a file here when the
 base game ships every item in it. Before you delete `platoon_builds/platoon_land_builds.json`
 or `platoon_templates/platoon_templates.json`, read [Exiles](#exiles): Exiles ships its own
 copies of both, which then run again.
 
-| File                                                         | Items           |
-| ------------------------------------------------------------ | --------------- |
-| `fabber_builds/commander_economy_builds.json`                | 18              |
-| `fabber_builds/fabber_defense_builds.json`                   | 1, 11           |
-| `factory_builds/factory_air_builds.json`                     | 2               |
-| `factory_builds/factory_air_builds_additional.json`          | 2               |
-| `factory_builds/factory_land_builds.json`                    | 3               |
-| `factory_builds/factory_land_builds_additional.json`         | 3, 5            |
-| `factory_builds/factory_land_builds_x1.json`                 | 3               |
-| `factory_builds/factory_misc_builds.json`                    | 10              |
-| `factory_builds/factory_uc_builds_x1.json`                   | 4               |
-| `platoon_builds/platoon_air_builds.json`                     | 9               |
-| `platoon_builds/platoon_land_builds.json`                    | 17              |
-| `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13, 15 |
-| `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12              |
+| File                                                         | Items               |
+| ------------------------------------------------------------ | ------------------- |
+| `fabber_builds/commander_economy_builds.json`                | 18                  |
+| `fabber_builds/fabber_defense_builds.json`                   | 1, 11               |
+| `factory_builds/factory_air_builds.json`                     | 2                   |
+| `factory_builds/factory_air_builds_additional.json`          | 2                   |
+| `factory_builds/factory_land_builds.json`                    | 3                   |
+| `factory_builds/factory_land_builds_additional.json`         | 3, 5                |
+| `factory_builds/factory_land_builds_x1.json`                 | 3                   |
+| `factory_builds/factory_misc_builds.json`                    | 10                  |
+| `factory_builds/factory_uc_builds_x1.json`                   | 4                   |
+| `platoon_builds/platoon_air_builds.json`                     | 9                   |
+| `platoon_builds/platoon_land_builds.json`                    | 17, 20              |
+| `platoon_templates/platoon_templates.json`                   | 6, 7, 8, 13, 15, 20 |
+| `platoon_templates/tutorial/platoon_tutorial_templates.json` | 12                  |
 
 Items 1 and 2 apply only to an AI with the `GalacticWar` personality tag, which every
 Galactic War AI has.
@@ -361,10 +361,10 @@ replaces Exiles' copy, which kept the Lamya out of the base `UnitCannon` templat
 
 Exiles 0.8.6's `platoon_land_builds.json` has the same 25 builds as the base game's, with
 three differences that no longer apply: its land raid, land attack, and bot scout conditions
-leave out scouts, radar, and jammers, which this mod's templates take; its Boom raid
-conditions count only `Mobile` bots; and its raid and attack builds lack the base game's
-`target_layers`. Up to v3.1.3 this mod did not ship the path, so Exiles' copy ran in every
-game with Exiles, for every faction.
+leave out scouts and radar, which this mod's templates take, and jammers, which TITANS AI
+item 20 leaves out of this mod's too; its Boom raid conditions count only `Mobile` bots; and
+its raid and attack builds lack the base game's `target_layers`. Up to v3.1.3 this mod did
+not ship the path, so Exiles' copy ran in every game with Exiles, for every faction.
 
 #57 (`cf71ac0`, for NikolaMX/Exiles-Faction#56) adds TITANS AI item 17's two tests to
 Exiles' copy of `platoon_land_builds.json`. This mod's copy of that file already has them
@@ -393,23 +393,38 @@ carries only the templates (user ruling, 2027-01-01). It does not ship that buil
 a copy would hide every later change that Exiles makes to its raids. So until an Exiles
 release has #66, the counts still include the Cape, and a raid's count can pass with too few
 fighters to fill its template. The raid's next test, `CanAttackWithPoolUnitsLand`, then
-fails, and the AI goes on to the next raid. The base game's raid and land attack templates
-still accept the Cape as a fighter.
+fails, and the AI goes on to the next raid. The base game's raids and its bot scout build
+also run for an Exiles army, and TITANS AI item 20 keeps the Cape out of those.
 
 Tested 2027-01-01 on PA 124763 (labs) with Exiles 0.8.6 and this mod's `pa/`, without a
 client and with the mount order set by hand. An Exiles AI attacked four unarmed enemy
-buildings for 90 seconds, six games for each result. These are the buildings destroyed:
+buildings for 90 seconds, in 16 random layouts of the units and buildings. These are the
+totals for the layouts where the AI attacked:
 
-| Units of the AI    | Without the change | Templates only   | Templates and counts |
-| ------------------ | ------------------ | ---------------- | -------------------- |
-| 1 Cape and 4 Cubs  | 1, 2, 2, 1, 1, 1   | 2, 2, 2, 2, 2, 2 | 2, 2, 2, 2, 3, 2     |
-| 2 Capes and 2 Cubs | 0, 1, 0, 0, 0, 0   | 1, 1, 1, 1, 1, 1 | 1, 1, 1, 1, 1, 1     |
+| Units of the AI    | Layouts | Result                          | Before | #66 | #66 and item 20 |
+| ------------------ | ------- | ------------------------------- | ------ | --- | --------------- |
+| 1 Cape and 4 Cubs  | 13      | Buildings destroyed             | 36     | 34  | 36              |
+|                    |         | Games where the Cape went along | 13     | 13  | 0               |
+| 2 Capes and 2 Cubs | 10      | Buildings destroyed             | 8      | 10  | 11              |
+|                    |         | Games where a Cape went along   | 3      | 0   | 0               |
 
-With 1 Cape and 9 Cubs, the two small raids left three Cubs and the Cape for the medium
-Exiles raid, which needs four. In three games for each column, that raid passed both tests
-without the change. With the templates only, its count passed and
-`CanAttackWithPoolUnitsLand` failed. With the counts too, its count failed. In both of those
-the base game's medium raid passed its tests in the same check.
+So the changes stop the AI from sending the Cape with a raid, but they do not clearly make
+the raids destroy more. The commit message of #66 says that they do. Its games repeated one
+layout, and the gain was not there in the random ones.
+
+Without an air factory, the Cape left the unit pool at once in 11 of 11 random layouts with
+#66. With the raid and attack rows of item 20 too, it still left in all 11, as a scout. With
+all of item 20 it stayed in the pool in all 11.
+
+The Cape still goes out, as an escort. In three full games between two Exiles AIs, each with
+a Cape given at 300 s and at 420 s, the Capes spent 9% of their time in the unit pool with
+#66, and 24% with item 20 too.
+
+With 1 Cape and 9 Cubs in one layout, before item 20, the two small raids left three Cubs
+and the Cape for the medium Exiles raid, which needs four. In three games for each version,
+that raid passed both tests without #66. With the templates of #66 only, its count passed
+and `CanAttackWithPoolUnitsLand` failed. With the counts too, its count failed. In both of
+those the base game's medium raid passed its tests in the same check.
 
 Not carried:
 

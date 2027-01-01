@@ -7,7 +7,7 @@ to the base game, so that this mod can stop shipping the copies.
 The numbers are fixed: GW-AI-Overhaul (GWO) cites them in its docs and tests as "TITANS
 AI fix 12". Do not reuse the number of a retired item.
 
-Against PA 124758, the 13 TITANS files differ from the base game's in 58 entries, and
+Against PA 124763, the 13 TITANS files differ from the base game's in 75 entries, and
 `platoon_builds/platoon_orbital_builds.json` in all 6. Every other entry is identical. A
 `1` here against a `1.0` in base is the same value, from the minification.
 
@@ -42,9 +42,9 @@ files in GWO.
 
 Items 1 to 5 are one change: the AI builds anti-air only when someone has aircraft. Items
 1 and 2 apply only to an AI with the `GalacticWar` personality tag, which every Galactic
-War AI has. Items 6 to 9, 13 to 15, and 17 are platoon fixes. Item 10 works around an engine
-fault. Item 11 is a target count. Item 12 removes duplicate template definitions. Item 18
-makes an engine fault happen less often.
+War AI has. Items 6 to 9, 13 to 15, 17, 19, and 20 are platoon fixes. Item 10 works
+around an engine fault. Item 11 is a target count. Item 12 removes duplicate template
+definitions. Item 18 makes an engine fault happen less often.
 
 1. **Basic Air Defense** (`fabber_defense_builds.json`). Base has one `GalacticWar`
    `true` group, with `EnemyAirPresenceOnPlanet` and no other limit. This mod replaces
@@ -169,7 +169,7 @@ makes an engine fault happen less often.
     research token `bug_boomer_mine_unlock`. Every base unit that matches is mobile, so
     an MLA army does not change. Exiles' own copy already requires `Mobile`, and this
     mod's replaces it. The builds that form these templates still count
-    `Bot & SelfDestruct`: this mod's `platoon_land_builds.json` changes only item 17. So
+    `Bot & SelfDestruct`: this mod's `platoon_land_builds.json` has only items 17 and 20. So
     for a Bugs army the count takes the research token too. This mod's `tin_ded` has no
     `SelfDestruct` (Exiles #36), so an Exiles army's count does not take it. Why: a Boom
     raid takes only units that can move, as the Boom row of the transfer templates does
@@ -213,10 +213,10 @@ makes an engine fault happen less often.
     compares the planets' priority: it is false when this planet asks with an equal or
     higher one, and then the task finds no planet to go to. One gap stays, which no build
     data can close: the task goes to the planet with the highest priority, even when that
-    planet has no teleporter and another one that asks has (PA issue #2402). These two
-    tests are the only change in the file, so that the base game can take it as it is (PA
-    issue #2401). Why: "TITANS AIs send land units to another planet only once a planet
-    that needs them has a teleporter" (#54, 2026).
+    planet has no teleporter and another one that asks has (PA issue #2402). The base game
+    has both tests in PA 124763, a labs build (PA issue #2401). Why: "TITANS AIs send land
+    units to another planet only once a planet that needs them has a teleporter" (#54,
+    2026).
 18. **Advanced Metal Extractor - cdr Desire** (`commander_economy_builds.json`). This mod
     adds `BaseThreatened` `false` as the first test of both groups. By the PA developers'
     reading of the code (2026-12-27, build 124758, the same on `main`), a Commander drops
@@ -244,3 +244,35 @@ makes an engine fault happen less often.
     group and were all destroyed by 60 s without it (3 of 3 each). A Helios with no escort
     did not attack units in orbit with the group either, so nothing is lost. Bug Faction
     1.41 has the group too. Why: PA issue #2721 (2027).
+20. **The five Land_Raid and seven Land_Attack templates, and Bot_Scout**
+    (`platoon_templates.json`), and the land raids, land attacks, land transfers, and bot
+    scout build that form them (`platoon_land_builds.json`). The fighter rows (`Fast` and
+    `General`), the row of `Bot_Scout`, and the 13 pool counts end in `- RadarJammer`. The
+    `Defense` row of the attack templates takes `RadarJammer` beside `Scout` and `Radar`. Two
+    mobile units have that type, and neither has a weapon that the AI can attack with: the
+    base game's Nyx, a tank that also has `Radar`, and the Exiles Cape, a bot that does not.
+    Base takes the Cape as a fighter in the raids and as a scout, and takes both units as
+    fighters in the attacks and transfers. It counts them in the same way, so five Nyxes and
+    no fighter are enough for a transfer. With this change no land raid or bot scout takes a
+    jammer. An attack or a transfer takes one only in its `Defense` row, with the scouts, and
+    only once it has enough fighters. Two entries still take one: `Land_Attack_Tutorial`
+    takes both as fighters (item 12 keeps that template as it is), and the TITANS
+    `Wheeled_Scout`, in a file that this mod does not copy, takes the Nyx when the AI has no
+    air factory (#69).
+
+    Tested 2027-01-01 on PA 124763 without a client, this mod's files with and without the
+    item:
+    - Five Nyxes alone crossed to the other planet without it (2 of 2 games) and stayed with
+      it (3 of 3). Four Ants and a Nyx crossed as five without it (2 of 2) and waited for a
+      fifth Ant with it (3 of 3).
+    - Attacks are not stronger. 20 Ants and a Nyx against three turrets, in the 23 of 24
+      random layouts where the AI attacked, destroyed 78 buildings without it and 76 with it,
+      and lost 455 and 476 units.
+    - The cost is that a jammer waits at the base for a platoon with fighters. In five full
+      games for each, the Nyxes spent 8% of their time in the unit pool without it and 28%
+      with it. The same test on the base game's files, eight games each, gave 12% without
+      it, 29% with it, and 10% with a narrower version that changes only the raids and the
+      transfers' counts. The narrower one leaves jammers as fighters in the attacks. This mod
+      has the wider one (user ruling, 2027-01-01).
+
+    [`sources.md`](sources.md#exiles) has the results for the Cape. Why: #67 (2027).
