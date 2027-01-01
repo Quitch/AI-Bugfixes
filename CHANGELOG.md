@@ -12,7 +12,7 @@
 
 ### Exiles AI
 
-- No longer uses the Cape, an unarmed radar jammer, as a fighter or a scout. It goes along with land attacks as an escort
+- No longer uses the Cape, an unarmed radar jammer, as a fighter or a scout. It goes along with land attacks as an escort, so it can wait longer at the base
 
 ## v3.1.4 - 2026-12-24
 

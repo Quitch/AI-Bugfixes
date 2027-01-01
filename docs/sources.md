@@ -416,6 +416,10 @@ Without an air factory, the Cape left the unit pool at once in 11 of 11 random l
 #66. With the raid and attack rows of item 20 too, it still left in all 11, as a scout. With
 all of item 20 it stayed in the pool in all 11.
 
+The Cape still goes out, as an escort. In three full games between two Exiles AIs, each with
+a Cape given at 300 s and at 420 s, the Capes spent 9% of their time in the unit pool with
+#66, and 24% with item 20 too.
+
 With 1 Cape and 9 Cubs in one layout, before item 20, the two small raids left three Cubs
 and the Cape for the medium Exiles raid, which needs four. In three games for each version,
 that raid passed both tests without #66. With the templates of #66 only, its count passed

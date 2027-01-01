@@ -253,10 +253,12 @@ definitions. Item 18 makes an engine fault happen less often.
     base game's Nyx, a tank that also has `Radar`, and the Exiles Cape, a bot that does not.
     Base takes the Cape as a fighter in the raids and as a scout, and takes both units as
     fighters in the attacks and transfers. It counts them in the same way, so five Nyxes and
-    no fighter are enough for a transfer. With this change no land raid or scout takes a
+    no fighter are enough for a transfer. With this change no land raid or bot scout takes a
     jammer. An attack or a transfer takes one only in its `Defense` row, with the scouts, and
-    only once it has enough fighters. `Land_Attack_Tutorial` still takes both as fighters
-    (item 12 keeps that template as it is).
+    only once it has enough fighters. Two entries still take one: `Land_Attack_Tutorial`
+    takes both as fighters (item 12 keeps that template as it is), and the TITANS
+    `Wheeled_Scout`, in a file that this mod does not copy, takes the Nyx when the AI has no
+    air factory (#69).
 
     Tested 2027-01-01 on PA 124763 without a client, this mod's files with and without the
     item:
